@@ -19,7 +19,7 @@ export function Greeting() {
   }
 
   return (
-    <View style={[styles.content]}>
+    <View style={styles.content}>
       <Text style={styles.date}>{date.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })} · {currentWeather?.feels_like} {currentWeather?.condition}</Text>
       <Text style={styles.greeting}>{greetingText}</Text>
     </View>
