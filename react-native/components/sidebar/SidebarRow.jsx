@@ -1,5 +1,6 @@
 import {Pressable, StyleSheet, Text} from 'react-native';
 import {useAppContext} from '../../context/AppContext';
+import { useColor, colorWithTransparency } from "../theme";
 
 import {Icon} from '../icons';
 
@@ -18,7 +19,7 @@ export function SidebarRow({row, app}) {
 
   return (
     <Pressable onPress={() => onPress(row, set, app)} style={[styles.row, isSelected(row, get, app) && styles.selectedRow]}>
-      <Icon name={row.path} size={16} color={isSelected(row, get, app) ? "red" : "red"} />
+      <Icon name={row.path} size={16} color={isSelected(row, get, app) ? useColor('on-primary-container') : useColor('on-surface')} />
       <Text numberOfLines={1} style={[styles.label, isSelected(row, get, app) && styles.labelSelected]}>
         {row.name}
       </Text>
@@ -26,21 +27,27 @@ export function SidebarRow({row, app}) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   row: {
     padding: 16,
     borderRadius: 100,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    borderWidth: 2,
+    borderWidth: 1,
+    borderColor: colorWithTransparency('outline-variant', 0.75),
+    backgroundColor: colorWithTransparency('surface-at-1', 0.25),
   },
   selectedRow: {
+    borderColor: colorWithTransparency('primary', 0.5),
+    borderWidth: 2,
+    backgroundColor: colorWithTransparency('primary-container', 0.75),
   },
   label: {
     fontSize: 14,
-    flexShrink: 0,
+    color: useColor('on-surface'),
   },
   labelSelected: {
+    color: useColor('on-primary-container'),
   },
 });
