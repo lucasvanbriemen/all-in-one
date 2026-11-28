@@ -5,7 +5,7 @@ import {Platform} from 'react-native';
 import {SidebarApplication} from './SidebarApplication';
 import {SidebarNowPlaying} from '../music/SidebarNowPlaying';
 import {useApi} from '../useApi';
-import { useColor } from "../theme"
+import { useColor } from "../theme";
 
 function shouldBeVisible(allowedPlatforms) {
   const currentPlatform = Platform.OS.toLowerCase();
@@ -19,6 +19,8 @@ export function Sidebar() {
   const items = Object.entries(config).filter(([app]) =>
     shouldBeVisible(allowed_platforms[app])
   );
+
+  const styles = createStyles();
 
   return (
     <View style={{width: 240, overflow: 'hidden'}}>
@@ -42,7 +44,7 @@ export function Sidebar() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   sidebar: {
     flex: 1,
     paddingTop: 16,
@@ -60,6 +62,7 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 15,
     fontWeight: 600,
+    color: useColor('primary'),
   },
   scroll: {
     flex: 1,

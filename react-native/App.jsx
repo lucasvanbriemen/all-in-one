@@ -101,7 +101,7 @@ function PushBridge() {
 function AppShell() {
   const {get, set} = useAppContext();
 
-  const styles = createStyles();
+  const styles = useStyles();
   const ActiveApplication = APPLICATIONS[get("app.activeApp") || "home"];
   const compact = useCompactLayout();
 
@@ -127,7 +127,7 @@ function AppShell() {
   );
 }
 
-const createStyles = () => StyleSheet.create({
+const useStyles = () => StyleSheet.create({
   appWrapper: {
     flex: 1,
     flexDirection: 'row',
