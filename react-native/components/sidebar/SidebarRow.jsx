@@ -41,6 +41,7 @@ const createStyles = () => StyleSheet.create({
   selectedRow: {
     borderColor: colorWithTransparency('primary', 0.5),
     borderWidth: 2,
+    padding: 15, // Adjusted for border width change
     backgroundColor: colorWithTransparency('primary-container', 0.75),
   },
   label: {
