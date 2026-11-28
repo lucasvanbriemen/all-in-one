@@ -62,7 +62,7 @@ const createStyles = () => StyleSheet.create({
   name: {
     fontSize: 15,
     fontWeight: 600,
-    color: useColor('primary'),
+    color: useColor('on-surface'),
   },
   scroll: {
     flex: 1,
