@@ -48,11 +48,6 @@ export function HomePage() {
 }
 
 const createStyles = colors => StyleSheet.create({
-  seasonalRow: {
-    flexDirection: 'row',
-    gap: 16,
-  },
-  seasonalRowCompact: {flexDirection: 'column'},
   compactStats: { flexWrap: 'wrap', gap: 8 },
   compactMain: { flex: 0, flexDirection: 'column', gap: 16 },
   notificationsContainer: {
