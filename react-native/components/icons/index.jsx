@@ -33,8 +33,8 @@ import {StatsIcon} from './stats';
 import {WEATHER_ICONS} from './weather';
 import {WhatsappIcon} from './whatsapp';
 import {WorkIcon} from './work';
+import {LogoIcon} from './logo';
 
-export {LogoIcon} from './logo';
 export {WeatherIcon} from './weather';
 
 // Keyed by the `path` of each entry in Config::CONFIG (app/models/config.rb),
@@ -77,6 +77,7 @@ const ICONS = {
   paperclip: PaperclipIcon,
   alert: AlertIcon,
   ...WEATHER_ICONS,
+  logo: LogoIcon,
 };
 
 export function Icon({name, size, color}) {

@@ -1,6 +1,6 @@
 import {StyleSheet, View, Text, ScrollView} from 'react-native';
 
-import {LogoIcon} from '../icons';
+import {Icon} from '../icons';
 import {Platform} from 'react-native';
 import {SidebarApplication} from './SidebarApplication';
 import {SidebarNowPlaying} from '../music/SidebarNowPlaying';
@@ -26,7 +26,7 @@ export function Sidebar() {
     <View style={styles.sidebar}>
       <ScrollView contentContainerStyle={styles.sidebarApps}>
         <View style={styles.row}>
-          <LogoIcon size={24} color={useColor("primary")} />
+          <Icon name="logo" size={24} color={useColor("primary")} />
           <Text style={styles.name}>All in One</Text>
         </View>
 
