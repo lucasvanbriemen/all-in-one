@@ -26,7 +26,7 @@ export function Greeting() {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   content: {
     gap: 8,
   },
