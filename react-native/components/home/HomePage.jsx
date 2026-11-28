@@ -47,7 +47,7 @@ export function HomePage() {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   compactStats: { flexWrap: 'wrap', gap: 8 },
   compactMain: { flex: 0, flexDirection: 'column', gap: 16 },
   notificationsContainer: {
