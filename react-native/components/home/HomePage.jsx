@@ -14,7 +14,6 @@ export function HomePage() {
   const styles = createStyles();
   const serverData = useApi('/server_data').data;
   const notificationStacks = useApi('/notifications/stacks').data;
-  const season = useSeason();
 
   return (
     <View style={styles.content}>
@@ -22,18 +21,9 @@ export function HomePage() {
 
       <View style={[styles.statsContainer, compact && styles.compactStats]}>
         {serverData && serverData.map((data, index) => (
-          <Stat key={index} value={data.value} label={grinchLabel(season, data)} attentionLevel={data.importance_level}/>
+          <Stat key={index} value={data.value} label={data.label} attentionLevel={data.importance_level}/>
         ))}
-        <CountdownStat />
       </View>
-
-      {season.decorated && (season.phase === 'advent' || season.phase === 'christmas') && (
-        <View style={[styles.seasonalRow, compact && styles.seasonalRowCompact]}>
-          <AdventCalendar />
-          {!compact && <ChristmasTreeCard />}
-          {!compact && <NaughtyNiceCard />}
-        </View>
-      )}
 
       <View style={[styles.mainContent, compact && styles.compactMain]}>
         <View style={compact ? undefined : styles.notificationsContainer}>
@@ -55,12 +45,6 @@ export function HomePage() {
       </View>
     </View>
   );
-}
-
-/** A server stat in trouble, during the season, is the Grinch's doing. */
-function grinchLabel(season, data) {
-  if (!season.decorated || data.importance_level !== 'high') return data.label;
-  return `🟢 The Grinch stole your ${String(data.label).toLowerCase()}`;
 }
 
 const createStyles = colors => StyleSheet.create({
