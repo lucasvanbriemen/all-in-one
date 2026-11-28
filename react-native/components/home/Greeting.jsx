@@ -1,25 +1,25 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import { StyleSheet, Text, View} from 'react-native';
 
-import {NewYearCountdown} from '../seasonal/Countdowns';
-import {useSeason} from '../seasonal/useSeason';
+import { compact } from '../useCompactLayout';
 import {describeWeather} from '../seasonal/data';
 import { useApi } from "../useApi";
 import {greeting} from './greeting';
 
 export function Greeting() {
   const styles = createStyles();
-  const season = useSeason();
   const currentWeather = useApi('/weather').data;
   const date = new Date();
-  const greetingText = greeting.generateGreeting({...season, weather: describeWeather(currentWeather).kind});
+  const greetingText = greeting.generateGreeting({weather: describeWeather(currentWeather).kind});
 
-  if (season.decorated && season.phase === 'nye') {
-    return <NewYearCountdown />;
+  const isCompact = compact();
+
+  if (isCompact) {
+    return null;
   }
 
   return (
-    <View style={[styles.content, season.decorated && styles.decorated]}>
+    <View style={[styles.content]}>
       <Text style={styles.date}>{date.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })} · {currentWeather?.feels_like} {currentWeather?.condition}</Text>
       <Text style={styles.greeting}>{greetingText}</Text>
     </View>
@@ -37,7 +37,4 @@ const createStyles = colors => StyleSheet.create({
   date: {
     fontSize: 14,
   },
-  decorated: {
-    marginTop: 16,
-  }
 });
