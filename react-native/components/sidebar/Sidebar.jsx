@@ -5,6 +5,7 @@ import {Platform} from 'react-native';
 import {SidebarApplication} from './SidebarApplication';
 import {SidebarNowPlaying} from '../music/SidebarNowPlaying';
 import {useApi} from '../useApi';
+import { useColor } from "../theme"
 
 function shouldBeVisible(allowedPlatforms) {
   const currentPlatform = Platform.OS.toLowerCase();
@@ -24,7 +25,7 @@ export function Sidebar() {
       <View style={styles.sidebar}>
         <View style={styles.row}>
           <View>
-            <LogoIcon size={24} color="red" />
+            <LogoIcon size={24} color={useColor("primary")} />
           </View>
           <Text style={styles.name}>All in One</Text>
         </View>

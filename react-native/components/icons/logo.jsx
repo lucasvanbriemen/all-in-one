@@ -1,14 +1,6 @@
 import React from 'react';
 import Svg, {Path} from 'react-native-svg';
 
-/**
- * The app mark, from `logo.svg`.
- *
- * Unlike the sidebar glyphs it is a single filled path on its own viewBox, so
- * it does not go through `Glyph` — the source file paints itself with
- * `var(--primary)`, which React Native has no cascade for, so the colour is
- * passed in instead.
- */
 export function LogoIcon({size = 24, color}) {
   return (
     <Svg width={size} height={size} viewBox="117 14 116.7 116.7">
