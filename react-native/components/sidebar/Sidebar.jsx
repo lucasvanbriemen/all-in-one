@@ -49,6 +49,8 @@ const createStyles = () => StyleSheet.create({
     flexDirection: 'column',
     gap: 8,
     width: 240,
+    borderRadius: 16,
+    overflow: 'hidden',
   },
   row: {
     paddingVertical: 8,
