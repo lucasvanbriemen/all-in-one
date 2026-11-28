@@ -1,7 +1,7 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import { StyleSheet, Text, View} from 'react-native';
 
-import { compact } from '../useCompactLayout';
+import { useCompactLayout } from '../useCompactLayout';
 import {describeWeather} from '../seasonal/data';
 import { useApi } from "../useApi";
 import {greeting} from './greeting';
@@ -12,7 +12,7 @@ export function Greeting() {
   const date = new Date();
   const greetingText = greeting.generateGreeting({weather: describeWeather(currentWeather).kind});
 
-  const isCompact = compact();
+  const isCompact = useCompactLayout();
 
   if (isCompact) {
     return null;
