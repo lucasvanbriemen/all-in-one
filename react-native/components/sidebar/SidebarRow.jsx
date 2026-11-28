@@ -50,5 +50,6 @@ const createStyles = () => StyleSheet.create({
   },
   labelSelected: {
     color: useColor('on-primary-container'),
+    fontWeight: 'bold',
   },
 });
