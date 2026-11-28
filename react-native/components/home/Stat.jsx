@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import React from 'react';
 import { useCompactLayout } from '../useCompactLayout';
+import { useColor } from '../theme';
 
 export function Stat({value, label, attentionLevel = "low"}) {
   const compact = useCompactLayout();
@@ -26,21 +27,27 @@ const createStyles = colors => StyleSheet.create({
   compactLabel: { fontSize: 16 },
   mediumContainer: {
     borderWidth: 2,
+    borderColor: useColor('warning'),
+    backgroundColor: useColor('warning-container'),
+    borderWidth: 2,
   },
   highContainer: {
     borderWidth: 2,
+    borderColor: useColor('error'),
+    backgroundColor: useColor('error-container'),
+    borderWidth: 2,
   },
   content: {
-    borderWidth: 2,
     padding: 16,
-    borderRadius: 16,
+    borderRadius: 24,
     flex: 1,
+    backgroundColor: useColor('surface-at-1'),
   },
   value: {
-    fontSize: 32,
+    fontSize: 24,
     fontWeight: 'bold',
   },
   label: {
-    fontSize: 24,
+    fontSize: 16,
   },
 });
