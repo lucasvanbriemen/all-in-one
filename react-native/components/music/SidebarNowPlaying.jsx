@@ -42,14 +42,14 @@ export function SidebarNowPlaying() {
         onPress={() => (playing ? player.pause() : player.resume())}
         accessibilityLabel={playing ? 'Pause' : 'Play'}
         style={({pressed}) => [styles.control, pressed && styles.controlPressed]}>
-        <Icon name={playing ? 'pause' : 'play'} size={18} color={onSurface} />
+        <Icon name={playing ? 'pause' : 'play'} size={18} color={"red"} />
       </Pressable>
 
       <Pressable
         onPress={() => player.next(set, get)}
         accessibilityLabel="Next"
         style={({pressed}) => [styles.control, pressed && styles.controlPressed]}>
-        <Icon name="next" size={18} color={onSurface} />
+        <Icon name="next" size={18} color={"red"} />
       </Pressable>
     </View>
   );

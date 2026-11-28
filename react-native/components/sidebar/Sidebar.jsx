@@ -24,7 +24,7 @@ export function Sidebar() {
 
   return (
     <View style={{width: 240, overflow: 'hidden'}}>
-      <View style={styles.sidebar}>
+      <ScrollView contentContainerStyle={styles.sidebar}>
         <View style={styles.row}>
           <View>
             <LogoIcon size={24} color={useColor("primary")} />
@@ -32,14 +32,12 @@ export function Sidebar() {
           <Text style={styles.name}>All in One</Text>
         </View>
 
-        <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollView}>
-          {items.map(([key, item]) => (
-            <SidebarApplication key={key + item.app} item={item} app={key} />
-          ))}
-        </ScrollView>
+        {items.map(([key, item]) => (
+          <SidebarApplication key={key + item.app} item={item} app={key} />
+        ))}
 
         <SidebarNowPlaying />
-      </View>
+      </ScrollView>
     </View>
   );
 }
@@ -63,9 +61,6 @@ const createStyles = () => StyleSheet.create({
     fontSize: 15,
     fontWeight: 600,
     color: useColor('on-surface'),
-  },
-  scroll: {
-    flex: 1,
   },
   scrollView: {
     gap: 12,

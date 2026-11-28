@@ -2,7 +2,6 @@ import {Image, Pressable, StyleSheet, Text, View, ScrollView} from 'react-native
 
 import {Icon} from '../icons';
 import {player} from './player';
-import {ChristmasMeter} from '../seasonal/ChristmasMeter';
 import {SnowCap} from '../seasonal/SnowCap';
 import {useAppContext} from '../../context/AppContext';
 import {LikedSongs} from './LikedSongs';
@@ -60,8 +59,6 @@ export function NowPlayingCard() {
                 color={get('music.repeat') ? styles.controlText.color : styles.controlInactiveText.color}
               />
             </Pressable>
-
-            <ChristmasMeter />
           </View>
         </>
       )}
