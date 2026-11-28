@@ -23,7 +23,10 @@ export function Stat({value, label, attentionLevel = "low"}) {
 }
 
 const createStyles = () => StyleSheet.create({
-  compact: { flexBasis: '45%', flexGrow: 1, padding: 12 },
+  compact: { 
+    flexGrow: 1,
+    flexBasis: '45%',
+  },
   mediumContainer: {
     borderWidth: 2,
     borderColor: useColor('warning'),
@@ -48,6 +51,8 @@ const createStyles = () => StyleSheet.create({
     borderRadius: 24,
     flex: 1,
     backgroundColor: useColor('surface-at-1'),
+    borderWidth: 1,
+    borderColor: useColor('outline-variant'),
   },
   value: {
     fontSize: 24,

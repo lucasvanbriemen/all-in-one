@@ -19,7 +19,7 @@ export function HomePage() {
     <View style={styles.content}>
       <Greeting />
 
-      <View style={[styles.statsContainer, compact && styles.compactStats]}>
+      <View style={[styles.statsContainer, compact && styles.compact]}>
         {serverData && serverData.map((data, index) => (
           <Stat key={index} value={data.value} label={data.label} attentionLevel={data.importance_level}/>
         ))}
@@ -48,8 +48,6 @@ export function HomePage() {
 }
 
 const createStyles = () => StyleSheet.create({
-  compactStats: { flexWrap: 'wrap', gap: 8 },
-  compactMain: { flex: 0, flexDirection: 'column', gap: 16 },
   notificationsContainer: {
     flex: 2,
   },
@@ -63,6 +61,7 @@ const createStyles = () => StyleSheet.create({
   },
   statsContainer: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 16,
   },
   greeting: {
