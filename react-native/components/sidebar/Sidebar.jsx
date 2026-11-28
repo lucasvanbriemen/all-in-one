@@ -23,32 +23,32 @@ export function Sidebar() {
   const styles = createStyles();
 
   return (
-    <View style={{width: 240, overflow: 'hidden'}}>
-      <ScrollView contentContainerStyle={styles.sidebar}>
+    <View style={styles.sidebar}>
+      <ScrollView contentContainerStyle={styles.sidebarApps}>
         <View style={styles.row}>
-          <View>
-            <LogoIcon size={24} color={useColor("primary")} />
-          </View>
+          <LogoIcon size={24} color={useColor("primary")} />
           <Text style={styles.name}>All in One</Text>
         </View>
 
         {items.map(([key, item]) => (
           <SidebarApplication key={key + item.app} item={item} app={key} />
         ))}
-
-        <SidebarNowPlaying />
       </ScrollView>
+
+      <SidebarNowPlaying />
     </View>
   );
 }
 
 const createStyles = () => StyleSheet.create({
+  sidebarApps: {
+    gap: 12,
+    paddingBottom: 16,
+  },
   sidebar: {
-    flex: 1,
-    paddingTop: 16,
-    paddingHorizontal: 12,
     flexDirection: 'column',
     gap: 8,
+    width: 240,
   },
   row: {
     paddingVertical: 8,

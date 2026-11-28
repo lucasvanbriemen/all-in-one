@@ -131,6 +131,7 @@ const useStyles = () => StyleSheet.create({
   appWrapper: {
     flex: 1,
     flexDirection: 'row',
+    gap: 16,
     padding: 16,
     backgroundColor: colorWithTransparency('surface', 0.25),
   },
