@@ -4,11 +4,6 @@ import {Icon} from '../icons';
 import {player} from './player';
 import {useAppContext} from '../../context/AppContext';
 
-/**
- * Mini player pinned to the bottom of the sidebar (like Apple Music's), so
- * nothing floats over the content card. Styled like the sidebar's group
- * containers: a faint see-through lift on the sidebar material.
- */
 export function SidebarNowPlaying() {
   const styles = createStyles();
   const {get, set} = useAppContext();
@@ -28,15 +23,11 @@ export function SidebarNowPlaying() {
 
   return (
     <View style={styles.card}>
-      <Pressable onPress={openMusic} style={styles.info} accessibilityLabel="Open music">
-        {image
-          ? <Image source={{uri: image}} style={styles.artwork} />
-          : <View style={[styles.artwork, styles.artworkEmpty]} />}
-        <View style={styles.text}>
-          <Text style={styles.title} numberOfLines={1}>{title}</Text>
-          <Text style={styles.artist} numberOfLines={1}>{get('music.now-playing.artist') ?? 'Unknown artist'}</Text>
-        </View>
-      </Pressable>
+      <Image source={{uri: image}} style={styles.artwork} />
+      <View style={styles.text}>
+        <Text style={styles.title} numberOfLines={1}>{title}</Text>
+        <Text style={styles.artist} numberOfLines={1}>{get('music.now-playing.artist') ?? 'Unknown artist'}</Text>
+      </View>
 
       <Pressable
         onPress={() => (playing ? player.pause() : player.resume())}
@@ -55,7 +46,7 @@ export function SidebarNowPlaying() {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -76,8 +67,6 @@ const createStyles = colors => StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 6,
-  },
-  artworkEmpty: {
   },
   text: {
     flex: 1,
