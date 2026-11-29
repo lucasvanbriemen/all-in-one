@@ -8,6 +8,7 @@ import {Greeting} from './Greeting';
 import {ReminderCard} from './ReminderCard';
 import { useApi } from "../useApi";
 import {useCompactLayout} from '../useCompactLayout';
+import { useColor } from '../theme';
 
 export function HomePage() {
   const compact = useCompactLayout();
@@ -50,6 +51,9 @@ export function HomePage() {
 const createStyles = () => StyleSheet.create({
   notificationsContainer: {
     flex: 2,
+    backgroundColor: useColor("surface-at-1"),
+    borderRadius: 16,
+    padding: 16
   },
   itemRow: {
     flex: 1,

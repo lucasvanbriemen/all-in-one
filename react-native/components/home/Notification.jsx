@@ -6,6 +6,7 @@ import {Icon} from '../icons';
 import {api} from '../api';
 import {openSource, push} from '../push';
 import {useAppContext} from '../../context/AppContext';
+import { useColor } from '../theme';
 
 // Splits a source the same way openSource does: only the first two dots
 // separate parts, since WhatsApp JIDs contain dots themselves.
@@ -218,11 +219,12 @@ function EmailActions({emailId, onDone, styles}) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   notification: {
     padding: 16,
     borderRadius: 16,
     marginBottom: 8,
+    backgroundColor: useColor("surface-at-2")
   },
   notificationExpanded: {
     borderWidth: 1,
