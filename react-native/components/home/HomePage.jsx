@@ -51,7 +51,8 @@ const createStyles = () => StyleSheet.create({
     borderRadius: 16,
     padding: 16,
     flexGrow: 2,
-    backgroundColor: useColor("surface-at-1")
+    backgroundColor: useColor("surface-at-1"),
+    gap: 16
   },
   itemRow: {
     flex: 1,

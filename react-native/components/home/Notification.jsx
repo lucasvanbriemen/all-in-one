@@ -25,7 +25,7 @@ export function NotificationStack({stack}) {
   }
 
   return (
-    <View style={[styles.notification]}>
+    <View style={styles.notification}>
       <Pressable style={styles.text} onPress={openStack}>
         <View style={styles.titleRow}>
           <Text style={styles.title} numberOfLines={1}>{stack.title}</Text>
@@ -57,5 +57,12 @@ function Description({preview, stack, styles}) {
 }
 
 const createStyles = () => StyleSheet.create({
-  
+  notification: {
+    backgroundColor: useColor("surface-at-2"),
+    padding: 8,
+    borderRadius: 16,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between"
+  }
 });
