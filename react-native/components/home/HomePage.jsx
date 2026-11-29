@@ -11,7 +11,19 @@ import {useCompactLayout} from '../useCompactLayout';
 import { useColor } from '../theme';
 
 function sortServerData(data) {
-  return data.slice().sort((a, b) => b.importance_level - a.importance_level);
+  const IMPORTANCE_LEVELS = {
+    high: 3,
+    medium: 2,
+    low: 1
+  };
+
+  const show_limit = 4
+
+  let sortedData = data.slice().sort(
+    (a, b) => (IMPORTANCE_LEVELS[b.importance_level] ?? 0) - (IMPORTANCE_LEVELS[a.importance_level] ?? 0)
+  )
+
+  return sortedData.slice(0, show_limit);
 }
 
 export function HomePage() {
