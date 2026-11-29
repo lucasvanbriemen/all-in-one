@@ -10,6 +10,10 @@ import { useApi } from "../useApi";
 import {useCompactLayout} from '../useCompactLayout';
 import { useColor } from '../theme';
 
+function sortServerData(data) {
+  return data.slice().sort((a, b) => b.importance_level - a.importance_level);
+}
+
 export function HomePage() {
   const compact = useCompactLayout();
   const styles = createStyles();
@@ -21,7 +25,7 @@ export function HomePage() {
       <Greeting />
 
       <View style={[styles.statsContainer, compact && styles.compact]}>
-        {serverData && serverData.map((data, index) => (
+        {serverData && sortServerData(serverData).map((data, index) => (
           <Stat key={index} value={data.value} label={data.label} attentionLevel={data.importance_level}/>
         ))}
       </View>
