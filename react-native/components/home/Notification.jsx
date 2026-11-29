@@ -40,7 +40,7 @@ export function NotificationStack({stack}) {
       </Pressable>
 
       <Pressable onPress={dismiss} hitSlop={8}>
-        <Icon name="cross" size={24} color={"red"} />
+        <Icon name="cross" size={24} color={useColor("on-surface-variant")} />
       </Pressable>
     </View>
   );
