@@ -26,34 +26,30 @@ export function NotificationStack({stack}) {
   }
 
   return (
-    <View style={[styles.notification, expanded && styles.notificationExpanded]}>
-      <View style={styles.row}>
-        <Pressable style={styles.text} onPress={openStack}>
-          <View style={styles.titleRow}>
-            <Text style={styles.title} numberOfLines={1}>{stack.title}</Text>
-            {stack.count > 1 && (
-              <View style={styles.badge}>
-                <Text style={styles.badgeText}>{stack.count}</Text>
-              </View>
-            )}
-          </View>
-          {!expanded && stack.senders.length > 1 && (
-            <Text style={styles.hint} numberOfLines={1}>{senderSummary(stack.senders)}</Text>
+    <View style={[styles.notification]}>
+      <Pressable style={styles.text} onPress={openStack}>
+        <View style={styles.titleRow}>
+          <Text style={styles.title} numberOfLines={1}>{stack.title}</Text>
+          {stack.count > 1 && (
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>{stack.count}</Text>
+            </View>
           )}
-          <Preview preview={latest} stack={stack} expanded={expanded} styles={styles} />
-        </Pressable>
+        </View>
+        {!expanded && stack.senders.length > 1 && (
+          <Text style={styles.hint} numberOfLines={1}>{senderSummary(stack.senders)}</Text>
+        )}
+        <Description preview={latest} stack={stack} expanded={expanded} styles={styles} />
+      </Pressable>
 
-        <Pressable onPress={dismiss} hitSlop={8}>
-          <Icon name="cross" size={24} color={styles.accent.color} />
-        </Pressable>
-      </View>
+      <Pressable onPress={dismiss} hitSlop={8}>
+        <Icon name="cross" size={24} color={styles.accent.color} />
+      </Pressable>
     </View>
   );
 }
 
-// In a channel or group the card is titled with the chat, so each line names
-// its sender; in a DM, or for an email, the title already says it.
-function Preview({preview, stack, expanded, styles}) {
+function Description({preview, stack, expanded, styles}) {
   const sender = preview.title && preview.title !== stack.title ? `${preview.title}: ` : '';
   return (
     <Text style={styles.body} numberOfLines={expanded ? undefined : 2}>
