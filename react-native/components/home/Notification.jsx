@@ -1,5 +1,4 @@
 import {ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View} from 'react-native';
-import {CategoryGroup, createStyles as createMoneyStyles} from '../money/UncategorizedTransactions';
 import React, {useEffect, useState} from 'react';
 
 import {Icon} from '../icons';
@@ -8,33 +7,15 @@ import {openSource, push} from '../push';
 import {useAppContext} from '../../context/AppContext';
 import { useColor } from '../theme';
 
-// Splits a source the same way openSource does: only the first two dots
-// separate parts, since WhatsApp JIDs contain dots themselves.
-function parseSource(source) {
-  const [kind, section, ...rest] = String(source || '').split('.');
-  return {kind, section, id: rest.join('.')};
-}
-
-// Kinds that get follow-up actions when tapped; anything else opens directly.
-
-// All unread notifications of one source (a chat, an email, a transaction) as
-// a single card: the newest on top, a few more when expanded.
 export function NotificationStack({stack}) {
   const styles = createStyles();
   const {set} = useAppContext();
 
-  const [dismissed, setDismissed] = useState(false);
   const [expanded, setExpanded] = useState(false);
-  const source = parseSource(stack.source);
   const [latest, ...earlier] = stack.previews;
-  const hidden = stack.count - stack.previews.length;
-
-  // A dismissed chat comes back as the same stack when a new message arrives.
-  useEffect(() => setDismissed(false), [latest?.id]);
 
   // Clears the stack without a read receipt; "Mark as read" sends one.
   async function dismiss() {
-    setDismissed(true);
     await api.post('/notifications/mark_as_read', {source: stack.source});
     push.syncDelivered();
   }
@@ -43,8 +24,6 @@ export function NotificationStack({stack}) {
     dismiss();
     openSource(set, stack.source);
   }
-
-  if (dismissed || !latest) return null;
 
   return (
     <View style={[styles.notification, expanded && styles.notificationExpanded]}>
@@ -139,39 +118,13 @@ const createStyles = () => StyleSheet.create({
     marginTop: 12,
     gap: 8,
   },
-  categories: {
-    gap: 12,
-  },
   hint: {
     fontSize: 13,
-  },
-  error: {
-    fontSize: 13,
-  },
-  replyRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
   },
   input: {
     flex: 1,
     borderWidth: 1,
     borderRadius: 8,
     padding: 8,
-  },
-  button: {
-    alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 12,
-  },
-  buttonText: {
-    fontSize: 14,
-  },
-  primaryButton: {
-  },
-  primaryButtonText: {
-    fontSize: 14,
-    fontWeight: 'bold',
   },
 });
