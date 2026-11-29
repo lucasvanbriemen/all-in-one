@@ -27,13 +27,11 @@ export function HomePage() {
       </View>
 
       <View style={[styles.mainContent, compact && styles.compactMain]}>
-        <View style={compact ? undefined : styles.notificationsContainer}>
-          <ScrollView>
-            {Array.isArray(notificationStacks) && notificationStacks.map(stack => (
-              <NotificationStack key={stack.source} stack={stack} />
-            ))}
-          </ScrollView>
-        </View>
+        <ScrollView contentContainerStyle={styles.notificationsContainer}>
+          {Array.isArray(notificationStacks) && notificationStacks.map(stack => (
+            <NotificationStack key={stack.source} stack={stack} />
+          ))}
+        </ScrollView>
 
         <View style={styles.itemRow}>
           <NowPlayingCard />
@@ -50,10 +48,10 @@ export function HomePage() {
 
 const createStyles = () => StyleSheet.create({
   notificationsContainer: {
-    flex: 2,
-    backgroundColor: useColor("surface-at-1"),
     borderRadius: 16,
-    padding: 16
+    padding: 16,
+    flexGrow: 2,
+    backgroundColor: useColor("surface-at-1")
   },
   itemRow: {
     flex: 1,
