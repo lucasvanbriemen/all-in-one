@@ -5,6 +5,7 @@ import {player} from './player';
 import {SnowCap} from '../seasonal/SnowCap';
 import {useAppContext} from '../../context/AppContext';
 import {LikedSongs} from './LikedSongs';
+import { useColor } from '../theme';
 
 export function NowPlayingCard() {
   const styles = createStyles();
@@ -70,7 +71,7 @@ export function NowPlayingCard() {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   controlsContainer: {
     flexDirection: 'row',
     gap: 16,
@@ -79,6 +80,7 @@ const createStyles = colors => StyleSheet.create({
     paddingHorizontal: 16,
     borderRadius: 16,
     gap: 16,
+    backgroundColor: useColor('surface-at-1'),
 
     isPlaying: {
       padding: 16,

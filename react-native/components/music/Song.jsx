@@ -4,6 +4,7 @@ import {Icon} from '../icons';
 import {api} from '../api';
 import {useCompactLayout} from '../useCompactLayout';
 import {useState} from 'react';
+import { useColor } from '../theme';
 
 export function Song({song, isEven, onClick, rightLabel = null, compact}) {
   const styles = createStyles();
@@ -30,7 +31,7 @@ export function Song({song, isEven, onClick, rightLabel = null, compact}) {
 
       {!rightLabel && (
         <Pressable style={[styles.likeButton, isLiked && styles.isLiked]} onPress={toggleLike}>
-          <Icon name={isLiked ? "heart" : "heart-outline"} size={16} color={isLiked ? "red" : "red"} />
+          <Icon name={isLiked ? "heart" : "heart-outline"} size={16} color={isLiked ? useColor('on-secondary-container') : useColor('on-surface')} />
         </Pressable>
       )}
       {rightLabel && (
@@ -68,15 +69,18 @@ const createStyles = colors => StyleSheet.create({
     borderRadius: 16,
   },
   evenBackground: {
+    backgroundColor: useColor('surface-at-2'),
   },
   textContainer: {
     flex: 1,
   },
   likeButton: {
     padding: 8,
+    backgroundColor: useColor('surface-at-2'),
     borderRadius: 8,
   },
   isLiked: {
+    backgroundColor: useColor('secondary-container'),
   },
   pressable: {
     flex: 1,

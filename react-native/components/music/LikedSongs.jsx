@@ -4,6 +4,7 @@ import {Song} from './Song';
 import { useApi } from '../useApi';
 import {player} from './player';
 import {useAppContext} from '../../context/AppContext';
+import { useColor } from '../theme';
 import {useBottomInset, useCompactLayout} from '../useCompactLayout';
 
 export function LikedSongs({compact, limit}) {
@@ -18,8 +19,8 @@ export function LikedSongs({compact, limit}) {
   return (
     <ScrollView style={styles.content} contentContainerStyle={{paddingBottom: bottomInset}}>
       <View style={[styles.details, isCompact && styles.detailsCompact]}>
-        <Text style={styles.greeting}>Liked Songs</Text>
-        <Text style={styles.subheading}>{likedSongs.length} songs, {(likedSongs.reduce((total, song) => total + song.duration, 0) / 60).toFixed(0)} minutes</Text>
+        <Text style={styles.title}>Liked Songs</Text>
+        <Text style={styles.subtitle}>{likedSongs.length} songs, {(likedSongs.reduce((total, song) => total + song.duration, 0) / 60).toFixed(0)} minutes</Text>
         <Pressable onPress={() => player.playPlaylist(likedSongs, set, null, get)} style={styles.playAllButton}>
           <Text style={styles.playAllButtonText}>Play All</Text>
         </Pressable>
@@ -33,22 +34,26 @@ export function LikedSongs({compact, limit}) {
 }
 
 const createStyles = colors => StyleSheet.create({
-  greeting: {
+  title: {
     fontSize: 24,
     fontWeight: 'bold',
+    color: useColor('on-surface'),
   },
-  subheading: {
+  subtitle: {
     fontSize: 16,
-    marginVertical: 8
+    marginVertical: 8,
+    color: useColor('secondary'),
   },
   playAllButton: {
     padding: 12,
     borderRadius: 100,
     alignItems: 'center',
-    marginVertical: 16,
+    marginTop: 16,
+    backgroundColor: useColor('primary-container'),
  },
   playAllButtonText: {
     fontWeight: 'bold',
+    color: useColor('on-primary-container'),
   },
   details: {
     marginVertical: 24,
