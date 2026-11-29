@@ -28,7 +28,7 @@ export function NotificationStack({stack}) {
     <View style={styles.notification}>
       <Pressable style={styles.text} onPress={openStack}>
         <View style={styles.titleRow}>
-          <Text style={styles.title} numberOfLines={1}>{stack.title}</Text>
+          <Text style={styles.titleRow.title} numberOfLines={1}>{stack.title}</Text>
           {stack.count > 1 && (
             <View style={styles.badge}>
               <Text style={styles.badgeText}>{stack.count}</Text>
@@ -59,10 +59,41 @@ function Description({preview, stack, styles}) {
 const createStyles = () => StyleSheet.create({
   notification: {
     backgroundColor: useColor("surface-at-2"),
-    padding: 8,
+    padding: 16,
     borderRadius: 16,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between"
-  }
+  },
+  titleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+
+    title: {
+      color: useColor("on-surface"),
+      fontSize: 16,
+      fontWeight: "bold"
+    }
+  },
+  text: {
+    gap: 4,
+  },
+  badge: {
+    backgroundColor: useColor("primary-container"),
+    borderRadius: 8,
+    paddingHorizontal: 4,
+    paddingVertical: 2,
+  },
+  badgeText: {
+    color: useColor("on-primary-container"),
+    fontSize: 12,
+  },
+  body: {
+    color: useColor("on-surface-variant"),
+    fontSize: 14,
+  },
+  sender: {
+    fontWeight: "bold",
+  },
 });
