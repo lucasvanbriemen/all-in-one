@@ -4,6 +4,7 @@ import {Reminder} from './Reminder';
 import {ReminderForm} from './ReminderForm';
 import {SnowCap} from '../seasonal/SnowCap';
 import { useApi } from "../useApi";
+import { useColor } from "../theme";
 
 export function ReminderCard() {
   const styles = createStyles();
@@ -32,6 +33,7 @@ const createStyles = colors => StyleSheet.create({
     flex: 0,
     padding: 16,
     borderRadius: 16,
+    backgroundColor: useColor('surface-at-1'),
   },
   title: {
     fontSize: 18,

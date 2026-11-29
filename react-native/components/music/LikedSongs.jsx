@@ -33,7 +33,7 @@ export function LikedSongs({compact, limit}) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
