@@ -9,6 +9,7 @@ import {useApi} from '../useApi';
 import {format} from './format';
 import {useBottomInset, useCompactLayout} from '../useCompactLayout';
 import {useAppContext} from '../../context/AppContext';
+import { OverviewCard } from './OverviewCard';
 
 export function MoneyPage() {
   const {get} = useAppContext();
@@ -34,9 +35,10 @@ function MoneyOverview() {
       </View>
 
       <ScrollView contentContainerStyle={{paddingBottom: bottomInset}}>
+        <OverviewCard />
         <GiftBudget />
         {recurring && recurring?.map((data, index) => (
-          <View>
+          <View key={index}>
             <Text>{data.counterparty}: {format.money(data.amount)}</Text>
           </View>
         ))}
