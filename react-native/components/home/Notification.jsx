@@ -16,7 +16,6 @@ function parseSource(source) {
 }
 
 // Kinds that get follow-up actions when tapped; anything else opens directly.
-const EXPANDABLE = ['transactions', 'messages', 'email'];
 
 // All unread notifications of one source (a chat, an email, a transaction) as
 // a single card: the newest on top, a few more when expanded.
@@ -27,7 +26,6 @@ export function NotificationStack({stack}) {
   const [dismissed, setDismissed] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const source = parseSource(stack.source);
-  const expandable = EXPANDABLE.includes(source.kind) || stack.count > 1;
   const [latest, ...earlier] = stack.previews;
   const hidden = stack.count - stack.previews.length;
 
@@ -51,7 +49,7 @@ export function NotificationStack({stack}) {
   return (
     <View style={[styles.notification, expanded && styles.notificationExpanded]}>
       <View style={styles.row}>
-        <Pressable style={styles.text} onPress={expandable ? () => setExpanded(!expanded) : openStack}>
+        <Pressable style={styles.text} onPress={openStack}>
           <View style={styles.titleRow}>
             <Text style={styles.title} numberOfLines={1}>{stack.title}</Text>
             {stack.count > 1 && (
