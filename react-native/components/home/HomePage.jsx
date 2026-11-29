@@ -53,10 +53,6 @@ export function HomePage() {
           <NowPlayingCard />
           <ReminderCard />
         </View>
-
-        <View style={styles.moneyColumn}>
-          <OverviewCard />
-        </View>
       </View>
     </View>
   );
