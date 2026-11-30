@@ -3,10 +3,12 @@ import {Image, Pressable, StyleSheet, Text, View} from 'react-native';
 import {Icon} from '../icons';
 import {player} from './player';
 import {useAppContext} from '../../context/AppContext';
+import { useColor, colorWithTransparency } from "../theme"
 
 export function SidebarNowPlaying() {
   const styles = createStyles();
   const {get, set} = useAppContext();
+  const iconColor = useColor('on-surface');
 
   const title = get('music.now-playing.title');
   if (!title) {
@@ -15,11 +17,6 @@ export function SidebarNowPlaying() {
 
   const playing = get('music.now-playing.is-playing');
   const image = get('music.now-playing.image_url');
-
-  const openMusic = () => {
-    set('app.activeApp', 'music');
-    set('app.activeSidebarItem', 'songs');
-  };
 
   return (
     <View style={styles.card}>
@@ -33,14 +30,14 @@ export function SidebarNowPlaying() {
         onPress={() => (playing ? player.pause() : player.resume())}
         accessibilityLabel={playing ? 'Pause' : 'Play'}
         style={({pressed}) => [styles.control, pressed && styles.controlPressed]}>
-        <Icon name={playing ? 'pause' : 'play'} size={18} color={"red"} />
+        <Icon name={playing ? 'pause' : 'play'} size={18} color={iconColor} />
       </Pressable>
 
       <Pressable
         onPress={() => player.next(set, get)}
         accessibilityLabel="Next"
         style={({pressed}) => [styles.control, pressed && styles.controlPressed]}>
-        <Icon name="next" size={18} color={"red"} />
+        <Icon name="next" size={18} color={iconColor} />
       </Pressable>
     </View>
   );
@@ -55,6 +52,7 @@ const createStyles = () => StyleSheet.create({
     marginBottom: 12,
     borderRadius: 16,
     borderWidth: 1,
+    backgroundColor: colorWithTransparency('surface', 0.5)
   },
   info: {
     flex: 1,
