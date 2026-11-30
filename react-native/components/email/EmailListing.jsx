@@ -48,6 +48,5 @@ const createStyles = colors => StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     marginTop: 32,
-    color: colors.onSurfaceVariant,
   },
 });

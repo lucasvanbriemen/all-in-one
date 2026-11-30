@@ -77,7 +77,6 @@ const createStyles = colors => StyleSheet.create({
     alignItems: 'flex-start',
     padding: 16,
     borderRadius: 16,
-    ...surfaceStyle(colors, {variant: 'subtle'}),
   },
   senderImage: {
     width: 40,
@@ -91,7 +90,6 @@ const createStyles = colors => StyleSheet.create({
   subject: {
     fontSize: 20,
     fontWeight: '600',
-    color: colors.onSurface,
   },
   meta: {
     flexDirection: 'row',
@@ -100,16 +98,13 @@ const createStyles = colors => StyleSheet.create({
   },
   metaText: {
     fontSize: 13,
-    color: colors.onSurfaceVariant,
   },
   metaSeparator: {
     fontSize: 13,
-    color: colors.onSurfaceVariant,
     marginHorizontal: 6,
   },
   to: {
     fontSize: 13,
-    color: colors.onSurfaceVariant,
     marginTop: 2,
   },
 });

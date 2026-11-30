@@ -38,7 +38,6 @@ const createStyles = colors => StyleSheet.create({
     justifyContent: 'center'
   },
   backText: {
-    color: colors.primary,
     fontSize: 16
   },
   content: {

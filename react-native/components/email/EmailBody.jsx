@@ -28,7 +28,6 @@ export function EmailBody({detail}) {
 const createStyles = colors => StyleSheet.create({
   body: {
     flex: 1,
-    backgroundColor: colors.surfaceAt1,
     borderRadius: 16,
   },
 });

@@ -31,25 +31,18 @@ const createStyles = colors => StyleSheet.create({
     padding: 16,
     borderRadius: 16,
     marginTop: 8,
-    ...surfaceStyle(colors, {variant: 'subtle'}),
   },
   cardHovered: {
-    ...surfaceStyle(colors, {tone: "surfaceAt3"}),
   },
   cardSelected: {
-    ...surfaceStyle(colors, {tone: "primaryContainer"}),
-    borderColor: colors.primary,
-    borderTopColor: colors.primary,
     borderWidth: 2,
     padding: 15,
   },
   title: {
     flex: 1,
     fontSize: 18,
-    color: colors.onSurface,
   },
   subtitle: {
     fontSize: 16,
-    color: colors.onSurfaceVariant,
   },
 });
