@@ -16,7 +16,7 @@ export function Stat({value, label, attentionLevel = "low"}) {
 
   return (
     <View style={[styles.content, compact && styles.compact, attentionStyle[attentionLevel]]}>
-      <Text style={[styles.value, attentionStyle[attentionLevel]?.text ]}>{value}</Text>
+      <Text style={[styles.value, attentionStyle[attentionLevel]?.text ]} numberOfLines={1}>{value}</Text>
       <Text style={[styles.label, attentionStyle[attentionLevel]?.text ]}>{label}</Text>
     </View>
   );
