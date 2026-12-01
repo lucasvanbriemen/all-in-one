@@ -3,6 +3,7 @@ import {Pressable, StyleSheet, Text, View} from 'react-native';
 import {Icon} from '../icons';
 import {api} from '../api';
 import {format} from "../money/format";
+import { useColor } from '../theme';
 
 export function Reminder({reminder, onComplete}) {
   const styles = createStyles();
@@ -27,31 +28,31 @@ export function Reminder({reminder, onComplete}) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   reminder: {
-    ...surfaceStyle(colors, {variant: 'subtle'}),
     padding: 12,
     borderRadius: 12,
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 8,
+    backgroundColor: useColor('surface-at-2'),
   },
   text: {flex: 1},
   title: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: colors.onSurface,
+    color: useColor('on-surface'),
   },
   body: {
     fontSize: 14,
-    color: colors.onSurfaceVariant,
+    color: useColor('on-surface-variant'),
   },
   date: {
     fontSize: 12,
     marginTop: 4,
-    color: colors.outline,
+    color: useColor('outline'),
   },
   complete: {
-    color: colors.primary,
+    color: useColor('primary'),
   },
 });

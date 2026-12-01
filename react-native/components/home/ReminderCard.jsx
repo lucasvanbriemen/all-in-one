@@ -2,7 +2,6 @@ import {ScrollView, StyleSheet, Text, View} from 'react-native';
 
 import {Reminder} from './Reminder';
 import {ReminderForm} from './ReminderForm';
-import {SnowCap} from '../seasonal/SnowCap';
 import { useApi } from "../useApi";
 import { useColor } from "../theme";
 
@@ -13,7 +12,6 @@ export function ReminderCard() {
 
   return (
     <View style={styles.reminders}>
-      <SnowCap />
       <Text style={styles.title}>Reminders</Text>
       <ScrollView style={styles.reminderList}>
         {reminders && reminders.length === 0 && (
