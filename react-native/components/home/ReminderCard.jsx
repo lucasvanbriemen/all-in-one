@@ -13,14 +13,14 @@ export function ReminderCard() {
   return (
     <View style={styles.reminders}>
       <Text style={styles.title}>Reminders</Text>
-      <ScrollView style={styles.reminderList}>
+      <View style={styles.reminderList}>
         {reminders && reminders.length === 0 && (
           <Text style={styles.noReminders}>Nothing to remind you of right now.</Text>
         )}
         {reminders && reminders.map(reminder => (
           <Reminder key={reminder.id} reminder={reminder} onComplete={refresh}/>
         ))}
-      </ScrollView>
+      </View>
       <ReminderForm onCreate={refresh} />
     </View>
   );
