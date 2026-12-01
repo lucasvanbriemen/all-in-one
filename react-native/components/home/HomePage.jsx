@@ -49,10 +49,10 @@ export function HomePage() {
           ))}
         </ScrollView>
 
-        <View style={styles.itemRow}>
+        <ScrollView style={styles.itemRow} contentContainerStyle={styles.itemRowContainer}>
           <NowPlayingCard />
           <ReminderCard />
-        </View>
+        </ScrollView>
       </View>
     </View>
   );
@@ -67,6 +67,8 @@ const createStyles = () => StyleSheet.create({
   },
   itemRow: {
     flex: 1,
+  },
+  itemRowContainer: {
     gap: 16,
   },
   content: {
