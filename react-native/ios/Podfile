@@ -37,6 +37,9 @@ target 'AllInOne' do
       target.build_configurations.each do |bc|
         cur = bc.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
         bc.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = min_ios_version_supported if cur && cur.to_f < min_ios_version_supported.to_f
+
+        # fmt 11.0.2 (bundled by React Native) fails newer Xcode clang's consteval checks; build it as C++17 so it skips consteval.
+        bc.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17' if target.name == 'fmt'
       end
     end
   end

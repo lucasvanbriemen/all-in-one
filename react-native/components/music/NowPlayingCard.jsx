@@ -2,7 +2,6 @@ import {Image, Pressable, StyleSheet, Text, View, ScrollView} from 'react-native
 
 import {Icon} from '../icons';
 import {player} from './player';
-import {SnowCap} from '../seasonal/SnowCap';
 import {useAppContext} from '../../context/AppContext';
 import {LikedSongs} from './LikedSongs';
 import { useColor } from '../theme';
@@ -13,8 +12,6 @@ export function NowPlayingCard() {
 
   return (
     <View style={[styles.content, get('music.now-playing.title') && styles.content.isPlaying]}>
-      <SnowCap />
-
       {get('music.now-playing.title') && (
         <>
           <View style={styles.nowPlayingContainer}>
@@ -79,6 +76,7 @@ const createStyles = () => StyleSheet.create({
   content: {
     paddingHorizontal: 16,
     borderRadius: 16,
+    flexGrow: 1,
     gap: 16,
     backgroundColor: useColor('surface-at-1'),
 

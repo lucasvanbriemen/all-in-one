@@ -43,7 +43,7 @@ export function HomePage() {
       </View>
 
       <View style={[styles.mainContent, compact && styles.compactMain]}>
-        <ScrollView contentContainerStyle={styles.notificationsContainer}>
+        <ScrollView style={styles.notifications} contentContainerStyle={styles.notificationsContainer}>
           {Array.isArray(notificationStacks) && notificationStacks.map(stack => (
             <NotificationStack key={stack.source} stack={stack} />
           ))}
@@ -62,7 +62,6 @@ const createStyles = () => StyleSheet.create({
   notificationsContainer: {
     borderRadius: 16,
     padding: 16,
-    flexGrow: 2,
     backgroundColor: useColor("surface-at-1"),
     gap: 16
   },
@@ -100,5 +99,9 @@ const createStyles = () => StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     gap: 16,
+  },
+  notifications: {
+    flexGrow: 2,
+    flexBasis: 0,
   },
 });
