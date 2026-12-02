@@ -99,7 +99,10 @@ const createStyles = colors => StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 48,
   },
-  sectionText: { fontSize: 14 },
+  sectionText: {
+    fontSize: 14,
+    color: useColor("on-surface-variant")
+  },
   tab: {
     flex: 1,
     minHeight: 48,
