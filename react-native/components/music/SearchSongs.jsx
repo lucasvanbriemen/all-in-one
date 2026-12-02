@@ -6,6 +6,7 @@ import {api} from '../api';
 import {player} from './player';
 import {useAppContext} from '../../context/AppContext';
 import {useCompactLayout} from '../useCompactLayout';
+import { useColor } from "../theme"
 
 export function SearchSongs() {
   const styles = createStyles();
@@ -43,25 +44,19 @@ export function SearchSongs() {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   statsContainer: {
     flexDirection: 'row',
     gap: 16,
     paddingTop: 16,
   },
-  greeting: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    marginTop: 16,
-    color: colors.outline
-  },
   searchInput: {
-    borderColor: colors.outline,
+    borderColor: useColor("outline"),
     borderWidth: 1,
     borderRadius: 8,
     padding: 8,
     marginVertical: 16,
-    color: colors.outline,
+    color: useColor("on-surface"),
     width: '50%',
     alignSelf: 'center',
   },

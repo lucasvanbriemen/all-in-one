@@ -59,9 +59,11 @@ const createStyles = colors => StyleSheet.create({
   },
   title: {
     fontSize: 16,
+    color: useColor('on-surface'),
   },
   artist: {
     fontSize: 14,
+    color: useColor('secondary'),
   },
   image: {
     width: 32,
