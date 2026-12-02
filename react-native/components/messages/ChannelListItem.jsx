@@ -54,18 +54,15 @@ export const ChannelListItem = React.memo(function ChannelListItem({channel}) {
 
 const createStyles = colors => StyleSheet.create({
   hide: {
-    ...surfaceStyle(colors),
     borderRadius: 8,
     paddingHorizontal: 8,
     paddingVertical: 4,
   },
   hideText: {
-    color: colors.onSurfaceVariant,
     fontSize: 13,
   },
   channelItem: {
     padding: 16,
-    ...surfaceStyle(colors),
     borderRadius: 16,
     marginTop: 8,
     flexDirection: 'row',
@@ -79,13 +76,11 @@ const createStyles = colors => StyleSheet.create({
     name: {
       fontSize: 16,
       fontWeight: 500,
-      color: colors.onSurface,
     },
 
     lastMessage: {
       marginTop: 4,
       opacity: 0.7,
-      color: colors.onSurface,
     },
 
     author: {
@@ -93,20 +88,14 @@ const createStyles = colors => StyleSheet.create({
     },
 
     selected: {
-      backgroundColor: colors.primaryContainer,
-      color: colors.onPrimaryContainer,
     },
 
     selectedParrent: {
       borderWidth: 2,
       padding: 15,
-      borderColor: colors.primary,
-      borderTopColor: colors.primary,
     },
 
     unread: {
-      backgroundColor: colors.secondaryContainer,
-      color: colors.onSecondaryContainer,
     }
   },
 });

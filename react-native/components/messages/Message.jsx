@@ -235,7 +235,6 @@ const createStyles = colors => StyleSheet.create({
   },
   sender: {
     fontWeight: 'bold',
-    color: colors.primary
   },
   row: {
     marginTop: 16,
@@ -256,10 +255,8 @@ const createStyles = colors => StyleSheet.create({
   },
   swipeArrowText: {
     fontSize: 20,
-    color: colors.primary,
   },
   chatContainer: {
-    ...surfaceStyle(colors),
     paddingVertical: 8,
     paddingHorizontal: 12,
     borderRadius: 16,
@@ -273,7 +270,6 @@ const createStyles = colors => StyleSheet.create({
     gap: 8,
   },
   replyCount: {
-    color: colors.primary,
     fontWeight: 'bold',
     marginTop: 4,
   },
@@ -283,14 +279,11 @@ const createStyles = colors => StyleSheet.create({
     borderRadius: 25,
   },
   from_me: {
-    backgroundColor: colors.primaryContainer,
   },
   mentionsMe: {
     borderWidth: 1,
-    borderColor: colors.warning,
   },
   content: {
-    color: colors.onSurface,
   },
   meta: {
     flexDirection: 'row',
@@ -301,11 +294,9 @@ const createStyles = colors => StyleSheet.create({
   meta_item: {
     flexDirection: 'row',
     gap: 4,
-    ...surfaceStyle(colors),
     borderRadius: 8,
     paddingHorizontal: 4,
     paddingVertical: 2,
-    color: colors.onSurfaceVariant
   },
   timeRow: {
     flexDirection: 'row',
@@ -313,13 +304,10 @@ const createStyles = colors => StyleSheet.create({
     gap: 4,
   },
   status: {
-    color: colors.onSurfaceVariant,
   },
   statusRead: {
-    color: colors.primary,
   },
   statusError: {
-    color: colors.error,
   },
   reactions: {
     flexDirection: 'row',
@@ -327,7 +315,6 @@ const createStyles = colors => StyleSheet.create({
     gap: 4,
   },
   reaction: {
-    ...surfaceStyle(colors),
     borderRadius: 8,
     paddingHorizontal: 6,
     paddingVertical: 2,
@@ -335,10 +322,8 @@ const createStyles = colors => StyleSheet.create({
     borderColor: 'transparent',
   },
   reactionMine: {
-    borderColor: colors.primary,
   },
   reactionText: {
-    color: colors.onSurfaceVariant,
   },
   reactionImage: {
     width: 16,
@@ -356,7 +341,6 @@ const createStyles = colors => StyleSheet.create({
     gap: 4,
     padding: 4,
     borderRadius: 16,
-    ...surfaceStyle(colors),
   },
   pickerItem: {
     borderRadius: 12,
@@ -369,24 +353,19 @@ const createStyles = colors => StyleSheet.create({
     paddingHorizontal: 8,
   },
   pickerReplyText: {
-    color: colors.primary,
     fontWeight: '600',
   },
   quote: {
     borderLeftWidth: 3,
-    borderLeftColor: colors.primary,
     borderRadius: 8,
     paddingHorizontal: 8,
     paddingVertical: 4,
-    ...surfaceStyle(colors),
   },
   quoteSender: {
-    color: colors.primary,
     fontWeight: '600',
     fontSize: 13,
   },
   quoteBody: {
-    color: colors.onSurfaceVariant,
     fontSize: 13,
   },
   pickerEmoji: {

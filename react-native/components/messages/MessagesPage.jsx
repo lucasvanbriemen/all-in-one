@@ -17,7 +17,6 @@ export function MessagesPage() {
     <View style={styles.content}>
       {(compact && !get("messages.activeChannel") || !compact) && (
         <View style={styles.channelListing}>
-          {sidebarItem === 'whatsapp' && <GreetingsChecklist />}
           <ChannelListing type={sidebarItem} />
         </View>
       )}
@@ -44,7 +43,6 @@ export function MessagesPage() {
 
 const createStyles = colors => StyleSheet.create({
   activeChannelThread: {
-    ...surfaceStyle(colors),
     flex: 3,
   },
   content: {

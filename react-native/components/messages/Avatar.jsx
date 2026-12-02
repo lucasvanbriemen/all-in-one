@@ -27,12 +27,10 @@ export const Avatar = React.memo(function Avatar({uri, name, size = 32, style}) 
 
 const createStyles = colors => StyleSheet.create({
   fallback: {
-    backgroundColor: colors.secondary,
     alignItems: 'center',
     justifyContent: 'center',
   },
   initials: {
-    color: colors.onSecondary,
     fontWeight: '600',
   },
 });

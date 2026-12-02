@@ -193,7 +193,6 @@ const createStyles = colors => StyleSheet.create({
     name: {
       fontSize: 16,
       fontWeight: '600',
-      color: colors.onSurface,
     }
   },
   chatListing: {
@@ -203,7 +202,6 @@ const createStyles = colors => StyleSheet.create({
     marginBottom: 16,
   },
   dismissedBar: {
-    ...surfaceStyle(colors),
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -213,10 +211,8 @@ const createStyles = colors => StyleSheet.create({
     marginBottom: 8,
   },
   dismissedText: {
-    color: colors.onSurfaceVariant,
   },
   dismissedAction: {
-    color: colors.primary,
     fontWeight: '600',
   },
   channelDetails: {
@@ -240,13 +236,11 @@ const createStyles = colors => StyleSheet.create({
     fontSize: 16,
   },
   lastMessage: {
-    color: colors.secondary,
     fontSize: 14,
     marginTop: 4,
   },
   chatContainer: {
     marginTop: 8,
-    ...surfaceStyle(colors),
     padding: 16,
     borderRadius: 16,
     flexDirection: 'row',
@@ -259,27 +253,19 @@ const createStyles = colors => StyleSheet.create({
     marginRight: 16,
   },
   unreadChat: {
-    ...surfaceStyle(colors, {variant: 'primaryContainer'}),
-
-    borderColor: colors.primary,
-    borderTopColor: colors.primary,
     borderWidth: 2,
   },
   activeChat: {
-    backgroundColor: colors.primaryContainer,
     borderWidth: 2,
   },
   chatName: {
     fontSize: 16,
-    color: colors.onSurface,
   },
   activeChatName: {
-    color: colors.onPrimaryContainer,
   },
   loadMore: {
     textAlign: 'center',
     padding: 8,
-    color: colors.primary,
     fontSize: 18,
     fontWeight: '600',
   },

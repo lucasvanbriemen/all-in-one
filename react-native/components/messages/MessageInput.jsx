@@ -300,16 +300,13 @@ const createStyles = colors => StyleSheet.create({
   },
   input: {
     flex: 1,
-    ...surfaceStyle(colors),
     borderWidth: 1,
-    borderColor: colors.outlineVariant,
     borderRadius: 20,
     paddingHorizontal: 14,
     paddingVertical: 10,
     minHeight: 40,
     maxHeight: 160,
     fontSize: 15,
-    color: colors.onSurface,
     ...(Platform.OS === 'web' ? {outlineStyle: 'none'} : {}),
   },
   iconButton: {
@@ -320,10 +317,8 @@ const createStyles = colors => StyleSheet.create({
     justifyContent: 'center',
   },
   iconButtonActive: {
-    ...surfaceStyle(colors),
   },
   iconColor: {
-    color: colors.onSurfaceVariant,
   },
   sendButton: {
     width: 40,
@@ -331,16 +326,13 @@ const createStyles = colors => StyleSheet.create({
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.primaryContainer,
   },
   sendButtonIdle: {
-    ...surfaceStyle(colors),
   },
   sendButtonPressed: {
     opacity: 0.7,
   },
   sendIcon: {
-    color: colors.onPrimaryContainer,
   },
   attachment: {
     flexDirection: 'row',
@@ -348,7 +340,6 @@ const createStyles = colors => StyleSheet.create({
     gap: 12,
     padding: 8,
     borderRadius: 12,
-    ...surfaceStyle(colors),
   },
   quote: {
     flexDirection: 'row',
@@ -357,14 +348,11 @@ const createStyles = colors => StyleSheet.create({
     padding: 8,
     borderRadius: 12,
     borderLeftWidth: 3,
-    borderLeftColor: colors.primary,
-    ...surfaceStyle(colors),
   },
   quoteText: {
     flex: 1,
   },
   quoteSender: {
-    color: colors.primary,
     fontWeight: '600',
   },
   gifLabel: {
@@ -372,7 +360,6 @@ const createStyles = colors => StyleSheet.create({
     fontWeight: '700',
   },
   suggestions: {
-    ...surfaceStyle(colors),
     borderRadius: 12,
     paddingVertical: 4,
   },
@@ -384,7 +371,6 @@ const createStyles = colors => StyleSheet.create({
     paddingVertical: 6,
   },
   suggestionActive: {
-    backgroundColor: colors.surfaceVariant,
   },
   suggestionAvatar: {
     width: 22,
@@ -402,7 +388,6 @@ const createStyles = colors => StyleSheet.create({
   },
   suggestionName: {
     flex: 1,
-    color: colors.onSurface,
   },
   attachmentPreview: {
     width: 48,
@@ -411,6 +396,5 @@ const createStyles = colors => StyleSheet.create({
   },
   attachmentName: {
     flex: 1,
-    color: colors.secondary,
   },
 });

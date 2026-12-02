@@ -192,16 +192,12 @@ const createStyles = colors => StyleSheet.create({
     textDecorationLine: 'line-through',
   },
   mention: {
-    color: colors.primary,
     fontWeight: '600',
   },
   // Slack marks mentions of you in yellow; the warning tone is the theme's yellow.
   mentionMe: {
-    color: colors.onWarningContainer,
-    backgroundColor: colors.warningContainer,
   },
   link: {
-    color: colors.primary,
     textDecorationLine: 'underline',
   },
   inlineCode: {
@@ -219,7 +215,6 @@ const createStyles = colors => StyleSheet.create({
   },
   quote: {
     borderLeftWidth: 3,
-    borderLeftColor: colors.outline,
     paddingLeft: 8,
   },
 });
