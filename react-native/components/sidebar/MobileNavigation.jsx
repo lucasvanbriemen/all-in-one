@@ -1,6 +1,6 @@
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import React, { useEffect, useMemo, useState } from 'react';
-import { surfaceStyle, dStyles } from '../theme';
+import { useColor } from '../theme';
 
 import {NavigationBlur} from './NavigationBlur';
 import { api } from '../api';
@@ -111,5 +111,13 @@ const createStyles = colors => StyleSheet.create({
   tabText: {
     fontSize: 14,
     fontWeight: '600',
+    color: useColor("on-surface")
   },
+
+  selected: {
+    backgroundColor: useColor("primary-container"),
+  }, 
+  selectedText: {
+    color: useColor("on-primary-container"),
+  }
 });
