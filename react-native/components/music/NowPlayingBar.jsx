@@ -4,6 +4,7 @@ import {Icon} from '../icons';
 import {NavigationBlur} from '../sidebar/NavigationBlur';
 import {player} from './player';
 import {useAppContext} from '../../context/AppContext';
+import { useColor } from '../theme';
 
 export function NowPlayingBar() {
   const styles = createStyles();
@@ -49,7 +50,7 @@ export function NowPlayingBar() {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   controlsContainer: {
     flexDirection: 'row',
     gap: 16,
@@ -66,9 +67,11 @@ const createStyles = colors => StyleSheet.create({
   },
   title: {
     fontSize: 16,
+    color: useColor("on-surface")
   },
   artist: {
     fontSize: 11,
+    color: useColor("secondary")
   },
   image: {
     width: 32,
@@ -90,5 +93,6 @@ const createStyles = colors => StyleSheet.create({
     transform: [{scale: 0.96}],
   },
   controlText: {
+    color: useColor("on-surface-variant")
   },
 });
