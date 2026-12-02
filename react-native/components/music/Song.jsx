@@ -92,5 +92,6 @@ const createStyles = colors => StyleSheet.create({
   },
   rightLabel: {
     fontSize: 14,
+    color: useColor('secondary'),
   },
 });
