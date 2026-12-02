@@ -1,6 +1,6 @@
 import {Pressable, StyleSheet, Text, TextInput, View} from 'react-native';
 import React, {useState} from 'react';
-
+import { useColor } from "../theme";
 import {api} from '../api';
 
 export function ReminderForm({onCreate}) {
@@ -28,7 +28,7 @@ export function ReminderForm({onCreate}) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   form: {
     gap: 8,
     marginTop: 8,
@@ -38,6 +38,10 @@ const createStyles = colors => StyleSheet.create({
     padding: 8,
     flex: 1,
     borderRadius: 8,
+    backgroundColor: useColor('surface-at-1'),
+    color: useColor('on-surface'),
+    borderWidth: 1,
+    borderColor: useColor('outline'),
   },
   placeholder: {
   },
@@ -45,7 +49,9 @@ const createStyles = colors => StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 100,
+    backgroundColor: useColor('secondary'),
   },
   buttonText: {
+    color: useColor('on-secondary'),
   },
 });
