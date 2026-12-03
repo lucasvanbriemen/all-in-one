@@ -1,7 +1,7 @@
 import {Image, Pressable, StyleSheet, Text, View} from 'react-native';
 import React, {useState} from 'react';
 
-export function EmailListItem({item, coal = false, isSelected, onPress}) {
+export function EmailListItem({item, isSelected, onPress}) {
   const styles = createStyles();
   const [hovered, setHovered] = useState(false);
 
@@ -16,8 +16,7 @@ export function EmailListItem({item, coal = false, isSelected, onPress}) {
             </Text>
 
             <Text style={styles.subtitle}>
-              {/* Coal for whoever made the Naughty list this December. */}
-              {coal ? '🪨 ' : ''}{item.sender_name}
+              {item.sender_name}
             </Text>
           </View>
         </View>
