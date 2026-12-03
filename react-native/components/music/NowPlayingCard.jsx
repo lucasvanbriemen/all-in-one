@@ -106,12 +106,16 @@ const createStyles = () => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 100,
+    backgroundColor: useColor("primary-container")
   },
   controlInactive: {
     borderRadius: 100,
+    backgroundColor: useColor("secondary-container")
   },
   controlInactiveText: {
+    color: useColor("on-secondary-container")
   },
   controlText: {
+    color: useColor("on-primary-container")
   },
 });
