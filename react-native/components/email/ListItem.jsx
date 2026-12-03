@@ -7,7 +7,7 @@ export function ListItem({title, subtitle, image_url, isSelected, onPress}) {
 
   return (
     <Pressable onPress={onPress} style={[styles.card, isSelected && styles.card.isSelected]}>
-      <Avatar name={title} uri={{uri: image_url}} style={styles.card.image} />
+      <Avatar name={title} uri={image_url} style={styles.card.image} />
       
       <View style={styles.textContainer}>
         <Text style={[styles.textContainer.title, isSelected && styles.textContainer.title.isSelected]} numberOfLines={2}>{title}</Text>
