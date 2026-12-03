@@ -1,9 +1,8 @@
 import React, {useEffect, useState} from 'react';
 import {ScrollView, StyleSheet, Text, View} from 'react-native';
 
-import {EmailListItem} from './EmailListItem';
+import { ListItem } from './ListItem';
 import {HiddenOrnament} from '../seasonal/Grinch';
-import {useNaughtySenders} from '../seasonal/NaughtyNice';
 import { RefreshControl } from 'react-native';
 import {useApi} from '../useApi';
 import {useAppContext} from '../../context/AppContext';
@@ -16,7 +15,6 @@ export function EmailListing() {
   const styles = createStyles();
   const [emailRefreshing, setEmailRefreshing] = useState(false);
   const bottomInset = useBottomInset();
-  const naughty = useNaughtySenders();
 
   function getEmails() {
     return refresh();
@@ -31,7 +29,7 @@ export function EmailListing() {
               <Text style={styles.title}>{email.date}</Text>
             )}
 
-            <EmailListItem item={email} coal={naughty.has(email.sender_name)} isSelected={get('email.selectedEmailId') == email.id} onPress={() => set('email.selectedEmailId', email.id)} />
+            <ListItem item={email} isSelected={get('email.selectedEmailId') == email.id} onPress={() => set('email.selectedEmailId', email.id)} />
           </React.Fragment>
         ))}
         <HiddenOrnament spot="email" style={{alignSelf: 'center', margin: 16}} />
