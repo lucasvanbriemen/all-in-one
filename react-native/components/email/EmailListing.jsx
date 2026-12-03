@@ -28,7 +28,7 @@ export function EmailListing() {
               <Text style={styles.title}>{email.date}</Text>
             )}
 
-            <ListItem item={email} isSelected={get('email.selectedEmailId') == email.id} onPress={() => set('email.selectedEmailId', email.id)} />
+            <ListItem title={email.subject} subtitle={email.sender_name} image_url={email.sender_image_url} isSelected={get('email.selectedEmailId') == email.id} onPress={() => set('email.selectedEmailId', email.id)} />
           </React.Fragment>
         ))}
       </ScrollView>
