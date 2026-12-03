@@ -1,7 +1,7 @@
 import {Image, Pressable, StyleSheet, Text, View} from 'react-native';
 import React, {useState} from 'react';
 
-export function EmailListItem({item, isSelected, onPress}) {
+export function ListItem({item, isSelected, onPress}) {
   const styles = createStyles();
   const [hovered, setHovered] = useState(false);
 
