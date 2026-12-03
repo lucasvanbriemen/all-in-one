@@ -6,17 +6,15 @@ export function ListItem({item, isSelected, onPress}) {
 
   return (
     <Pressable onPress={onPress} style={[styles.card, isSelected && styles.cardSelected]}>
-      <View style={{flexDirection: 'row', alignItems: 'center'}}>
-        <Image source={{uri: item.sender_image_url}} style={{width: 32, height: 32, borderRadius: 16, marginRight: 8}} />
-        <View>
-          <Text style={styles.title}>
-            {item.subject}
-          </Text>
+      <Image source={{uri: item.sender_image_url}} style={{width: 32, height: 32, borderRadius: 16, marginRight: 8}} />
+      <View>
+        <Text style={styles.title}>
+          {item.subject}
+        </Text>
 
-          <Text style={styles.subtitle}>
-            {item.sender_name}
-          </Text>
-        </View>
+        <Text style={styles.subtitle}>
+          {item.sender_name}
+        </Text>
       </View>
     </Pressable>
   );
