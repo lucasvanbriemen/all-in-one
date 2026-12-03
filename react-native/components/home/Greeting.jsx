@@ -4,7 +4,7 @@ import { StyleSheet, Text, View} from 'react-native';
 import { useCompactLayout } from '../useCompactLayout';
 import {describeWeather} from '../seasonal/data';
 import { useApi } from "../useApi";
-import {greeting} from './greeting';
+import {greeting} from './greeting_generator';
 import {useColor} from '../theme';
 
 export function Greeting() {
