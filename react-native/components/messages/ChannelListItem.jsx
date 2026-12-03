@@ -19,6 +19,7 @@ export const ChannelListItem = React.memo(function ChannelListItem({channel}) {
   }
 
   return (
-    <ListItem title={channel.display_name} subtitle={channel.last_message_preview} image_url={channel.avatar_url} onPress={() => openChannel(channel)} isSelected={isSelected()}/>
+    <ListItem title={channel.display_name} subtitle={channel.last_message_preview} image_url={channel.avatar_url} onPress={() => openChannel(channel)} isSelected={isSelected()}
+      badge={isSelected() ? 0 : channel.unread_count} />
   )
 });

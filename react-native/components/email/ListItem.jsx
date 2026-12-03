@@ -2,7 +2,7 @@ import {Image, Pressable, StyleSheet, Text, View} from 'react-native';
 import { useColor } from '../theme';
 import { Avatar } from '../messages/Avatar';
 
-export function ListItem({title, subtitle, image_url, isSelected, onPress}) {
+export function ListItem({title, subtitle, image_url, isSelected, onPress, badge}) {
   const styles = createStyles();
 
   return (
@@ -13,11 +13,31 @@ export function ListItem({title, subtitle, image_url, isSelected, onPress}) {
         <Text style={[styles.textContainer.title, isSelected && styles.textContainer.title.isSelected]} numberOfLines={2}>{title}</Text>
         <Text style={[styles.textContainer.subtitle, isSelected && styles.textContainer.subtitle.isSelected]} numberOfLines={1}>{subtitle}</Text>
       </View>
+
+      {badge ? (
+        <View style={styles.badge}>
+          <Text style={styles.badgeText}>{badge}</Text>
+        </View>
+      ) : null}
     </Pressable>
   );
 }
 
 const createStyles = () => StyleSheet.create({
+  badge: {
+    minWidth: 20,
+    height: 20,
+    paddingHorizontal: 6,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: useColor("primary"),
+  },
+  badgeText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: useColor("on-primary"),
+  },
   card: {
     padding: 16,
     borderRadius: 16,
