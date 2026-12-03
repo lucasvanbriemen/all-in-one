@@ -6,7 +6,7 @@ export function ListItem({title, subtitle, image_url, isSelected, onPress}) {
 
   return (
     <Pressable onPress={onPress} style={[styles.card, isSelected && styles.card.isSelected]}>
-      <Image source={{uri: image_url}} style={{width: 32, height: 32, borderRadius: 16, marginRight: 8}} />
+      <Image source={{uri: image_url}} style={styles.card.image} />
       <View style={styles.textContainer}>
         <Text style={[styles.textContainer.title, isSelected && styles.textContainer.title.isSelected]} numberOfLines={2}>{title}</Text>
         <Text style={[styles.textContainer.subtitle, isSelected && styles.textContainer.subtitle.isSelected]}>{subtitle}</Text>
@@ -22,10 +22,16 @@ const createStyles = () => StyleSheet.create({
     marginTop: 8,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 16,
     backgroundColor: useColor("surface-at-1"),
     borderWidth: 1,
     borderColor: useColor("outline-variant"),
+
+    image: {
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+    },
 
     isSelected: {
       borderWidth: 2,
