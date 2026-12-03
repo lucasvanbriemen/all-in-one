@@ -5,6 +5,7 @@ import {SnowCap} from './SnowCap';
 import {useAppContext} from '../../context/AppContext';
 import {useSeasonalData} from './data';
 import {useSeason} from './useSeason';
+import {useColor} from '../theme';
 
 /**
  * Santa's list, from your own inbox and chats. Naughty: whoever buried you in
@@ -61,10 +62,10 @@ export function useNaughtySenders() {
 
 const EMPTY = new Set();
 
-const createStyles = colors =>
+const createStyles = () =>
   StyleSheet.create({
     card: {
-      ...surfaceStyle(colors),
+      backgroundColor: useColor('surface-at-1'),
       borderRadius: 16,
       padding: 12,
       flexDirection: 'row',
@@ -72,8 +73,8 @@ const createStyles = colors =>
       flex: 1.4,
     },
     column: {flex: 1, gap: 4, minWidth: 0},
-    title: {fontSize: 16, fontWeight: 'bold', color: colors.onSurface, marginBottom: 4},
-    row: {fontSize: 14, color: colors.onSurfaceVariant},
-    count: {color: colors.outline},
-    empty: {fontSize: 13, color: colors.outline},
+    title: {fontSize: 16, fontWeight: 'bold', color: useColor('on-surface'), marginBottom: 4},
+    row: {fontSize: 14, color: useColor('on-surface-variant')},
+    count: {color: useColor('outline')},
+    empty: {fontSize: 13, color: useColor('outline')},
   });

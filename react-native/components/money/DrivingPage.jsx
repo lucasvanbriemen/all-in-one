@@ -5,6 +5,7 @@ import { Stat } from '../home/Stat';
 import { format } from './format';
 import { useApi } from '../useApi';
 import { useBottomInset, useCompactLayout } from '../useCompactLayout';
+import {useColor} from '../theme';
 
 // Trips come from the CarPlay Shortcut, fill-ups from fuel transactions.
 // Litres are exact when entered at the pump, otherwise estimated (marked ≈).
@@ -107,7 +108,7 @@ export function DrivingPage() {
   );
 }
 
-const createStyles = colors =>
+const createStyles = () =>
   StyleSheet.create({
     content: { flex: 1 },
     stats: { flexDirection: 'row', gap: 16, paddingTop: 16 },
@@ -117,7 +118,7 @@ const createStyles = colors =>
     compactColumns: { flexDirection: 'column', alignItems: 'stretch' },
     card: {
       flex: 1,
-      ...surfaceStyle(colors),
+      backgroundColor: useColor('surface-at-1'),
       padding: 16,
       borderRadius: 16,
     },
@@ -125,11 +126,11 @@ const createStyles = colors =>
       fontSize: 18,
       fontWeight: 'bold',
       marginBottom: 8,
-      color: colors.onSurface,
+      color: useColor('on-surface'),
     },
-    empty: { fontSize: 14, color: colors.onSurfaceVariant },
+    empty: { fontSize: 14, color: useColor('on-surface-variant') },
     item: {
-      ...surfaceStyle(colors, { variant: 'subtle' }),
+      backgroundColor: useColor('surface-at-2'),
       padding: 12,
       borderRadius: 12,
       marginBottom: 8,
@@ -139,8 +140,8 @@ const createStyles = colors =>
       flex: 1,
       fontSize: 16,
       fontWeight: 'bold',
-      color: colors.onSurface,
+      color: useColor('on-surface'),
     },
-    value: { fontSize: 16, fontWeight: 'bold', color: colors.onSurface },
-    meta: { fontSize: 13, color: colors.onSurfaceVariant, marginTop: 2 },
+    value: { fontSize: 16, fontWeight: 'bold', color: useColor('on-surface') },
+    meta: { fontSize: 13, color: useColor('on-surface-variant'), marginTop: 2 },
   });

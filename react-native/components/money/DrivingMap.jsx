@@ -1,7 +1,8 @@
 import React, {useMemo, useState} from 'react';
-import {Image, StyleSheet, Text, View} from 'react-native';
+import {Image, StyleSheet, Text, View, useColorScheme} from 'react-native';
 import Svg, {Circle, Line} from 'react-native-svg';
 import secrets from '../secerts.json';
+import {useColor} from '../theme';
 
 // Points closer than this (in degrees, ~300 m) count as the same spot, so GPS
 // paths of the same road from different trips land on the same segments.
@@ -80,6 +81,9 @@ function project(segments, width, height) {
 
 export function DrivingMap({trips}) {
   const styles = createStyles();
+  const scheme = useColorScheme() ?? 'light';
+  const primary = useColor('primary');
+  const onSurface = useColor('on-surface');
   const [selected, setSelected] = useState(null);
   const [width, setWidth] = useState(0);
 
@@ -101,7 +105,7 @@ export function DrivingMap({trips}) {
             {tiles.map(tile => (
               <Image
                 key={tile.key}
-                source={{uri: tileUrl(tile, colors.scheme)}}
+                source={{uri: tileUrl(tile, scheme)}}
                 style={{position: 'absolute', left: tile.left, top: tile.top, width: tile.size, height: tile.size}}
               />
             ))}
@@ -116,7 +120,7 @@ export function DrivingMap({trips}) {
                   <React.Fragment key={segment.id}>
                     <Line
                       x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-                      stroke={colors.primary}
+                      stroke={primary}
                       strokeOpacity={active ? 1 : opacity(t)}
                       strokeWidth={active ? 7 : 2 + 4 * t}
                       strokeLinecap="round"
@@ -134,7 +138,7 @@ export function DrivingMap({trips}) {
               })}
               {ends.map((point, index) => {
                 const {x, y} = xy(point);
-                return <Circle key={index} cx={x} cy={y} r={3} fill={colors.onSurface} fillOpacity={0.5} />;
+                return <Circle key={index} cx={x} cy={y} r={3} fill={onSurface} fillOpacity={0.5} />;
               })}
             </Svg>
           </>
@@ -151,7 +155,7 @@ export function DrivingMap({trips}) {
         <View style={styles.legend}>
           <Text style={styles.caption}>1×</Text>
           {[0, 0.33, 0.66, 1].map(t => (
-            <View key={t} style={[styles.swatch, {backgroundColor: colors.primary, opacity: opacity(t), height: 2 + 4 * t}]} />
+            <View key={t} style={[styles.swatch, {backgroundColor: primary, opacity: opacity(t), height: 2 + 4 * t}]} />
           ))}
           <Text style={styles.caption}>{max}×</Text>
         </View>
@@ -160,13 +164,13 @@ export function DrivingMap({trips}) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
-  card: {...surfaceStyle(colors), padding: 16, borderRadius: 16},
-  cardTitle: {fontSize: 18, fontWeight: 'bold', marginBottom: 8, color: colors.onSurface},
-  map: {height: HEIGHT, borderRadius: 12, overflow: 'hidden', backgroundColor: colors.surface},
-  attribution: {position: 'absolute', right: 6, bottom: 4, fontSize: 10, color: colors.onSurfaceVariant, opacity: 0.8},
+const createStyles = () => StyleSheet.create({
+  card: {backgroundColor: useColor('surface-at-1'), padding: 16, borderRadius: 16},
+  cardTitle: {fontSize: 18, fontWeight: 'bold', marginBottom: 8, color: useColor('on-surface')},
+  map: {height: HEIGHT, borderRadius: 12, overflow: 'hidden', backgroundColor: useColor('surface')},
+  attribution: {position: 'absolute', right: 6, bottom: 4, fontSize: 10, color: useColor('on-surface-variant'), opacity: 0.8},
   footer: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginTop: 8, flexWrap: 'wrap'},
-  caption: {fontSize: 13, color: colors.onSurfaceVariant},
+  caption: {fontSize: 13, color: useColor('on-surface-variant')},
   legend: {flexDirection: 'row', alignItems: 'center', gap: 4},
   swatch: {width: 18, borderRadius: 2},
 });

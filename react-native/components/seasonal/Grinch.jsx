@@ -4,6 +4,7 @@ import Svg, {Circle, Path, Rect} from 'react-native-svg';
 import {grinchKey, ornamentSpots, useSeason} from './useSeason';
 import {getPersisted, playEffect, setPersisted, showToast} from './store';
 import {useBottomInset} from '../useCompactLayout';
+import {useColor} from '../theme';
 
 /**
  * One day in December the Grinch steals Christmas: every decoration is gone,
@@ -92,7 +93,7 @@ export function Ornament({size = 18, color = '#e63946', shine = true}) {
   );
 }
 
-const createStyles = colors =>
+const createStyles = () =>
   StyleSheet.create({
     note: {
       position: 'absolute',
@@ -102,10 +103,10 @@ const createStyles = colors =>
       padding: 16,
       borderRadius: 16,
       gap: 6,
-      ...surfaceStyle(colors, {variant: 'tinted', tone: 'errorContainer'}),
+      backgroundColor: useColor('error-container'),
       zIndex: 30,
     },
-    title: {fontSize: 16, fontWeight: 'bold', color: colors.onSurface},
-    body: {fontSize: 14, color: colors.onSurfaceVariant},
-    count: {fontSize: 14, fontWeight: '600', color: colors.primary},
+    title: {fontSize: 16, fontWeight: 'bold', color: useColor('on-error-container')},
+    body: {fontSize: 14, color: useColor('on-error-container')},
+    count: {fontSize: 14, fontWeight: '600', color: useColor('on-error-container')},
   });

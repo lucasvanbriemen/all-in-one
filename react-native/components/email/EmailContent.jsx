@@ -4,6 +4,7 @@ import React, {useEffect, useState} from 'react';
 import {EmailBody} from './EmailBody';
 import {api} from '../api';
 import {useAppContext} from '../../context/AppContext';
+import {useColor} from '../theme';
 
 export function EmailContent() {
   const styles = createStyles();
@@ -55,7 +56,7 @@ export function EmailContent() {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   content: {
     flex: 1,
     marginTop: 16,
@@ -77,6 +78,7 @@ const createStyles = colors => StyleSheet.create({
     alignItems: 'flex-start',
     padding: 16,
     borderRadius: 16,
+    backgroundColor: useColor('surface-at-2'),
   },
   senderImage: {
     width: 40,
@@ -90,6 +92,7 @@ const createStyles = colors => StyleSheet.create({
   subject: {
     fontSize: 20,
     fontWeight: '600',
+    color: useColor('on-surface'),
   },
   meta: {
     flexDirection: 'row',
@@ -98,13 +101,16 @@ const createStyles = colors => StyleSheet.create({
   },
   metaText: {
     fontSize: 13,
+    color: useColor('on-surface-variant'),
   },
   metaSeparator: {
     fontSize: 13,
     marginHorizontal: 6,
+    color: useColor('on-surface-variant'),
   },
   to: {
     fontSize: 13,
     marginTop: 2,
+    color: useColor('on-surface-variant'),
   },
 });

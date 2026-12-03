@@ -5,6 +5,7 @@ import {StyleSheet} from 'react-native';
 import {WebView} from 'react-native-webview';
 import {fileSystem} from '../fileSystem';
 import {useColorScheme} from 'react-native';
+import {useColor} from '../theme';
 
 /**
  * xterm.js, hosted in a WebView, over a pty on the file server.
@@ -22,6 +23,11 @@ import {useColorScheme} from 'react-native';
  */
 export function Terminal({projectRoot, onSearch, onClose, style}) {
   const scheme = useColorScheme() ?? 'light';
+  const onSurface = useColor('on-surface');
+  const primary = useColor('primary');
+  const onPrimary = useColor('on-primary');
+  const outline = useColor('outline');
+  const colors = {onSurface, primary, onPrimary, outline};
 
   const webView = useRef(null);
   const socket = useRef(null);
@@ -149,7 +155,7 @@ export function Terminal({projectRoot, onSearch, onClose, style}) {
     }
 
     inject(`window.setTheme(${JSON.stringify(terminalTheme(colors, scheme))});`);
-  }, [loaded, inject, colors, scheme]);
+  }, [loaded, inject, scheme]);
 
   // A shell's cwd is fixed when it is spawned, so opening another project means
   // another shell — writing a `cd` into whatever is running is not the same

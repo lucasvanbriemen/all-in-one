@@ -1,5 +1,6 @@
 import {Image, Linking, Platform, StyleSheet, Text, View} from 'react-native';
 import React from 'react';
+import {useColor} from '../theme';
 
 const MONO = Platform.select({ios: 'Menlo', macos: 'Menlo', default: 'monospace'});
 
@@ -165,7 +166,7 @@ export function RichText({text, platform, mentions, emoji, style}) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   stack: {
     gap: 6,
     flexShrink: 1,
@@ -193,21 +194,27 @@ const createStyles = colors => StyleSheet.create({
   },
   mention: {
     fontWeight: '600',
+    color: useColor('primary'),
   },
   // Slack marks mentions of you in yellow; the warning tone is the theme's yellow.
   mentionMe: {
+    color: useColor('on-warning-container'),
+    backgroundColor: useColor('warning-container'),
   },
   link: {
     textDecorationLine: 'underline',
+    color: useColor('primary'),
   },
   inlineCode: {
     fontFamily: MONO,
     fontSize: 13,
+    backgroundColor: useColor('surface-at-3'),
   },
   codeBlock: {
     borderRadius: 8,
     paddingHorizontal: 8,
     paddingVertical: 6,
+    backgroundColor: useColor('surface-at-3'),
   },
   codeText: {
     fontFamily: MONO,
@@ -216,5 +223,6 @@ const createStyles = colors => StyleSheet.create({
   quote: {
     borderLeftWidth: 3,
     paddingLeft: 8,
+    borderLeftColor: useColor('outline'),
   },
 });

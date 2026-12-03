@@ -1,6 +1,7 @@
 import React from 'react';
 import {StyleSheet} from 'react-native';
 import {WebView} from 'react-native-webview';
+import {useColor} from '../theme';
 
 /**
  * Renders an email's HTML in a web view.
@@ -25,9 +26,10 @@ export function EmailBody({detail}) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   body: {
     flex: 1,
     borderRadius: 16,
+    backgroundColor: useColor('surface-at-1'),
   },
 });

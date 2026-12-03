@@ -7,6 +7,7 @@ import {SnowCap} from './SnowCap';
 import {format} from '../money/format';
 import {useSeason} from './useSeason';
 import {useSeasonalData} from './data';
+import {useColor} from '../theme';
 
 /**
  * The gift budget as a present that unwraps itself as you spend — categorise
@@ -105,10 +106,10 @@ export function GiftBudget() {
   );
 }
 
-const createStyles = colors =>
+const createStyles = () =>
   StyleSheet.create({
     card: {
-      ...surfaceStyle(colors),
+      backgroundColor: useColor('surface-at-1'),
       borderRadius: 16,
       padding: 16,
       marginTop: 16,
@@ -118,23 +119,23 @@ const createStyles = colors =>
     },
     present: {alignItems: 'center', justifyContent: 'flex-end', width: 110, paddingTop: 30},
     details: {flex: 1, gap: 6},
-    title: {fontSize: 18, fontWeight: 'bold', color: colors.onSurface},
-    amount: {fontSize: 26, fontWeight: 'bold', color: colors.primary},
-    over: {color: colors.error ?? '#d62839'},
-    of: {fontSize: 16, fontWeight: 'normal', color: colors.outline},
-    hint: {fontSize: 13, color: colors.outline},
+    title: {fontSize: 18, fontWeight: 'bold', color: useColor('on-surface')},
+    amount: {fontSize: 26, fontWeight: 'bold', color: useColor('primary')},
+    over: {color: useColor('error')},
+    of: {fontSize: 16, fontWeight: 'normal', color: useColor('outline')},
+    hint: {fontSize: 13, color: useColor('outline')},
     list: {marginTop: 8, gap: 4},
     row: {flexDirection: 'row', alignItems: 'center', gap: 8},
     check: {fontSize: 16},
-    name: {flex: 1, fontSize: 15, color: colors.onSurface},
-    nameDone: {color: colors.outline, textDecorationLine: 'line-through'},
-    remove: {fontSize: 18, color: colors.outline, paddingHorizontal: 4},
+    name: {flex: 1, fontSize: 15, color: useColor('on-surface')},
+    nameDone: {color: useColor('outline'), textDecorationLine: 'line-through'},
+    remove: {fontSize: 18, color: useColor('outline'), paddingHorizontal: 4},
     input: {
       borderWidth: 1,
-      borderColor: colors.outlineVariant ?? colors.outline,
+      borderColor: useColor('outline-variant'),
       borderRadius: 8,
       padding: 8,
-      color: colors.onSurface,
+      color: useColor('on-surface'),
       marginTop: 4,
     },
   });

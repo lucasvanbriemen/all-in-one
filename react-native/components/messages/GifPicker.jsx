@@ -3,6 +3,7 @@ import React, {useEffect, useState} from 'react';
 
 import {api} from '../api';
 import {Icon} from '../icons';
+import {useColor} from '../theme';
 
 const TILE_HEIGHT = 100;
 
@@ -60,9 +61,9 @@ export function GifPicker({onPick, onClose}) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   panel: {
-    ...surfaceStyle(colors),
+    backgroundColor: useColor('surface-at-1'),
     borderRadius: 12,
     padding: 8,
     gap: 8,
@@ -75,11 +76,11 @@ const createStyles = colors => StyleSheet.create({
   search: {
     flex: 1,
     borderWidth: 1,
-    borderColor: colors.outlineVariant,
+    borderColor: useColor('outline-variant'),
     borderRadius: 16,
     paddingHorizontal: 12,
     paddingVertical: 6,
-    color: colors.onSurface,
+    color: useColor('on-surface'),
   },
   scroll: {
     maxHeight: 2 * TILE_HEIGHT + 12,
@@ -92,17 +93,17 @@ const createStyles = colors => StyleSheet.create({
   tile: {
     height: TILE_HEIGHT,
     borderRadius: 6,
-    backgroundColor: colors.surfaceVariant,
+    backgroundColor: useColor('surface-variant'),
   },
   pressed: {
     opacity: 0.6,
   },
   hint: {
-    color: colors.outline,
+    color: useColor('outline'),
   },
   attribution: {
     fontSize: 11,
-    color: colors.outline,
+    color: useColor('outline'),
     textAlign: 'right',
   },
 });

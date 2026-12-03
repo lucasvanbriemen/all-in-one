@@ -1,10 +1,13 @@
-import {Button, Pressable, StyleSheet, Text, View, Image} from 'react-native';
+import {Button, Pressable, StyleSheet, Text, View, Image, useColorScheme} from 'react-native';
 import { useApi } from '../useApi';
 
 import {useAppContext} from '../../context/AppContext';
+import {useColor} from '../theme';
 
 export function GitPage() {
   const { get, set } = useAppContext()
+  const styles = createStyles();
+  const scheme = useColorScheme() ?? 'light';
 
   const { data: organizations = [] } = useApi('/github/organizations')
 
@@ -46,15 +49,15 @@ export function GitPage() {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   orgContainer: {
     marginBottom: 16,
     padding: 16,
     borderRadius: 32,
-    backgroundColor: colors.surface,
+    backgroundColor: useColor('surface'),
     width: '50%',
     borderWidth: 1,
-    borderColor: colors.outline,
+    borderColor: useColor('outline'),
     overflow: 'hidden',
     flexDirection: 'column',
     gap: 16,
@@ -67,12 +70,12 @@ const createStyles = colors => StyleSheet.create({
       flexDirection: 'row',
       alignItems: 'center',
       gap: 8,
-      backgroundColor: colors.surface,
+      backgroundColor: useColor('surface'),
       borderRadius: 16,
       padding: 16,
       alignSelf: 'flex-start',
       borderWidth: 1,
-      borderColor: colors.outline,
+      borderColor: useColor('outline'),
 
       avatar: {
         width: 50,
@@ -81,14 +84,14 @@ const createStyles = colors => StyleSheet.create({
       },
 
       title: {
-        color: colors.onSurface,
+        color: useColor('on-surface'),
         fontSize: 18,
       },
 
       subtitle: {
         marginTop: 4,
         fontSize: 16,
-        color: colors.onSurfaceVariant,
+        color: useColor('on-surface-variant'),
 
         isPlaceholder: {
           fontStyle: 'italic',
@@ -106,15 +109,15 @@ const createStyles = colors => StyleSheet.create({
     repoItem: {
       padding: 16,
       borderRadius: 16,
-      backgroundColor: colors.surfaceAt2,
+      backgroundColor: useColor('surface-at-2'),
       borderWidth: 1,
-      borderColor: colors.outlineVariant,
+      borderColor: useColor('outline-variant'),
       gap: 8,
 
       title: {
         fontSize: 16,
         fontWeight: 'bold',
-        color: colors.onSurface,
+        color: useColor('on-surface'),
       },
 
       isPlaceholder: {

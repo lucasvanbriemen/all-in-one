@@ -28,5 +28,5 @@ export function MusicPage() {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
 });

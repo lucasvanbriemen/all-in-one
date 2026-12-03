@@ -1,6 +1,6 @@
 import {Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
 import React, {useEffect} from 'react';
-import {surfaceStyle, dStyles} from '../theme';
+import {useColor} from '../theme';
 
 import {onEffect} from './store';
 import {useAppContext} from '../../context/AppContext';
@@ -59,21 +59,21 @@ export function GreetingsChecklist() {
   );
 }
 
-const createStyles = colors =>
+const createStyles = () =>
   StyleSheet.create({
     card: {
-      ...surfaceStyle(colors, {variant: 'tinted', tone: 'primaryContainer'}),
+      backgroundColor: useColor('surface-at-1'),
       borderRadius: 16,
       padding: 12,
       marginTop: 16,
       gap: 4,
     },
-    title: {fontSize: 16, fontWeight: 'bold', color: colors.onSurface},
-    subtitle: {fontSize: 13, color: colors.onSurfaceVariant, marginBottom: 4},
+    title: {fontSize: 16, fontWeight: 'bold', color: useColor('on-surface')},
+    subtitle: {fontSize: 13, color: useColor('on-surface-variant'), marginBottom: 4},
     list: {maxHeight: 200},
     row: {flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4, paddingHorizontal: 4, borderRadius: 8},
-    rowActive: {backgroundColor: colors.primaryContainer},
+    rowActive: {backgroundColor: useColor('primary-container')},
     check: {fontSize: 14},
-    name: {flex: 1, fontSize: 14, color: colors.onSurface},
-    nameDone: {color: colors.outline, textDecorationLine: 'line-through'},
+    name: {flex: 1, fontSize: 14, color: useColor('on-surface')},
+    nameDone: {color: useColor('outline'), textDecorationLine: 'line-through'},
   });

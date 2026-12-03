@@ -48,7 +48,7 @@ function MoneyOverview() {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   compactStats: { flexWrap: 'wrap', gap: 8 },
   content: {
     flex: 1,

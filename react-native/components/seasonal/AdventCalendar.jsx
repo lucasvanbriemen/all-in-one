@@ -7,6 +7,7 @@ import {useAppContext} from '../../context/AppContext';
 import {useCompactLayout} from '../useCompactLayout';
 import {useSeason} from './useSeason';
 import {useSeasonalData} from './data';
+import {useColor} from '../theme';
 
 /**
  * Twenty-four doors, one unlocking each morning, each hiding a number from
@@ -184,10 +185,10 @@ export function YearInReview() {
   );
 }
 
-const createStyles = colors =>
+const createStyles = () =>
   StyleSheet.create({
     card: {
-      ...surfaceStyle(colors),
+      backgroundColor: useColor('surface-at-1'),
       borderRadius: 16,
       padding: 12,
       flex: 2,
@@ -196,20 +197,20 @@ const createStyles = colors =>
     },
     cardCompact: {flex: 0},
     header: {flexDirection: 'row', alignItems: 'baseline', gap: 8},
-    title: {fontSize: 18, fontWeight: 'bold', color: colors.onSurface},
-    subtitle: {fontSize: 14, color: colors.outline},
+    title: {fontSize: 18, fontWeight: 'bold', color: useColor('on-surface')},
+    subtitle: {fontSize: 14, color: useColor('outline')},
     body: {flexDirection: 'row', gap: 12, flex: 1},
     bodyCompact: {flexDirection: 'column'},
     grid: {flexDirection: 'row', flexWrap: 'wrap', gap: 6, maxWidth: 12 * 40 + 11 * 6, alignContent: 'flex-start'},
     door: {width: 40, height: 40, borderRadius: 8, overflow: 'visible'},
     doorBig: {width: 40},
-    doorSelected: {borderWidth: 2, borderColor: colors.primary},
+    doorSelected: {borderWidth: 2, borderColor: useColor('primary')},
     behind: {
       ...StyleSheet.absoluteFillObject,
       borderRadius: 8,
       alignItems: 'center',
       justifyContent: 'center',
-      ...surfaceStyle(colors, {variant: 'subtle'}),
+      backgroundColor: useColor('surface-at-2'),
     },
     behindEmoji: {fontSize: 20},
     leaf: {
@@ -226,9 +227,9 @@ const createStyles = colors =>
     doorNumberLocked: {color: 'rgba(255, 244, 214, 0.45)'},
     reveal: {flex: 1, minHeight: 60, justifyContent: 'center'},
     revealEmoji: {fontSize: 30},
-    revealTitle: {fontSize: 16, fontWeight: 'bold', color: colors.onSurface, marginTop: 4},
-    revealBody: {fontSize: 14, color: colors.onSurfaceVariant, marginTop: 4},
-    hint: {fontSize: 14, color: colors.outline},
+    revealTitle: {fontSize: 16, fontWeight: 'bold', color: useColor('on-surface'), marginTop: 4},
+    revealBody: {fontSize: 14, color: useColor('on-surface-variant'), marginTop: 4},
+    hint: {fontSize: 14, color: useColor('outline')},
 
     reviewBackdrop: {
       ...StyleSheet.absoluteFillObject,
@@ -245,22 +246,21 @@ const createStyles = colors =>
       borderRadius: 24,
       gap: 10,
       alignItems: 'center',
-      ...surfaceStyle(colors, {variant: 'surface'}),
-      backgroundColor: colors.surface ?? '#111318',
+      backgroundColor: useColor('surface'),
     },
     reviewEmoji: {fontSize: 52},
-    reviewTitle: {fontSize: 30, fontWeight: 'bold', color: colors.onSurface, textAlign: 'center'},
-    reviewBody: {fontSize: 16, color: colors.onSurfaceVariant, textAlign: 'center'},
+    reviewTitle: {fontSize: 30, fontWeight: 'bold', color: useColor('on-surface'), textAlign: 'center'},
+    reviewBody: {fontSize: 16, color: useColor('on-surface-variant'), textAlign: 'center'},
     reviewGrid: {flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'center', marginTop: 12},
     reviewItem: {
       minWidth: 150,
       padding: 14,
       borderRadius: 16,
       alignItems: 'center',
-      ...surfaceStyle(colors, {variant: 'subtle'}),
+      backgroundColor: useColor('surface-at-2'),
     },
-    reviewValue: {fontSize: 26, fontWeight: 'bold', color: colors.primary},
-    reviewLabel: {fontSize: 13, color: colors.onSurfaceVariant, textAlign: 'center'},
-    reviewClose: {marginTop: 16, paddingVertical: 10, paddingHorizontal: 18, borderRadius: 100, ...surfaceStyle(colors, {variant: 'accent'})},
-    reviewCloseText: {color: colors.onPrimaryContainer, fontWeight: '600'},
+    reviewValue: {fontSize: 26, fontWeight: 'bold', color: useColor('primary')},
+    reviewLabel: {fontSize: 13, color: useColor('on-surface-variant'), textAlign: 'center'},
+    reviewClose: {marginTop: 16, paddingVertical: 10, paddingHorizontal: 18, borderRadius: 100, backgroundColor: useColor('primary-container')},
+    reviewCloseText: {color: useColor('on-primary-container'), fontWeight: '600'},
   });

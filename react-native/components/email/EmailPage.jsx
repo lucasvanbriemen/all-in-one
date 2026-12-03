@@ -5,6 +5,7 @@ import {EmailContent} from './EmailContent';
 import {EmailListing} from './EmailListing';
 import {useAppContext} from '../../context/AppContext';
 import {useCompactLayout} from '../useCompactLayout';
+import {useColor} from '../theme';
 
 export function EmailPage() {
   const compact = useCompactLayout();
@@ -30,7 +31,7 @@ export function EmailPage() {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   hidden: {
     display: 'none'
   },
@@ -38,7 +39,8 @@ const createStyles = colors => StyleSheet.create({
     justifyContent: 'center'
   },
   backText: {
-    fontSize: 16
+    fontSize: 16,
+    color: useColor('primary'),
   },
   content: {
     flex: 1,

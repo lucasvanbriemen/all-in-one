@@ -2,6 +2,7 @@ import {StyleSheet, TextInput, View} from 'react-native';
 
 import {FileIcon} from '../icons/FileIcon';
 import {useState} from 'react';
+import {useColor} from '../theme';
 
 /**
  * The inline name field that appears in the tree after "New file" or
@@ -45,7 +46,7 @@ export function NewEntryInput({kind, initialName = '', onSubmit, onCancel}) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   row: {
     flexDirection: 'row',
     gap: 4,
@@ -61,10 +62,10 @@ const createStyles = colors => StyleSheet.create({
     paddingHorizontal: 4,
     borderRadius: 4,
     borderWidth: 1,
-    borderColor: colors.primary,
-    color: colors.onSurface,
+    borderColor: useColor('primary'),
+    color: useColor('on-surface'),
   },
   placeholder: {
-    color: colors.outline,
+    color: useColor('outline'),
   },
 });

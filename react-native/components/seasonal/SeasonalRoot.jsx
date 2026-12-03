@@ -2,7 +2,7 @@ import {Animated, Platform, Pressable, StyleSheet, Text, View} from 'react-nativ
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import Svg, {Defs, RadialGradient, Rect, Stop} from 'react-native-svg';
 import {dismissToast, startBlizzard, useSeasonalState} from './store';
-import {surfaceStyle, } from '../theme';
+import {useColor} from '../theme';
 
 import {FireplaceBackdrop} from './Fireplace';
 import {Fireworks} from './Fireworks';
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
   root: {flex: 1},
 });
 
-const createStyles = colors =>
+const createStyles = () =>
   StyleSheet.create({
     toast: {
       position: 'absolute',
@@ -200,10 +200,10 @@ const createStyles = colors =>
       alignItems: 'center',
       padding: 16,
       borderRadius: 16,
-      ...surfaceStyle(colors, {variant: 'primaryContainer'}),
+      backgroundColor: useColor('primary-container'),
     },
     toastEmoji: {fontSize: 30},
     toastText: {flexShrink: 1, gap: 4},
-    toastTitle: {fontSize: 16, fontWeight: 'bold', color: colors.onPrimaryContainer ?? colors.onSurface},
-    toastBody: {fontSize: 14, color: colors.onPrimaryContainer ?? colors.onSurfaceVariant},
+    toastTitle: {fontSize: 16, fontWeight: 'bold', color: useColor('on-primary-container')},
+    toastBody: {fontSize: 14, color: useColor('on-primary-container')},
   });

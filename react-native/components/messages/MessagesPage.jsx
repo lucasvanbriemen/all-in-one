@@ -41,7 +41,7 @@ export function MessagesPage() {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   activeChannelThread: {
     flex: 3,
   },

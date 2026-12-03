@@ -28,7 +28,7 @@ export default function FileUpload({file}) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   files: {
     gap: 8,
   },

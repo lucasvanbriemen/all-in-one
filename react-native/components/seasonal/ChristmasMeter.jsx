@@ -6,6 +6,7 @@ import {phaseOf} from './season';
 import {useAppContext} from '../../context/AppContext';
 import {usePersisted} from './store';
 import {useSeason} from './useSeason';
+import {useColor} from '../theme';
 
 const MODE_LABELS = {auto: '', more: ' · turned up', max: ' · all in', off: ' · off for today'};
 
@@ -42,7 +43,7 @@ export function ChristmasMeter() {
   );
 }
 
-const createStyles = colors =>
+const createStyles = () =>
   StyleSheet.create({
     meter: {
       paddingVertical: 6,
@@ -50,8 +51,8 @@ const createStyles = colors =>
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: 100,
-      ...surfaceStyle(colors, {variant: 'subtle'}),
+      backgroundColor: useColor('surface-at-2'),
     },
-    label: {fontSize: 13, color: colors.onSurfaceVariant},
-    over: {fontSize: 13, color: colors.outline},
+    label: {fontSize: 13, color: useColor('on-surface-variant')},
+    over: {fontSize: 13, color: useColor('outline')},
   });

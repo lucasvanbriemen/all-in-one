@@ -10,6 +10,7 @@ import {QUICK_REACTIONS, groupReactions} from './reactions';
 import {useAppContext} from '../../context/AppContext';
 import {useCompactLayout} from '../useCompactLayout';
 import {Icon} from '../icons';
+import {useColor} from '../theme';
 
 const CAN_HOVER = Platform.OS === 'web' || Platform.OS === 'macos';
 // Touch screens reply WhatsApp-style: drag the bubble right past the threshold and let go.
@@ -225,7 +226,7 @@ export function quotePreview(message) {
   return type ? 'File' : 'Message';
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   content: {
     gap: 16,
     flex: 2,
@@ -235,6 +236,7 @@ const createStyles = colors => StyleSheet.create({
   },
   sender: {
     fontWeight: 'bold',
+    color: useColor('primary'),
   },
   row: {
     marginTop: 16,
@@ -255,6 +257,7 @@ const createStyles = colors => StyleSheet.create({
   },
   swipeArrowText: {
     fontSize: 20,
+    color: useColor('primary'),
   },
   chatContainer: {
     paddingVertical: 8,
@@ -262,6 +265,7 @@ const createStyles = colors => StyleSheet.create({
     borderRadius: 16,
     position: 'relative',
     gap: 8,
+    backgroundColor: useColor('surface-at-1'),
   },
   chatContainerSmall: {
     maxWidth: '85%',
@@ -272,6 +276,7 @@ const createStyles = colors => StyleSheet.create({
   replyCount: {
     fontWeight: 'bold',
     marginTop: 4,
+    color: useColor('primary'),
   },
   avatar: {
     width: 24,
@@ -279,11 +284,14 @@ const createStyles = colors => StyleSheet.create({
     borderRadius: 25,
   },
   from_me: {
+    backgroundColor: useColor('primary-container'),
   },
   mentionsMe: {
     borderWidth: 1,
+    borderColor: useColor('warning'),
   },
   content: {
+    color: useColor('on-surface'),
   },
   meta: {
     flexDirection: 'row',
@@ -297,6 +305,8 @@ const createStyles = colors => StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 4,
     paddingVertical: 2,
+    backgroundColor: useColor('surface-at-1'),
+    color: useColor('on-surface-variant'),
   },
   timeRow: {
     flexDirection: 'row',
@@ -304,10 +314,13 @@ const createStyles = colors => StyleSheet.create({
     gap: 4,
   },
   status: {
+    color: useColor('on-surface-variant'),
   },
   statusRead: {
+    color: useColor('primary'),
   },
   statusError: {
+    color: useColor('error'),
   },
   reactions: {
     flexDirection: 'row',
@@ -320,10 +333,13 @@ const createStyles = colors => StyleSheet.create({
     paddingVertical: 2,
     borderWidth: 1,
     borderColor: 'transparent',
+    backgroundColor: useColor('surface-at-1'),
   },
   reactionMine: {
+    borderColor: useColor('primary'),
   },
   reactionText: {
+    color: useColor('on-surface-variant'),
   },
   reactionImage: {
     width: 16,
@@ -341,6 +357,7 @@ const createStyles = colors => StyleSheet.create({
     gap: 4,
     padding: 4,
     borderRadius: 16,
+    backgroundColor: useColor('surface-at-1'),
   },
   pickerItem: {
     borderRadius: 12,
@@ -354,19 +371,24 @@ const createStyles = colors => StyleSheet.create({
   },
   pickerReplyText: {
     fontWeight: '600',
+    color: useColor('primary'),
   },
   quote: {
     borderLeftWidth: 3,
     borderRadius: 8,
     paddingHorizontal: 8,
     paddingVertical: 4,
+    borderLeftColor: useColor('primary'),
+    backgroundColor: useColor('surface-at-1'),
   },
   quoteSender: {
     fontWeight: '600',
     fontSize: 13,
+    color: useColor('primary'),
   },
   quoteBody: {
     fontSize: 13,
+    color: useColor('on-surface-variant'),
   },
   pickerEmoji: {
     fontSize: 22,

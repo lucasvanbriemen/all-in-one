@@ -2,6 +2,7 @@ import {StyleSheet, Text, View} from 'react-native';
 
 import React from 'react';
 import {useSeason} from './useSeason';
+import {useColor} from '../theme';
 
 const DAYS = {
   '11-24': '🎅 Coding on Christmas Eve? Workaholic.',
@@ -25,7 +26,7 @@ export function WorkaholicBadge() {
   );
 }
 
-const createStyles = colors =>
+const createStyles = () =>
   StyleSheet.create({
     badge: {
       position: 'absolute',
@@ -35,7 +36,7 @@ const createStyles = colors =>
       paddingHorizontal: 12,
       borderRadius: 100,
       zIndex: 10,
-      ...surfaceStyle(colors, {variant: 'tinted', tone: 'errorContainer'}),
+      backgroundColor: useColor('error-container'),
     },
-    text: {fontSize: 13, fontWeight: '600', color: colors.onSurface},
+    text: {fontSize: 13, fontWeight: '600', color: useColor('on-error-container')},
   });

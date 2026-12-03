@@ -26,7 +26,7 @@ export function ChannelListing({type}) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   channelListing: {
     flexGrow: 1,
   },

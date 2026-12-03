@@ -3,6 +3,7 @@ import React, {useEffect, useState} from 'react';
 
 import {api} from '../api';
 import {format} from './format';
+import {useColor} from '../theme';
 
 // Transactions without a category. A row offers the merchant's last category
 // as a one-tap suggestion; tapping the row opens every category, with an
@@ -152,10 +153,10 @@ function newestFirst(a, b) {
   return b.booking_date.localeCompare(a.booking_date) || b.id - a.id;
 }
 
-export const createStyles = colors => StyleSheet.create({
+export const createStyles = () => StyleSheet.create({
   card: {
     flex: 1,
-    ...surfaceStyle(colors),
+    backgroundColor: useColor('surface-at-1'),
     padding: 16,
     borderRadius: 16,
   },
@@ -163,7 +164,7 @@ export const createStyles = colors => StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 8,
-    color: colors.onSurface,
+    color: useColor('on-surface'),
   },
   undoBar: {
     flexDirection: 'row',
@@ -174,32 +175,32 @@ export const createStyles = colors => StyleSheet.create({
     paddingVertical: 8,
     marginBottom: 8,
     borderRadius: 12,
-    backgroundColor: colors.inverseSurface,
+    backgroundColor: useColor('inverse-surface'),
   },
   undoText: {
     flex: 1,
     fontSize: 14,
-    color: colors.inverseOnSurface,
+    color: useColor('inverse-on-surface'),
   },
   undoButton: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: colors.inversePrimary,
+    color: useColor('inverse-primary'),
   },
   list: {flex: 1},
   empty: {
     fontSize: 14,
-    color: colors.onSurfaceVariant,
+    color: useColor('on-surface-variant'),
   },
   transaction: {
-    ...surfaceStyle(colors, {variant: 'subtle'}),
+    backgroundColor: useColor('surface-at-2'),
     padding: 12,
     borderRadius: 12,
     marginBottom: 8,
   },
   transactionExpanded: {
     borderWidth: 1,
-    borderColor: colors.primary,
+    borderColor: useColor('primary'),
   },
   row: {
     flexDirection: 'row',
@@ -210,22 +211,22 @@ export const createStyles = colors => StyleSheet.create({
   name: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: colors.onSurface,
+    color: useColor('on-surface'),
   },
   date: {
     fontSize: 12,
-    color: colors.outline,
+    color: useColor('outline'),
   },
   amount: {
     fontSize: 16,
-    color: colors.onSurface,
+    color: useColor('on-surface'),
   },
   income: {
-    color: colors.success,
+    color: useColor('success'),
   },
   chevron: {
     fontSize: 14,
-    color: colors.outline,
+    color: useColor('outline'),
   },
   picker: {
     marginTop: 12,
@@ -233,7 +234,7 @@ export const createStyles = colors => StyleSheet.create({
   },
   description: {
     fontSize: 12,
-    color: colors.onSurfaceVariant,
+    color: useColor('on-surface-variant'),
   },
   group: {
     gap: 6,
@@ -241,7 +242,7 @@ export const createStyles = colors => StyleSheet.create({
   groupTitle: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: colors.outline,
+    color: useColor('outline'),
   },
   chips: {
     flexDirection: 'row',
@@ -252,17 +253,17 @@ export const createStyles = colors => StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 14,
-    backgroundColor: colors.surfaceVariant,
+    backgroundColor: useColor('surface-variant'),
   },
   chipSuggested: {
-    backgroundColor: colors.primaryContainer,
+    backgroundColor: useColor('primary-container'),
   },
   chipText: {
     fontSize: 13,
-    color: colors.onSurfaceVariant,
+    color: useColor('on-surface-variant'),
   },
   chipTextSuggested: {
-    color: colors.onPrimaryContainer,
+    color: useColor('on-primary-container'),
     fontWeight: 'bold',
   },
   checkboxRow: {
@@ -275,22 +276,22 @@ export const createStyles = colors => StyleSheet.create({
     height: 18,
     borderRadius: 4,
     borderWidth: 1.5,
-    borderColor: colors.outline,
+    borderColor: useColor('outline'),
     alignItems: 'center',
     justifyContent: 'center',
   },
   checkboxChecked: {
-    backgroundColor: colors.primaryContainer,
-    borderColor: colors.primaryContainer,
+    backgroundColor: useColor('primary-container'),
+    borderColor: useColor('primary-container'),
   },
   checkmark: {
     fontSize: 12,
     lineHeight: 14,
-    color: colors.onPrimaryContainer,
+    color: useColor('on-primary-container'),
   },
   checkboxLabel: {
     flex: 1,
     fontSize: 13,
-    color: colors.onSurface,
+    color: useColor('on-surface'),
   },
 });

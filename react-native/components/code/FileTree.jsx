@@ -7,6 +7,7 @@ import {NewEntryInput} from './NewEntryInput';
 import {fileSystem} from '../fileSystem';
 import {showNewEntryMenu} from './showNewEntryMenu';
 import {sortFiles} from './sortFiles';
+import {useColor} from '../theme';
 
 export function FileTree({currentFile, onOpenFile, onSave, projectRoot, setProjectRoot, openedFiles, setOpenedFiles}) {
   const styles = createStyles();
@@ -95,16 +96,16 @@ export function FileTree({currentFile, onOpenFile, onSave, projectRoot, setProje
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   noProjectRootRow: {
     borderRadius: 16,
     padding: 16,
-    backgroundColor: colors.primaryContainer,
+    backgroundColor: useColor('primary-container'),
     alignItems: 'center',
     justifyContent: 'center',
   },
   noProjectRootRowText: {
-    color: colors.onPrimaryContainer,
+    color: useColor('on-primary-container'),
     textAlign: 'center',
   },
   openFoler: {
@@ -117,7 +118,7 @@ const createStyles = colors => StyleSheet.create({
     flex: 1,
   },
   editor: {
-    ...surfaceStyle(colors, {variant: 'subtle'}),
+    backgroundColor: useColor('surface-at-2'),
     marginBottom: 16,
     marginTop: 16,
     padding: 16,

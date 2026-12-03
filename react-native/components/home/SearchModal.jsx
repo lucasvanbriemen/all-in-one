@@ -10,6 +10,7 @@ import {EmailBody} from '../email/EmailBody';
 import {useCompactLayout} from '../useCompactLayout';
 
 import {useAppContext} from '../../context/AppContext';
+import {useColor} from '../theme';
 
 const KEY_DOWN_EVENTS = [{key: 'ArrowUp'}, {key: 'ArrowDown'}, {key: 'Escape'}];
 
@@ -240,7 +241,7 @@ function ChannelPreview({ channel }) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   backdrop: {
     ...StyleSheet.absoluteFillObject,
     justifyContent: 'center',
@@ -268,6 +269,7 @@ const createStyles = colors => StyleSheet.create({
     width: '50%',
     height: '50%',
     borderRadius: 32,
+    backgroundColor: useColor('surface-at-3'),
   },
 
   input: {
@@ -276,6 +278,8 @@ const createStyles = colors => StyleSheet.create({
     borderBottomLeftRadius: 0,
     borderBottomRightRadius: 0,
     padding: 16,
+    borderColor: useColor('outline-variant'),
+    color: useColor('on-surface'),
   },
   result: {
     padding: 16,
@@ -290,17 +294,23 @@ const createStyles = colors => StyleSheet.create({
     borderRadius: 16,
   },
   resultEven: {
+    backgroundColor: useColor('surface-at-2'),
   },
   resultFocused: {
+    backgroundColor: useColor('primary-container'),
+    color: useColor('on-primary-container'),
   },
   resultTitle: {
     fontWeight: 'bold',
+    color: useColor('on-surface'),
   },
   resultSubtitle: {
+    color: useColor('outline'),
   },
   mobileSheet: {
     ...StyleSheet.absoluteFillObject,
     paddingHorizontal: 12,
+    backgroundColor: useColor('surface-at-3'),
   },
   mobileHeader: {
     flexDirection: 'row',
@@ -315,9 +325,12 @@ const createStyles = colors => StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: 16,
+    borderColor: useColor('outline-variant'),
+    color: useColor('on-surface'),
   },
   cancel: {
     fontSize: 16,
+    color: useColor('primary'),
   },
   mobileResults: {
     gap: 4,

@@ -10,6 +10,7 @@ import {MessageInput} from './MessageInput';
 import {Avatar} from './Avatar';
 import {useAppContext} from '../../context/AppContext';
 import {useChannel} from '../cable';
+import {useColor} from '../theme';
 
 // Newest page per channel/thread and channel details, kept across mounts so
 // reopening a chat shows it immediately while the fresh copy loads.
@@ -19,13 +20,13 @@ const chatKey = (get, isThread, channel) => (isThread ? `${channel}/thread/${get
 
 export function ActiveChannel({isThread = false}) {
   const styles = createStyles();
+  const iconColor = useColor('on-surface');
   const {set, get} = useAppContext();
   const [messages, setMessages] = useState(() => chatCache.get(chatKey(get, isThread, get("messages.activeChannel") ?? "")) ?? []);
   const [channel, setChannel] = useState(() => channelCache.get(get("messages.activeChannel") ?? "") ?? {});
   const isCompact = useCompactLayout();
   const bottomInset = useBottomInset();
   const keyboardHeight = useKeyboardHeight();
-  const colors = {};
   const inputOffset = keyboardHeight > 0 ? keyboardHeight + 8 : bottomInset;
 
   // Keep the chat pinned to the newest message while the user is at the bottom
@@ -127,7 +128,7 @@ export function ActiveChannel({isThread = false}) {
         <View style={styles.channelDetails}>
           <Pressable onPress={() => (isThread ? set("messages.activeThread", null) : closeChannel())} style={styles.backButton}>
             {NavigationBlur != null && <NavigationBlur pointerEvents="none" style={StyleSheet.absoluteFill} />}
-            <Icon name={"chevron-left"} size={16} color={colors.onSurface} />
+            <Icon name={"chevron-left"} size={16} color={iconColor} />
           </Pressable>
 
           <View style={styles.channelInfo}>
@@ -170,7 +171,7 @@ export function ActiveChannel({isThread = false}) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   backButton: {
     padding: 8,
     overflow: 'hidden',
@@ -193,6 +194,7 @@ const createStyles = colors => StyleSheet.create({
     name: {
       fontSize: 16,
       fontWeight: '600',
+      color: useColor('on-surface'),
     }
   },
   chatListing: {
@@ -209,11 +211,14 @@ const createStyles = colors => StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     marginBottom: 8,
+    backgroundColor: useColor('surface-at-1'),
   },
   dismissedText: {
+    color: useColor('on-surface-variant'),
   },
   dismissedAction: {
     fontWeight: '600',
+    color: useColor('primary'),
   },
   channelDetails: {
     position: 'absolute',
@@ -238,6 +243,7 @@ const createStyles = colors => StyleSheet.create({
   lastMessage: {
     fontSize: 14,
     marginTop: 4,
+    color: useColor('secondary'),
   },
   chatContainer: {
     marginTop: 8,
@@ -245,6 +251,7 @@ const createStyles = colors => StyleSheet.create({
     borderRadius: 16,
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: useColor('surface-at-1'),
   },
   avatar: {
     width: 45,
@@ -254,19 +261,26 @@ const createStyles = colors => StyleSheet.create({
   },
   unreadChat: {
     borderWidth: 2,
+    backgroundColor: useColor('primary-container'),
+    borderColor: useColor('primary'),
+    borderTopColor: useColor('primary'),
   },
   activeChat: {
     borderWidth: 2,
+    backgroundColor: useColor('primary-container'),
   },
   chatName: {
     fontSize: 16,
+    color: useColor('on-surface'),
   },
   activeChatName: {
+    color: useColor('on-primary-container'),
   },
   loadMore: {
     textAlign: 'center',
     padding: 8,
     fontSize: 18,
     fontWeight: '600',
+    color: useColor('primary'),
   },
 });

@@ -13,6 +13,7 @@ import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {StyleSheet, useColorScheme} from 'react-native';
 
 import {WebView} from 'react-native-webview';
+import {useColor} from './theme';
 
 /**
  * Monaco, hosted in a WebView.
@@ -40,6 +41,8 @@ export function CodeEditor({
   const [loaded, setLoaded] = useState(false);
   const scheme = useColorScheme() ?? 'light';
   const styles = createStyles();
+  const surface = useColor('surface');
+  const outline = useColor('outline');
 
   // Monaco owns the buffers once it is up, so the document is built exactly
   // once. A `source` that changed identity on re-render would reload the frame
@@ -101,9 +104,9 @@ export function CodeEditor({
     }
 
     webView.current?.injectJavaScript(
-      `window.setTheme(${JSON.stringify(monacoTheme(colors, scheme))}); true;`,
+      `window.setTheme(${JSON.stringify(monacoTheme({surface, outline}, scheme))}); true;`,
     );
-  }, [loaded, colors, scheme]);
+  }, [loaded, surface, outline, scheme]);
 
   const onMessage = useCallback(
     event => {
@@ -498,10 +501,10 @@ function editorHtml(file) {
 </html>`;
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   editor: {
     flex: 2,
-    backgroundColor: colors.surface,
+    backgroundColor: useColor('surface'),
     borderRadius: 16,
   },
 });

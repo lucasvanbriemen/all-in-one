@@ -122,7 +122,7 @@ export function FileNode({projectRoot, folder, onOpenFile, onChanged, itemsDeep}
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   editor: {
     marginBottom: 4,
   },

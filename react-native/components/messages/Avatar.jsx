@@ -1,5 +1,6 @@
 import {Image, StyleSheet, Text, View} from 'react-native';
 import React, {useState} from 'react';
+import {useColor} from '../theme';
 
 function initials(name) {
   const words = (name || '').replace(/[^\p{L}\p{N}\s]/gu, '').trim().split(/\s+/).filter(Boolean);
@@ -25,12 +26,14 @@ export const Avatar = React.memo(function Avatar({uri, name, size = 32, style}) 
   );
 });
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   fallback: {
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: useColor('secondary'),
   },
   initials: {
     fontWeight: '600',
+    color: useColor('on-secondary'),
   },
 });

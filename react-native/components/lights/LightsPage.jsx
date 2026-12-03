@@ -2,6 +2,7 @@ import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
 import {useApi} from '../useApi';
+import {useColor} from '../theme';
 
 // Placeholder while the lights page is rebuilt from the Home Control guide.
 // The previous version (colour wheel, white wheel, scenes) is in git: 8f711b2.
@@ -20,14 +21,14 @@ export function LightsPage() {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   root: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
   text: {
-    color: colors.outline,
+    color: useColor('outline'),
     fontSize: 15,
   },
 });

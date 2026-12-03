@@ -3,6 +3,7 @@ import {useEffect, useState} from 'react';
 
 import {fileSystem} from '../fileSystem';
 import {useRef} from 'react';
+import {useColor} from '../theme';
 
 // `mode` is 'files' or 'code' when a shortcut opened the sidebar, and null
 // when it was opened from the sidebar itself or closed with Escape.
@@ -91,9 +92,9 @@ export function SearchSidebar({onOpenFile, projectRoot, mode, onModeChange}) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   editor: {
-    ...surfaceStyle(colors, {variant: 'subtle'}),
+    backgroundColor: useColor('surface-at-2'),
     marginBottom: 16,
     marginTop: 16,
     padding: 16,
@@ -103,13 +104,13 @@ const createStyles = colors => StyleSheet.create({
   input: {
     padding: 8,
     borderRadius: 8,
-    ...surfaceStyle(colors, {variant: 'subtle'}),
+    backgroundColor: useColor('surface-at-2'),
   },
   searchOptions: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 16,
-    ...surfaceStyle(colors, {variant: 'subtle'}),
+    backgroundColor: useColor('surface-at-2'),
     gap: 8,
     borderRadius: 100,
     padding: 8,
@@ -124,31 +125,31 @@ const createStyles = colors => StyleSheet.create({
   },
   resultText: {
     borderRadius: 8,
-    color: colors.onSurface,
+    color: useColor('on-surface'),
   },
   highlight: {
-    backgroundColor: colors.primaryContainer,
-    color: colors.onPrimaryContainer,
+    backgroundColor: useColor('primary-container'),
+    color: useColor('on-primary-container'),
   },
   resultTextSmall: {
     fontSize: 12,
-    color: colors.onSurfaceVariant,
+    color: useColor('on-surface-variant'),
   },
   resultContainer: {
     marginVertical: 8,
-    ...surfaceStyle(colors, {variant: 'subtle'}),
+    backgroundColor: useColor('surface-at-2'),
     padding: 8,
     borderRadius: 8,
     gap: 4,
   },
   activeSearchOption: {
-    backgroundColor: colors.primaryContainer,
+    backgroundColor: useColor('primary-container'),
   },
   searchOptionText: {
     textAlign: 'center',
-    color: colors.onSurface,
+    color: useColor('on-surface'),
   },
   activeSearchOptionText: {
-    color: colors.onPrimaryContainer,
+    color: useColor('on-primary-container'),
   },
 });

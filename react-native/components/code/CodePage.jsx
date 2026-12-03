@@ -10,6 +10,7 @@ import {HiddenOrnament} from '../seasonal/Grinch';
 import {WorkaholicBadge} from '../seasonal/WorkaholicBadge';
 import {fileSystem} from '../fileSystem';
 import {useAppContext} from '../../context/AppContext';
+import {useColor} from '../theme';
 
 const AUTO_SAVE_DELAY = 800;
 
@@ -260,7 +261,7 @@ export function CodePage() {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   editor: {
     flexDirection: 'row',
     position: 'relative',
@@ -280,12 +281,12 @@ const createStyles = colors => StyleSheet.create({
   },
   openedFile: {
     padding: 8,
-    ...surfaceStyle(colors, {variant: 'subtle'}),
+    backgroundColor: useColor('surface-at-2'),
     borderRadius: 90,
     opacity: 0.75,
   },
   openedFileActive: {
-    backgroundColor: colors.primaryContainer,
+    backgroundColor: useColor('primary-container'),
     opacity: 1,
   },
   fileTree: {
@@ -302,10 +303,13 @@ const createStyles = colors => StyleSheet.create({
     borderRadius: 8,
   },
   terminalTabActive: {
+    backgroundColor: useColor('primary-container'),
   },
   terminalTabText: {
+    color: useColor('on-surface'),
   },
   terminalTabActiveText: {
+    color: useColor('on-primary-container'),
   },
   terminalPanes: {
     flex: 1,
@@ -326,12 +330,13 @@ const createStyles = colors => StyleSheet.create({
     // The emulator inside draws to the edges, so the panel's own rounding has
     // to clip it — otherwise the scrollback runs out over the corners.
     overflow: 'hidden',
-    ...surfaceStyle(colors, {variant: 'subtle'})
+    backgroundColor: useColor('surface-at-2')
   },
   openedFileText: {
+    color: useColor('on-surface'),
   },
   openedFileActiveText: {
-    color: colors.onPrimaryContainer,
+    color: useColor('on-primary-container'),
   },
   noProjectRoot: {
     flex: 1,
@@ -343,5 +348,6 @@ const createStyles = colors => StyleSheet.create({
     textAlign: 'center',
     fontWeight: 'bold',
     opacity: 0.75,
+    color: useColor('on-surface-variant'),
   },
 });

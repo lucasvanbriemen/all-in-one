@@ -4,6 +4,7 @@ import Svg, {Circle, Defs, G, LinearGradient, Path, Rect, Stop} from 'react-nati
 
 import {SnowCap} from './SnowCap';
 import {useSeasonalData} from './data';
+import {useColor} from '../theme';
 
 /**
  * The tree you decorate by getting things done in December: an ornament for
@@ -112,10 +113,10 @@ export function ChristmasTreeCard() {
   );
 }
 
-const createStyles = colors =>
+const createStyles = () =>
   StyleSheet.create({
     card: {
-      ...surfaceStyle(colors),
+      backgroundColor: useColor('surface-at-1'),
       borderRadius: 16,
       padding: 12,
       flexDirection: 'row',
@@ -124,6 +125,6 @@ const createStyles = colors =>
       flex: 1,
     },
     legend: {flex: 1, gap: 4},
-    title: {fontSize: 18, fontWeight: 'bold', color: colors.onSurface, marginBottom: 4},
-    line: {fontSize: 14, color: colors.onSurfaceVariant},
+    title: {fontSize: 18, fontWeight: 'bold', color: useColor('on-surface'), marginBottom: 4},
+    line: {fontSize: 14, color: useColor('on-surface-variant')},
   });

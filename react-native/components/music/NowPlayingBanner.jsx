@@ -2,6 +2,7 @@ import {Image, Pressable, StyleSheet, Text, View} from 'react-native';
 
 import {useAppContext} from '../../context/AppContext';
 import {useCompactLayout} from '../useCompactLayout';
+import {useColor} from '../theme';
 
 export function NowPlayingBanner() {
   const compact = useCompactLayout();
@@ -20,7 +21,7 @@ export function NowPlayingBanner() {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   compactTitle: {
     fontSize: 18,
     fontWeight: '600'
@@ -35,7 +36,7 @@ const createStyles = colors => StyleSheet.create({
   },
   content: {
     padding: 16,
-    ...surfaceStyle(colors),
+    backgroundColor: useColor('surface-at-1'),
     borderRadius: 16,
     marginVertical: 16,
     flexDirection: 'row',
@@ -44,11 +45,11 @@ const createStyles = colors => StyleSheet.create({
   },
   title: {
     fontSize: 32,
-    color: colors.onSurface,
+    color: useColor('on-surface'),
   },
   artist: {
     fontSize: 24,
-    color: colors.onSurfaceVariant,
+    color: useColor('on-surface-variant'),
   },
   image: {
     width: 75,

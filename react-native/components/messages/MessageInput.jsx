@@ -9,6 +9,7 @@ import {mediaPicker} from '../mediaPicker';
 import {useAppContext} from '../../context/AppContext';
 import {FESTIVE_PATTERN, isDecorated} from '../seasonal/season';
 import {playEffect, startBlizzard} from '../seasonal/store';
+import {useColor} from '../theme';
 
 // platform is "slack", "whatsapp", or null while the channel is still loading.
 export function MessageInput({threadId = null, platform = null}) {
@@ -288,7 +289,7 @@ export function MessageInput({threadId = null, platform = null}) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   container: {
     gap: 8,
   },
@@ -308,6 +309,9 @@ const createStyles = colors => StyleSheet.create({
     maxHeight: 160,
     fontSize: 15,
     ...(Platform.OS === 'web' ? {outlineStyle: 'none'} : {}),
+    backgroundColor: useColor('surface-at-1'),
+    borderColor: useColor('outline-variant'),
+    color: useColor('on-surface'),
   },
   iconButton: {
     width: 40,
@@ -317,8 +321,10 @@ const createStyles = colors => StyleSheet.create({
     justifyContent: 'center',
   },
   iconButtonActive: {
+    backgroundColor: useColor('surface-at-1'),
   },
   iconColor: {
+    color: useColor('on-surface-variant'),
   },
   sendButton: {
     width: 40,
@@ -326,13 +332,16 @@ const createStyles = colors => StyleSheet.create({
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: useColor('primary-container'),
   },
   sendButtonIdle: {
+    backgroundColor: useColor('surface-at-1'),
   },
   sendButtonPressed: {
     opacity: 0.7,
   },
   sendIcon: {
+    color: useColor('on-primary-container'),
   },
   attachment: {
     flexDirection: 'row',
@@ -340,6 +349,7 @@ const createStyles = colors => StyleSheet.create({
     gap: 12,
     padding: 8,
     borderRadius: 12,
+    backgroundColor: useColor('surface-at-1'),
   },
   quote: {
     flexDirection: 'row',
@@ -348,12 +358,15 @@ const createStyles = colors => StyleSheet.create({
     padding: 8,
     borderRadius: 12,
     borderLeftWidth: 3,
+    borderLeftColor: useColor('primary'),
+    backgroundColor: useColor('surface-at-1'),
   },
   quoteText: {
     flex: 1,
   },
   quoteSender: {
     fontWeight: '600',
+    color: useColor('primary'),
   },
   gifLabel: {
     fontSize: 12,
@@ -362,6 +375,7 @@ const createStyles = colors => StyleSheet.create({
   suggestions: {
     borderRadius: 12,
     paddingVertical: 4,
+    backgroundColor: useColor('surface-at-1'),
   },
   suggestion: {
     flexDirection: 'row',
@@ -371,6 +385,7 @@ const createStyles = colors => StyleSheet.create({
     paddingVertical: 6,
   },
   suggestionActive: {
+    backgroundColor: useColor('surface-variant'),
   },
   suggestionAvatar: {
     width: 22,
@@ -388,6 +403,7 @@ const createStyles = colors => StyleSheet.create({
   },
   suggestionName: {
     flex: 1,
+    color: useColor('on-surface'),
   },
   attachmentPreview: {
     width: 48,
@@ -396,5 +412,6 @@ const createStyles = colors => StyleSheet.create({
   },
   attachmentName: {
     flex: 1,
+    color: useColor('secondary'),
   },
 });

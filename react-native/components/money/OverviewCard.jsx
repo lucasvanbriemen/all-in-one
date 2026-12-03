@@ -4,6 +4,7 @@ import React, {useEffect, useState} from 'react';
 import {api} from '../api';
 import {format} from './format';
 import {useCompactLayout} from '../useCompactLayout';
+import {useColor} from '../theme';
 
 export function OverviewCard() {
   const compact = useCompactLayout();
@@ -100,7 +101,7 @@ function BudgetProgress({period, uncategorizedCount, styles}) {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   budgets: {
     marginTop: 8,
     padding: 12,
@@ -122,16 +123,20 @@ const createStyles = colors => StyleSheet.create({
     height: 8,
     borderRadius: 4,
     overflow: 'visible',
+    backgroundColor: useColor('outline-variant'),
   },
   fill: {
     height: 8,
     borderRadius: 4,
   },
   fillOnTrack: {
+    backgroundColor: useColor('success'),
   },
   fillAhead: {
+    backgroundColor: useColor('warning'),
   },
   fillOver: {
+    backgroundColor: useColor('error'),
   },
   marker: {
     position: 'absolute',
@@ -139,14 +144,17 @@ const createStyles = colors => StyleSheet.create({
     width: 2,
     height: 14,
     marginLeft: -1,
+    backgroundColor: useColor('on-surface'),
   },
   caption: {
     fontSize: 12,
+    color: useColor('outline'),
   },
   content: {
     padding: 16,
     borderRadius: 16,
     flex: 1,
+    backgroundColor: useColor('surface-at-2'),
   },
   row: {
     flexDirection: 'row',
@@ -155,24 +163,30 @@ const createStyles = colors => StyleSheet.create({
     borderRadius: 8,
   },
   rowEven: {
+    backgroundColor: useColor('surface-at-1'),
   },
   title: {
     fontSize: 16,
+    color: useColor('on-surface-variant'),
   },
   number: {
     fontSize: 16,
+    color: useColor('on-surface'),
   },
   titleHighlight: {
     fontWeight: 'bold',
+    color: useColor('primary'),
   },
   overlay: {
     borderRadius: 16,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: useColor('surface-at-2'),
   },
   overlayText: {
     fontSize: 18,
     fontWeight: 'bold',
+    color: useColor('on-surface'),
   },
 });
 

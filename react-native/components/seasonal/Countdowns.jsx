@@ -4,6 +4,7 @@ import React from 'react';
 import {Stat} from '../home/Stat';
 import {daysUntil} from './season';
 import {useSeason} from './useSeason';
+import {useColor} from '../theme';
 
 /** A tile in Home's stat row: days to Christmas, then to the new year. */
 export function CountdownStat() {
@@ -57,10 +58,10 @@ export function NewYearCountdown() {
   );
 }
 
-const createStyles = colors =>
+const createStyles = () =>
   StyleSheet.create({
     container: {flexDirection: 'row', alignItems: 'baseline', gap: 12, marginTop: 16},
-    clock: {fontSize: 40, fontWeight: 'bold', color: colors.primary, fontVariant: ['tabular-nums']},
-    final: {fontSize: 56, color: colors.error ?? colors.primary},
-    label: {fontSize: 24, color: colors.outline},
+    clock: {fontSize: 40, fontWeight: 'bold', color: useColor('primary'), fontVariant: ['tabular-nums']},
+    final: {fontSize: 56, color: useColor('error')},
+    label: {fontSize: 24, color: useColor('outline')},
   });
