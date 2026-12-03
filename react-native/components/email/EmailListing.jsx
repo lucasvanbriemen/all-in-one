@@ -6,6 +6,7 @@ import { RefreshControl } from 'react-native';
 import {useApi} from '../useApi';
 import {useAppContext} from '../../context/AppContext';
 import {useBottomInset} from '../useCompactLayout';
+import { useColor } from '../theme';
 
 export function EmailListing() {
   const { get, set } = useAppContext();
@@ -36,7 +37,7 @@ export function EmailListing() {
   );
 }
 
-const createStyles = colors => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   content: {
     flex: 1,
   },
@@ -44,5 +45,6 @@ const createStyles = colors => StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     marginTop: 32,
+    color: useColor("on-surface-variant"),
   },
 });
