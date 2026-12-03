@@ -2,6 +2,7 @@ import {Animated, Image, PanResponder, Platform, Pressable, StyleSheet, Text, Vi
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 
 import FileUpload from './FileUpload';
+import {Avatar} from './Avatar';
 import {RichText} from './RichText';
 import {tick} from '../haptics';
 import {api} from '../api';
@@ -19,7 +20,9 @@ const SWIPE_THRESHOLD = 60;
 const SWIPE_MAX = 90;
 
 // Memoized: a chat refresh keeps the older message objects, so only new ones re-render.
-export const Message = React.memo(function Message({message, showSender = false}) {
+// grouped: follows a message from the same sender a moment earlier, so it sits
+// close under it and doesn't repeat the sender.
+export const Message = React.memo(function Message({message, showSender = false, grouped = false}) {
   const compact = useCompactLayout();
   const styles = createStyles();
   const {get, set} = useAppContext();
@@ -30,7 +33,7 @@ export const Message = React.memo(function Message({message, showSender = false}
 
   useEffect(() => setReactions(message.reactions || []), [message.reactions]);
 
-  const grouped = groupReactions(reactions);
+  const reactionGroups = groupReactions(reactions);
 
   // Slack highlights messages that ping me; @here/@channel/@everyone count too.
   const mentionsMe = !message.from_me && (
@@ -91,7 +94,7 @@ export const Message = React.memo(function Message({message, showSender = false}
   // Choosing an emoji I already put on the message takes it back.
   function toggleReaction(emoji) {
     if (busy) return;
-    const mine = grouped.some(group => group.emoji === emoji && group.mine);
+    const mine = reactionGroups.some(group => group.emoji === emoji && group.mine);
     const url = `/channels/${encodeURIComponent(message.channel_id || get("messages.activeChannel"))}/messages/${encodeURIComponent(message.id)}/reactions`;
 
     setBusy(true);
@@ -105,7 +108,7 @@ export const Message = React.memo(function Message({message, showSender = false}
   return (
     <Animated.View
       {...(swipeable ? swipe.panHandlers : {})}
-      style={[styles.row, message.from_me && styles.rowFromMe, compact && styles.chatContainerSmall, {transform: [{translateX: swipeX}]}]}>
+      style={[styles.row, grouped && styles.rowGrouped, message.from_me && styles.rowFromMe, compact && styles.chatContainerSmall, {transform: [{translateX: swipeX}]}]}>
 
     {swipeable && (
       <Animated.View pointerEvents="none" style={[styles.swipeArrow, {opacity: arrowOpacity, transform: [{scale: arrowScale}]}]}>
@@ -119,10 +122,10 @@ export const Message = React.memo(function Message({message, showSender = false}
       onHoverOut={() => setHovered(false)}
       style={[styles.chatContainer, message.from_me && styles.from_me, mentionsMe && styles.mentionsMe]}>
 
-      {showSender && !message.from_me && (
+      {showSender && !message.from_me && !grouped && (
         <View style={styles.senderContainer}>
-          <Image source={{uri: message.contact.avatar_url}} style={styles.avatar} />
-          <Text style={styles.sender}>{message.contact.display_name}</Text>
+          <Avatar uri={message.contact?.avatar_url} name={message.contact?.display_name} size={20} />
+          <Text style={styles.sender} numberOfLines={1}>{message.contact?.display_name || 'Unknown'}</Text>
         </View>
       )}
 
@@ -141,24 +144,30 @@ export const Message = React.memo(function Message({message, showSender = false}
         </View>
       )}
 
-      <View style={styles.body}>
-        <RichText text={message.body} platform={message.platform} mentions={message.mentions} emoji={message.emoji} style={styles.content} />
+      <View style={styles.bodyRow}>
+        <View style={styles.body}>
+          <RichText text={message.body} platform={message.platform} mentions={message.mentions} emoji={message.emoji}
+            style={[styles.content, message.from_me && styles.contentFromMe]} onAccent={message.from_me} />
+        </View>
+
+        {/* Time and ticks tuck in after the text, like WhatsApp. */}
+        <View style={styles.timeRow}>
+          <Text style={[styles.time, message.from_me && styles.timeFromMe]}>{format.time(message.created_at)}</Text>
+          {message.from_me && message.platform === 'whatsapp' && <DeliveryStatus status={message.status} styles={styles} />}
+        </View>
       </View>
 
       {message.reply_count > 0 && (
-        <Pressable onPress={() => set("messages.activeThread", message.id)}>
-          <Text style={styles.replyCount}>{message.reply_count} {message.reply_count === 1 ? 'reply' : 'replies'}</Text>
+        <Pressable onPress={() => set("messages.activeThread", message.id)} style={styles.replyCountButton}>
+          <Text style={[styles.replyCount, message.from_me && styles.contentFromMe]}>
+            {message.reply_count} {message.reply_count === 1 ? 'reply' : 'replies'} ›
+          </Text>
         </Pressable>
       )}
 
-      <View style={styles.meta}>
-        <View style={styles.timeRow}>
-          <Text style={styles.meta_item}>{format.time(message.created_at)}</Text>
-          {message.from_me && message.platform === 'whatsapp' && <DeliveryStatus status={message.status} styles={styles} />}
-        </View>
-
+      {reactionGroups.length > 0 && (
         <View style={styles.reactions}>
-          {grouped.map(group => (
+          {reactionGroups.map(group => (
             <Pressable key={group.emoji} onPress={() => toggleReaction(group.emoji)} style={[styles.reaction, group.mine && styles.reactionMine]}>
               <Text style={styles.reactionText}>
                 {group.url ? <Image source={{uri: group.url}} style={styles.reactionImage} /> : group.emoji}
@@ -166,25 +175,29 @@ export const Message = React.memo(function Message({message, showSender = false}
               </Text>
             </Pressable>
           ))}
-
-          {CAN_HOVER && canReply && (
-            <Pressable onPress={reply} style={[styles.reaction, styles.addReaction, !(hovered || pickerOpen) && styles.hidden]}>
-              <Text style={styles.reactionText}>↩︎</Text>
-            </Pressable>
-          )}
-
-          {CAN_HOVER && (
-            <Pressable onPress={() => setPickerOpen(open => !open)} style={[styles.reaction, styles.addReaction, !(hovered || pickerOpen) && styles.hidden]}>
-              <Text style={styles.reactionText}>☺︎+</Text>
-            </Pressable>
-          )}
         </View>
-      </View>
+      )}
+
+      {/* Hover toolbar floats over the bubble's corner, so it never changes the bubble's size. */}
+      {CAN_HOVER && (hovered || pickerOpen) && (
+        <View style={[styles.toolbar, message.from_me ? styles.toolbarFromMe : styles.toolbarFromThem]}>
+          {canReply && (
+            <Pressable onPress={reply} accessibilityLabel="Reply"
+              style={({hovered: over}) => [styles.toolbarButton, over && styles.toolbarButtonHover]}>
+              <Text style={styles.toolbarText}>↩︎</Text>
+            </Pressable>
+          )}
+          <Pressable onPress={() => setPickerOpen(open => !open)} accessibilityLabel="React"
+            style={({hovered: over}) => [styles.toolbarButton, (over || pickerOpen) && styles.toolbarButtonHover]}>
+            <Text style={styles.toolbarText}>☺︎</Text>
+          </Pressable>
+        </View>
+      )}
 
       {pickerOpen && (
         <View style={styles.picker}>
           {QUICK_REACTIONS.map(emoji => {
-            const mine = grouped.some(group => group.emoji === emoji && group.mine);
+            const mine = reactionGroups.some(group => group.emoji === emoji && group.mine);
             return (
               <Pressable key={emoji} onPress={() => toggleReaction(emoji)} style={[styles.pickerItem, mine && styles.reactionMine]}>
                 <Text style={styles.pickerEmoji}>{emoji}</Text>
@@ -212,8 +225,13 @@ const STATUS_ICONS = {0: 'alert', 1: 'clock', 2: 'check', 3: 'check-double', 4: 
 function DeliveryStatus({status, styles}) {
   const name = STATUS_ICONS[status];
   if (!name) return null;
-  const color = status === 0 ? styles.statusError.color : status >= 4 ? styles.statusRead.color : styles.status.color;
-  return <Icon name={name} size={14} color={color} />;
+  // Ticks sit on my own (accent) bubble: read ones show at full strength, the rest dimmed.
+  const color = status === 0 ? styles.statusError.color : styles.status.color;
+  return (
+    <View style={status > 0 && status < 4 && styles.statusPending}>
+      <Icon name={name} size={14} color={color} />
+    </View>
+  );
 }
 
 // What a quote shows: the text, or what kind of file it was.
@@ -227,21 +245,19 @@ export function quotePreview(message) {
 }
 
 const createStyles = () => StyleSheet.create({
-  content: {
-    gap: 16,
-    flex: 2,
-  },
-  chatName: {
-    fontSize: 16,
-  },
   sender: {
-    fontWeight: 'bold',
+    flexShrink: 1,
+    fontSize: 13,
+    fontWeight: '700',
     color: useColor('primary'),
   },
   row: {
-    marginTop: 16,
+    marginTop: 12,
     alignSelf: 'flex-start',
     maxWidth: '75%',
+  },
+  rowGrouped: {
+    marginTop: 3,
   },
   rowFromMe: {
     alignSelf: 'flex-end',
@@ -260,28 +276,36 @@ const createStyles = () => StyleSheet.create({
     color: useColor('primary'),
   },
   chatContainer: {
-    paddingVertical: 8,
-    paddingHorizontal: 12,
+    paddingVertical: 7,
+    paddingHorizontal: 11,
     borderRadius: 16,
     position: 'relative',
-    gap: 8,
-    backgroundColor: useColor('surface-at-1'),
+    gap: 6,
+    backgroundColor: useColor('surface-at-3'),
   },
   chatContainerSmall: {
     maxWidth: '85%',
   },
+  bodyRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'flex-end',
+    justifyContent: 'flex-end',
+    columnGap: 8,
+    rowGap: 2,
+  },
   body: {
+    flexShrink: 1,
+    flexGrow: 1,
     gap: 8,
   },
-  replyCount: {
-    fontWeight: 'bold',
-    marginTop: 4,
-    color: useColor('primary'),
+  replyCountButton: {
+    alignSelf: 'flex-start',
   },
-  avatar: {
-    width: 24,
-    height: 24,
-    borderRadius: 25,
+  replyCount: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: useColor('primary'),
   },
   from_me: {
     backgroundColor: useColor('primary-container'),
@@ -291,33 +315,32 @@ const createStyles = () => StyleSheet.create({
     borderColor: useColor('warning'),
   },
   content: {
+    fontSize: 15,
+    lineHeight: 20,
     color: useColor('on-surface'),
   },
-  meta: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: 8,
-  },
-  meta_item: {
-    flexDirection: 'row',
-    gap: 4,
-    borderRadius: 8,
-    paddingHorizontal: 4,
-    paddingVertical: 2,
-    backgroundColor: useColor('surface-at-1'),
-    color: useColor('on-surface-variant'),
+  contentFromMe: {
+    color: useColor('on-primary-container'),
   },
   timeRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: 3,
+    marginLeft: 'auto',
   },
-  status: {
+  time: {
+    fontSize: 11,
     color: useColor('on-surface-variant'),
   },
-  statusRead: {
-    color: useColor('primary'),
+  timeFromMe: {
+    color: useColor('on-primary-container'),
+    opacity: 0.75,
+  },
+  status: {
+    color: useColor('on-primary-container'),
+  },
+  statusPending: {
+    opacity: 0.6,
   },
   statusError: {
     color: useColor('error'),
@@ -328,11 +351,11 @@ const createStyles = () => StyleSheet.create({
     gap: 4,
   },
   reaction: {
-    borderRadius: 8,
-    paddingHorizontal: 6,
+    borderRadius: 12,
+    paddingHorizontal: 7,
     paddingVertical: 2,
     borderWidth: 1,
-    borderColor: 'transparent',
+    borderColor: useColor('surface-at-4'),
     backgroundColor: useColor('surface-at-1'),
   },
   reactionMine: {
@@ -345,18 +368,47 @@ const createStyles = () => StyleSheet.create({
     width: 16,
     height: 16,
   },
-  addReaction: {
-    opacity: 0.8,
+  toolbar: {
+    position: 'absolute',
+    top: -14,
+    flexDirection: 'row',
+    gap: 2,
+    padding: 2,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: useColor('surface-at-4'),
+    backgroundColor: useColor('surface-at-2'),
+    zIndex: 2,
   },
-  hidden: {
-    opacity: 0,
+  toolbarFromMe: {
+    left: -8,
+  },
+  toolbarFromThem: {
+    right: -8,
+  },
+  toolbarButton: {
+    width: 26,
+    height: 22,
+    borderRadius: 11,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  toolbarButtonHover: {
+    backgroundColor: useColor('surface-at-4'),
+  },
+  toolbarText: {
+    fontSize: 14,
+    color: useColor('on-surface-variant'),
   },
   picker: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignSelf: 'flex-start',
     gap: 4,
     padding: 4,
     borderRadius: 16,
+    borderWidth: 1,
+    borderColor: useColor('surface-at-4'),
     backgroundColor: useColor('surface-at-1'),
   },
   pickerItem: {
@@ -371,7 +423,7 @@ const createStyles = () => StyleSheet.create({
   },
   pickerReplyText: {
     fontWeight: '600',
-    color: useColor('primary'),
+    color: useColor('on-surface'),
   },
   quote: {
     borderLeftWidth: 3,
@@ -396,6 +448,6 @@ const createStyles = () => StyleSheet.create({
   senderContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 6,
   }
 });

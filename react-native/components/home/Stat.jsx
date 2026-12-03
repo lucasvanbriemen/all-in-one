@@ -17,21 +17,24 @@ export function Stat({value, label, attentionLevel = "low"}) {
   return (
     <View style={[styles.content, compact && styles.compact, attentionStyle[attentionLevel]]}>
       <Text style={[styles.value, attentionStyle[attentionLevel]?.text ]} numberOfLines={1}>{value}</Text>
-      <Text style={[styles.label, attentionStyle[attentionLevel]?.text ]}>{label}</Text>
+      <Text style={[styles.label, attentionStyle[attentionLevel]?.text ]} numberOfLines={2}>{label}</Text>
     </View>
   );
 }
 
 const createStyles = () => StyleSheet.create({
-  compact: { 
+  // Two per row on small screens.
+  compact: {
     flexGrow: 1,
-    flexBasis: '45%',
+    flexBasis: '40%',
+    minWidth: 0,
+    padding: 12,
+    borderRadius: 16,
   },
   mediumContainer: {
     borderWidth: 2,
     borderColor: useColor('warning'),
     backgroundColor: useColor('warning-container'),
-    borderWidth: 2,
 
     text: {
       color: useColor('on-warning-container'),
@@ -50,6 +53,7 @@ const createStyles = () => StyleSheet.create({
     padding: 16,
     borderRadius: 24,
     flex: 1,
+    minWidth: 160,
     backgroundColor: useColor('surface-at-1'),
     borderWidth: 1,
     borderColor: useColor('outline-variant'),

@@ -128,8 +128,17 @@ function blocks(text) {
     .filter(block => block.type !== 'text' || block.text);
 }
 
-export function RichText({text, platform, mentions, emoji, style}) {
+// onAccent: the text sits on an accent-coloured bubble (my own messages), so links,
+// mentions and code take the bubble's text colour instead of the theme accent.
+export function RichText({text, platform, mentions, emoji, style, onAccent = false}) {
   const styles = createStyles();
+  if (onAccent) {
+    const color = StyleSheet.flatten(style)?.color;
+    styles.mention = [styles.mention, {color}];
+    styles.link = [styles.link, {color}];
+    styles.inlineCode = [styles.inlineCode, styles.codeOnAccent];
+    styles.codeBlock = [styles.codeBlock, styles.codeOnAccent];
+  }
   if (!text) return null;
 
   // Like Slack, a message of just one to three emoji shows them large.
@@ -215,6 +224,9 @@ const createStyles = () => StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 6,
     backgroundColor: useColor('surface-at-3'),
+  },
+  codeOnAccent: {
+    backgroundColor: 'rgba(0, 0, 0, 0.18)',
   },
   codeText: {
     fontFamily: MONO,

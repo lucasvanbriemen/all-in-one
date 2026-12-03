@@ -63,7 +63,8 @@ const createStyles = () => StyleSheet.create({
     borderRadius: 16,
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between"
+    justifyContent: "space-between",
+    gap: 12,
   },
   titleRow: {
     flexDirection: "row",
@@ -71,12 +72,15 @@ const createStyles = () => StyleSheet.create({
     gap: 8,
 
     title: {
+      flexShrink: 1,
       color: useColor("on-surface"),
       fontSize: 16,
       fontWeight: "bold"
     }
   },
   text: {
+    flex: 1,
+    minWidth: 0,
     gap: 4,
   },
   badge: {

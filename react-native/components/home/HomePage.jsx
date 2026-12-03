@@ -1,14 +1,17 @@
-import {ScrollView, StyleSheet, View} from 'react-native';
+import {ScrollView, StyleSheet, Text, View, useWindowDimensions} from 'react-native';
 
 import {NotificationStack} from './Notification';
 import {NowPlayingCard} from '../music/NowPlayingCard';
-import {OverviewCard} from '../money/OverviewCard';
 import {Stat} from './Stat';
 import {Greeting} from './Greeting';
 import {ReminderCard} from './ReminderCard';
 import { useApi } from "../useApi";
-import {useCompactLayout} from '../useCompactLayout';
+import {useBottomInset, useCompactLayout} from '../useCompactLayout';
 import { useColor } from '../theme';
+
+// Below this width (but above the compact breakpoint) the side column gets a
+// fixed width instead of a third of the page, so cards don't get squeezed.
+const MEDIUM_WIDTH = 1200;
 
 function sortServerData(data) {
   const IMPORTANCE_LEVELS = {
@@ -28,28 +31,52 @@ function sortServerData(data) {
 
 export function HomePage() {
   const compact = useCompactLayout();
+  const {width} = useWindowDimensions();
+  const medium = !compact && width < MEDIUM_WIDTH;
+  const bottomInset = useBottomInset();
   const styles = createStyles();
   const serverData = useApi('/server_data').data;
   const notificationStacks = useApi('/notifications/stacks').data;
 
+  const stats = Array.isArray(serverData) && serverData.length > 0 && (
+    <View style={styles.statsContainer}>
+      {sortServerData(serverData).map((data, index) => (
+        <Stat key={index} value={data.value} label={data.label} attentionLevel={data.importance_level}/>
+      ))}
+    </View>
+  );
+
+  const notifications = Array.isArray(notificationStacks) && notificationStacks.length > 0
+    ? notificationStacks.map(stack => <NotificationStack key={stack.source} stack={stack} />)
+    : <Text style={styles.empty}>You're all caught up.</Text>;
+
+  // Small screens: one scrolling column, so nothing ends up in a cramped nested scroll.
+  if (compact) {
+    return (
+      <ScrollView style={styles.content} contentContainerStyle={[styles.compactContainer, {paddingBottom: bottomInset + 16}]}>
+        {stats}
+        <View style={styles.notificationsContainer}>
+          <Text style={styles.sectionTitle}>Notifications</Text>
+          {notifications}
+        </View>
+        <NowPlayingCard />
+        <ReminderCard />
+      </ScrollView>
+    );
+  }
+
   return (
     <View style={styles.content}>
       <Greeting />
+      {stats}
 
-      <View style={[styles.statsContainer, compact && styles.compact]}>
-        {serverData && sortServerData(serverData).map((data, index) => (
-          <Stat key={index} value={data.value} label={data.label} attentionLevel={data.importance_level}/>
-        ))}
-      </View>
-
-      <View style={[styles.mainContent, compact && styles.compactMain]}>
+      <View style={styles.mainContent}>
         <ScrollView style={styles.notifications} contentContainerStyle={styles.notificationsContainer}>
-          {Array.isArray(notificationStacks) && notificationStacks.map(stack => (
-            <NotificationStack key={stack.source} stack={stack} />
-          ))}
+          <Text style={styles.sectionTitle}>Notifications</Text>
+          {notifications}
         </ScrollView>
 
-        <ScrollView style={styles.itemRow} contentContainerStyle={styles.itemRowContainer}>
+        <ScrollView style={[styles.sideColumn, medium && styles.sideColumnMedium]} contentContainerStyle={styles.sideColumnContainer}>
           <NowPlayingCard />
           <ReminderCard />
         </ScrollView>
@@ -59,43 +86,18 @@ export function HomePage() {
 }
 
 const createStyles = () => StyleSheet.create({
-  notificationsContainer: {
-    borderRadius: 16,
-    padding: 16,
-    backgroundColor: useColor("surface-at-1"),
-    gap: 16
-  },
-  itemRow: {
-    flex: 1,
-  },
-  itemRowContainer: {
-    gap: 16,
-  },
   content: {
     flex: 1,
     gap: 16,
+  },
+  compactContainer: {
+    gap: 16,
+    paddingTop: 12,
   },
   statsContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 16,
-  },
-  greeting: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    marginTop: 16,
-  },
-  moneyColumn: {
-    flex: 1,
-    gap: 16,
-  },
-  cardTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 8,
-  },
-  empty: {
-    fontSize: 14,
   },
   mainContent: {
     flex: 1,
@@ -103,7 +105,35 @@ const createStyles = () => StyleSheet.create({
     gap: 16,
   },
   notifications: {
-    flexGrow: 2,
-    flexBasis: 0,
+    flex: 2,
+    minWidth: 0,
+  },
+  notificationsContainer: {
+    borderRadius: 16,
+    padding: 16,
+    backgroundColor: useColor("surface-at-1"),
+    gap: 12,
+  },
+  sideColumn: {
+    flex: 1,
+    minWidth: 300,
+    maxWidth: 440,
+  },
+  sideColumnMedium: {
+    flex: 0,
+    width: 320,
+  },
+  sideColumnContainer: {
+    gap: 16,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: useColor('on-surface'),
+  },
+  empty: {
+    fontSize: 14,
+    fontStyle: 'italic',
+    color: useColor('on-surface-variant'),
   },
 });

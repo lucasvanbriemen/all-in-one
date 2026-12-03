@@ -37,8 +37,10 @@ const createStyles = colors => StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 8,
+    color: useColor('on-surface'),
   },
   noReminders: {
     fontStyle: 'italic',
+    color: useColor('on-surface-variant'),
   }
 });

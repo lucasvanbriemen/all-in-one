@@ -18,14 +18,34 @@ const chatCache = new Map();
 const channelCache = new Map();
 const chatKey = (get, isThread, channel) => (isThread ? `${channel}/thread/${get("messages.activeThread")}` : channel);
 
+const PAGE_SIZE = 50;
+// Messages from the same sender this close together read as one burst.
+const GROUP_WINDOW = 5 * 60 * 1000;
+
+const senderOf = message => (message.from_me ? 'me' : message.contact?.id ?? message.contact?.display_name ?? null);
+const dayOf = value => new Date(value).toDateString();
+
+function dayLabel(value) {
+  const date = new Date(value);
+  const today = new Date();
+  const yesterday = new Date();
+  yesterday.setDate(today.getDate() - 1);
+  if (date.toDateString() === today.toDateString()) return 'Today';
+  if (date.toDateString() === yesterday.toDateString()) return 'Yesterday';
+  const sameYear = date.getFullYear() === today.getFullYear();
+  return date.toLocaleDateString(undefined, {weekday: 'long', day: 'numeric', month: 'long', ...(sameYear ? {} : {year: 'numeric'})});
+}
+
 export function ActiveChannel({isThread = false}) {
   const styles = createStyles();
   const iconColor = useColor('on-surface');
+  const mutedIconColor = useColor('outline');
   const {set, get} = useAppContext();
   const [messages, setMessages] = useState(() => chatCache.get(chatKey(get, isThread, get("messages.activeChannel") ?? "")) ?? []);
   const [channel, setChannel] = useState(() => channelCache.get(get("messages.activeChannel") ?? "") ?? {});
   const isCompact = useCompactLayout();
   const bottomInset = useBottomInset();
+  const [hasMore, setHasMore] = useState(true);
   const keyboardHeight = useKeyboardHeight();
   const inputOffset = keyboardHeight > 0 ? keyboardHeight + 8 : bottomInset;
 
@@ -66,6 +86,9 @@ export function ActiveChannel({isThread = false}) {
     const messageRoute = isThread ? `/channels/${activeChannel}/messages/${get("messages.activeThread")}/replies` : `/channels/${activeChannel}/messages?page=${messagePage}`;
 
     api.get(messageRoute).then(response => {
+      // Threads come back whole; channels page by PAGE_SIZE.
+      setHasMore(!isThread && response.length >= PAGE_SIZE);
+
       if (messagePage === 1) {
         chatCache.set(cacheKey, response);
         setMessages(response);
@@ -122,8 +145,33 @@ export function ActiveChannel({isThread = false}) {
     if (activeChannel && event.channel_id === activeChannel) refreshChat();
   });
 
+  if (!activeChannel) {
+    return (
+      <View style={styles.emptyState}>
+        <Icon name={get("app.activeSidebarItem") === "slack" ? "slack" : "whatsapp"} size={40} color={mutedIconColor} />
+        <Text style={styles.emptyTitle}>No conversation selected</Text>
+        <Text style={styles.emptyText}>Pick a chat from the list to start reading.</Text>
+      </View>
+    );
+  }
+
+  const title = isThread ? `Thread in ${channel?.display_name ?? ''}` : channel?.display_name;
+
   return (
     <View style={styles.content}>
+      {!isCompact && (
+        <View style={styles.header}>
+          <Avatar uri={channel?.avatar_url} name={channel?.display_name} size={36} />
+          <Text style={styles.headerTitle} numberOfLines={1}>{title ?? ''}</Text>
+          {isThread && (
+            <Pressable onPress={() => set("messages.activeThread", null)} accessibilityLabel="Close thread" hitSlop={8}
+              style={({hovered}) => [styles.headerButton, hovered && styles.headerButtonHover]}>
+              <Icon name="cross" size={18} color={iconColor} />
+            </Pressable>
+          )}
+        </View>
+      )}
+
       {isCompact && (
         <View style={styles.channelDetails}>
           <Pressable onPress={() => (isThread ? set("messages.activeThread", null) : closeChannel())} style={styles.backButton}>
@@ -134,7 +182,7 @@ export function ActiveChannel({isThread = false}) {
           <View style={styles.channelInfo}>
             {NavigationBlur != null && <NavigationBlur pointerEvents="none" style={StyleSheet.absoluteFill} />}
             <Avatar uri={channel?.avatar_url} name={channel?.display_name} size={45} style={styles.avatar} />
-            <Text style={styles.channelInfo.name} numberOfLines={1}>{isThread ? `Thread in ${channel?.display_name ?? ''}` : channel?.display_name}</Text>
+            <Text style={styles.channelInfo.name} numberOfLines={1}>{title}</Text>
           </View>
         </View>
       )}
@@ -142,17 +190,36 @@ export function ActiveChannel({isThread = false}) {
       <ScrollView
         ref={scrollRef}
         style={styles.chatListing}
+        contentContainerStyle={[styles.chatListingContent, isCompact && styles.chatListingContentCompact]}
         onScroll={handleScroll}
         scrollEventThrottle={16}
         onContentSizeChange={handleContentSizeChange}
       >
-        <Pressable onPress={() => loadChats(Math.floor(messages.length / 50) + 1)}>
-          <Text style={styles.loadMore}>Load More</Text>
-        </Pressable>
+        {hasMore && messages.length >= PAGE_SIZE && (
+          <Pressable onPress={() => loadChats(Math.floor(messages.length / PAGE_SIZE) + 1)}
+            style={({hovered, pressed}) => [styles.loadMore, (hovered || pressed) && styles.loadMoreHover]}>
+            <Text style={styles.loadMoreText}>Load older messages</Text>
+          </Pressable>
+        )}
 
-        {messages.map(message => (
-          <Message key={message.id} message={message} showSender={!channel?.is_dm} />
-        ))}
+        {messages.map((message, index) => {
+          const previous = messages[index - 1];
+          const newDay = !previous || dayOf(previous.created_at) !== dayOf(message.created_at);
+          const grouped = !newDay && !message.quoted_message
+            && senderOf(previous) === senderOf(message) && senderOf(message) != null
+            && Date.parse(message.created_at) - Date.parse(previous.created_at) < GROUP_WINDOW;
+
+          return (
+            <React.Fragment key={message.id}>
+              {newDay && (
+                <View style={styles.daySeparator}>
+                  <Text style={styles.daySeparatorText}>{dayLabel(message.created_at)}</Text>
+                </View>
+              )}
+              <Message message={message} showSender={!channel?.is_dm} grouped={grouped} />
+            </React.Fragment>
+          );
+        })}
       </ScrollView>
 
       <View style={[styles.additionalContent, { marginBottom: inputOffset }]}>
@@ -231,56 +298,92 @@ const createStyles = () => StyleSheet.create({
     gap: 8,
     zIndex: 1,
   },
-  compactStats: { flexWrap: 'wrap', gap: 8 },
+  avatar: {
+    marginRight: 8,
+  },
   content: {
     flexDirection: 'column',
-    gap: 16,
+    gap: 12,
     flex: 1,
   },
-  chatName: {
-    fontSize: 16,
-  },
-  lastMessage: {
-    fontSize: 14,
-    marginTop: 4,
-    color: useColor('secondary'),
-  },
-  chatContainer: {
-    marginTop: 8,
-    padding: 16,
-    borderRadius: 16,
+  header: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: useColor('surface-at-1'),
+    gap: 12,
+    paddingBottom: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: useColor('surface-at-4'),
   },
-  avatar: {
-    width: 45,
-    height: 45,
-    borderRadius: 25,
-    marginRight: 16,
-  },
-  unreadChat: {
-    borderWidth: 2,
-    backgroundColor: useColor('primary-container'),
-    borderColor: useColor('primary'),
-    borderTopColor: useColor('primary'),
-  },
-  activeChat: {
-    borderWidth: 2,
-    backgroundColor: useColor('primary-container'),
-  },
-  chatName: {
-    fontSize: 16,
+  headerTitle: {
+    flex: 1,
+    fontSize: 17,
+    fontWeight: '700',
     color: useColor('on-surface'),
   },
-  activeChatName: {
-    color: useColor('on-primary-container'),
+  headerButton: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headerButtonHover: {
+    backgroundColor: useColor('surface-at-3'),
+  },
+  chatListingContent: {
+    paddingBottom: 8,
+    paddingHorizontal: 4,
+  },
+  // Clears the floating back button/title on small screens.
+  chatListingContentCompact: {
+    paddingTop: 61,
+  },
+  daySeparator: {
+    alignSelf: 'center',
+    marginTop: 20,
+    marginBottom: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 10,
+    backgroundColor: useColor('surface-at-2'),
+  },
+  daySeparatorText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: useColor('on-surface-variant'),
   },
   loadMore: {
-    textAlign: 'center',
-    padding: 8,
-    fontSize: 18,
+    alignSelf: 'center',
+    marginTop: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: useColor('surface-at-4'),
+  },
+  loadMoreHover: {
+    backgroundColor: useColor('surface-at-2'),
+  },
+  loadMoreText: {
+    fontSize: 13,
     fontWeight: '600',
-    color: useColor('primary'),
+    color: useColor('on-surface-variant'),
+  },
+  emptyState: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    padding: 24,
+  },
+  emptyTitle: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: useColor('on-surface'),
+  },
+  emptyText: {
+    fontSize: 14,
+    color: useColor('on-surface-variant'),
+    textAlign: 'center',
   },
 });
