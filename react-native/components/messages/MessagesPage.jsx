@@ -1,66 +1,82 @@
-import {Image, Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, View, useWindowDimensions} from 'react-native';
 
 import {ActiveChannel} from './ActiveChannel';
 import {ChannelListing} from './ChannelListing';
-import {GreetingsChecklist} from '../seasonal/GreetingsChecklist';
 import {useCompactLayout} from '../useCompactLayout';
 import {useAppContext} from '../../context/AppContext';
+import {useColor} from '../theme';
 
 export function MessagesPage() {
   const {get} = useAppContext();
   const sidebarItem = get("app.activeSidebarItem") ?? "whatsapp";
   const styles = createStyles();
   const compact = useCompactLayout();
+  const {width} = useWindowDimensions();
   const thread = get("messages.activeThread");
+  const activeChannel = get("messages.activeChannel");
+
+  // A small screen has room for one pane: the list, the chat, or an open thread.
+  if (compact) {
+    if (!activeChannel) {
+      return (
+        <View style={styles.content}>
+          <ChannelListing type={sidebarItem} />
+        </View>
+      );
+    }
+
+    return (
+      <View style={styles.content}>
+        <ActiveChannel key={thread ? 'thread' : 'chat'} isThread={!!thread} />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.content}>
-      {(compact && !get("messages.activeChannel") || !compact) && (
-        <View style={styles.channelListing}>
-          <ChannelListing type={sidebarItem} />
-        </View>
-      )}
+      <View style={[styles.channelListing, width < 1200 && styles.channelListingNarrow]}>
+        <ChannelListing type={sidebarItem} />
+      </View>
 
-      {(compact && get("messages.activeChannel") || !compact) && (
-        <View style={styles.activeChannelWrapper}>
-          {/* A small screen has room for one pane: an open thread replaces its chat. */}
-          {!(compact && thread) && (
-            <View style={styles.activeChannel}>
-              <ActiveChannel />
-            </View>
-          )}
+      <View style={styles.divider} />
 
-          {thread && (
-            <View style={[styles.activeChannel, !compact && styles.activeChannelThread]}>
-              <ActiveChannel isThread={true} />
-            </View>
-          )}
-        </View>
+      <View style={styles.activeChannel}>
+        <ActiveChannel />
+      </View>
+
+      {thread && activeChannel && (
+        <>
+          <View style={styles.divider} />
+          <View style={[styles.activeChannel, styles.activeChannelThread]}>
+            <ActiveChannel isThread={true} />
+          </View>
+        </>
       )}
     </View>
   );
 }
 
 const createStyles = () => StyleSheet.create({
-  activeChannelThread: {
-    flex: 3,
-  },
   content: {
     flex: 1,
     flexDirection: 'row',
     gap: 16,
   },
   channelListing: {
-    flex: 1,
+    width: 340,
+  },
+  channelListingNarrow: {
+    width: 280,
+  },
+  divider: {
+    width: StyleSheet.hairlineWidth,
+    backgroundColor: useColor('surface-at-4'),
   },
   activeChannel: {
-    flex: 4,
-    marginVertical: 16,
-    borderRadius: 16,
-    paddingHorizontal: 16,
+    flex: 1,
+    minWidth: 0,
   },
-  activeChannelWrapper: {
-    flex: 2,
-    flexDirection: 'row'
+  activeChannelThread: {
+    maxWidth: 460,
   },
 });
