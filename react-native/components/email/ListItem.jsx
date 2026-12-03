@@ -11,7 +11,7 @@ export function ListItem({title, subtitle, image_url, isSelected, onPress}) {
       
       <View style={styles.textContainer}>
         <Text style={[styles.textContainer.title, isSelected && styles.textContainer.title.isSelected]} numberOfLines={2}>{title}</Text>
-        <Text style={[styles.textContainer.subtitle, isSelected && styles.textContainer.subtitle.isSelected]}>{subtitle}</Text>
+        <Text style={[styles.textContainer.subtitle, isSelected && styles.textContainer.subtitle.isSelected]} numberOfLines={1}>{subtitle}</Text>
       </View>
     </Pressable>
   );
