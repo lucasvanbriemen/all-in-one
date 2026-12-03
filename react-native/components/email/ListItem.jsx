@@ -1,12 +1,14 @@
 import {Image, Pressable, StyleSheet, Text, View} from 'react-native';
 import { useColor } from '../theme';
+import { Avatar } from '../messages/Avatar';
 
 export function ListItem({title, subtitle, image_url, isSelected, onPress}) {
   const styles = createStyles();
 
   return (
     <Pressable onPress={onPress} style={[styles.card, isSelected && styles.card.isSelected]}>
-      <Image source={{uri: image_url}} style={styles.card.image} />
+      <Avatar name={title} uri={{uri: image_url}} style={styles.card.image} />
+      
       <View style={styles.textContainer}>
         <Text style={[styles.textContainer.title, isSelected && styles.textContainer.title.isSelected]} numberOfLines={2}>{title}</Text>
         <Text style={[styles.textContainer.subtitle, isSelected && styles.textContainer.subtitle.isSelected]}>{subtitle}</Text>
