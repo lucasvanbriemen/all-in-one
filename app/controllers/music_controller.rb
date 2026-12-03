@@ -38,14 +38,15 @@ class MusicController < ApplicationController
   private
 
   def send_audio_file(path)
+    type = Music::SongDownloader.content_type(path)
     response.headers["Accept-Ranges"] = "bytes"
     ranges = Rack::Utils.get_byte_ranges(request.headers["Range"], path.size)
     if ranges&.one?
       range = ranges.first
       response.headers["Content-Range"] = "bytes #{range.begin}-#{range.end}/#{path.size}"
-      send_data File.binread(path, range.size, range.begin), type: "audio/mpeg", disposition: "inline", status: :partial_content
+      send_data File.binread(path, range.size, range.begin), type: type, disposition: "inline", status: :partial_content
     else
-      send_file path, type: "audio/mpeg", disposition: "inline"
+      send_file path, type: type, disposition: "inline"
     end
   end
 end

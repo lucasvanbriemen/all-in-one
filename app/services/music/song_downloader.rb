@@ -8,10 +8,21 @@ module Music
     # not in the database yet can be created without another request.
     METADATA_FIELDS = %w[ %(track,title)s %(artists.0,artist,uploader)s %(album|)s %(thumbnail)s %(duration)s ].freeze
     VIDEO_ID = /\A[A-Za-z0-9_-]{11}\z/
+    # New downloads are stored as m4a: YouTube already serves AAC in an m4a
+    # container, so it is kept as-is instead of spending seconds re-encoding.
+    # Songs downloaded before that are mp3 and keep being served.
+    EXTENSION = "m4a".freeze
+    CONTENT_TYPES = { ".m4a" => "audio/mp4", ".mp3" => "audio/mpeg" }.freeze
 
     class << self
+      # The stored file for this song, or where a new download goes.
       def path(id)
-        AUDIO_DIR.join("#{id}.mp3")
+        existing = CONTENT_TYPES.keys.map { |ext| AUDIO_DIR.join("#{id}#{ext}") }.find(&:file?)
+        existing || AUDIO_DIR.join("#{id}.#{EXTENSION}")
+      end
+
+      def content_type(path)
+        CONTENT_TYPES.fetch(File.extname(path))
       end
 
       def downloaded?(id)
@@ -61,17 +72,20 @@ module Music
       def download(id)
         work_dir = WORK_ROOT.join(SecureRandom.hex(8))
         FileUtils.mkdir_p(work_dir)
-        produced = work_dir.join("#{DOWNLOAD_NAME}.mp3")
+        produced = work_dir.join("#{DOWNLOAD_NAME}.#{EXTENSION}")
         metadata_file = work_dir.join("metadata.txt")
 
         options = [
           tool("yt-dlp"),
-          *YtDlp.new.media_options,
+          # yt-dlp needs a JavaScript engine to solve YouTube's media-URL challenge.
+          "--js-runtimes", "node",
           "--no-playlist",
-          "--format", "bestaudio/best",
+          # m4a when YouTube has it (almost always), so no conversion runs;
+          # anything else is converted to m4a so every player can play it.
+          "--format", "bestaudio[ext=m4a]/bestaudio/best",
           "--concurrent-fragments", "4",
           "--extract-audio",
-          "--audio-format", "mp3",
+          "--audio-format", EXTENSION,
           "--audio-quality", "0",
           "--restrict-filenames",
           "--no-progress",
@@ -82,19 +96,15 @@ module Music
         url = "https://www.youtube.com/watch?v=#{id}"
         env = { "TMP" => work_dir.to_s, "TEMP" => work_dir.to_s, "TMPDIR" => work_dir.to_s }
 
-        # Once per player client, stopping at the first that produces the file.
-        YtDlp.new.download_attempts.each do |client_options|
-          log = work_dir.join("yt-dlp.log").to_s
-          client = client_options.last || "default"
-          TimedProcess.run(*options, *client_options, url,
-            env: env, chdir: work_dir.to_s, out: log, err: log,
-            timeout_seconds: DOWNLOAD_TIMEOUT_SECONDS)
-          break if produced.file?
+        log = work_dir.join("yt-dlp.log").to_s
+        TimedProcess.run(*options, url,
+          env: env, chdir: work_dir.to_s, out: log, err: log,
+          timeout_seconds: DOWNLOAD_TIMEOUT_SECONDS)
 
-          Rails.logger.warn("[music] #{id} attempt failed (#{client}): #{File.read(log).lines.last(3).join.strip}")
+        unless produced.file?
+          Rails.logger.warn("[music] #{id} download failed: #{File.read(log).lines.last(3).join.strip}")
+          return nil
         end
-
-        return nil unless produced.file?
 
         # Copied then renamed so a half-written file never reads as cached.
         partial = "#{path(id)}.part"
