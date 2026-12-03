@@ -8,8 +8,8 @@ export function ListItem({item, isSelected, onPress}) {
     <Pressable onPress={onPress} style={[styles.card, isSelected && styles.card.isSelected]}>
       <Image source={{uri: item.sender_image_url}} style={{width: 32, height: 32, borderRadius: 16, marginRight: 8}} />
       <View style={styles.textContainer}>
-        <Text style={styles.title}>{item.subject}</Text>
-        <Text style={styles.subtitle}>{item.sender_name}</Text>
+        <Text style={[styles.textContainer.title, isSelected && styles.textContainer.title.isSelected]}>{item.subject}</Text>
+        <Text style={[styles.textContainer.subtitle, isSelected && styles.textContainer.subtitle.isSelected]}>{item.sender_name}</Text>
       </View>
     </Pressable>
   );
@@ -37,22 +37,25 @@ const createStyles = () => StyleSheet.create({
   },
   textContainer: {
     flex: 1,
+    gap: 4,
 
     title: {
       flex: 1,
-      fontSize: 18,
-      color: useColor("on-primary-container"),
+      fontSize: 16,
+      fontWeight: 'bold',
+      color: useColor("on-surface-variant"),
 
       isSelected: {
-        color: useColor("primary"),
+        color: useColor("on-primary-container"),
       }
     },
     subtitle: {
-      fontSize: 16,
+      fontSize: 14,
       color: useColor("secondary"),
 
       isSelected: {
-        color: useColor("primary"),
+        color: useColor("on-primary-container"),
+        opacity: 0.8,
       }
     }
   },
