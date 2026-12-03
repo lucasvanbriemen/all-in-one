@@ -106,10 +106,10 @@ function AppShell() {
   const compact = useCompactLayout();
 
   return (
-    <SafeAreaView style={styles.appWrapper}>
+    <SafeAreaView style={[styles.appWrapper, compact && styles.appWrapper.compact]}>
       {!compact && <Sidebar />}
 
-      <View style={styles.activeApp}>
+      <View style={[styles.activeApp, compact && styles.activeApp.compact]}>
         <ActiveApplication />
       </View>
 
@@ -134,12 +134,23 @@ const useStyles = () => StyleSheet.create({
     gap: 16,
     padding: 16,
     backgroundColor: colorWithTransparency('surface', 0.25),
+
+    compact: {
+      padding: 0,
+    },
   },
   activeApp: {
     flex: 1,
     backgroundColor: useColor('surface'),
     padding: 16,
     borderRadius: 16,
+
+    compact: {
+      paddingHorizontal: 12,
+      paddingTop: 0,
+      paddingBottom: 0,
+      borderRadius: 0,
+    },
   },
   mobileNavigation: {
     position: 'absolute',
