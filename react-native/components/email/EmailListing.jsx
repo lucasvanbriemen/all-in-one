@@ -2,7 +2,6 @@ import React, {useEffect, useState} from 'react';
 import {ScrollView, StyleSheet, Text, View} from 'react-native';
 
 import { ListItem } from './ListItem';
-import {HiddenOrnament} from '../seasonal/Grinch';
 import { RefreshControl } from 'react-native';
 import {useApi} from '../useApi';
 import {useAppContext} from '../../context/AppContext';
@@ -32,7 +31,6 @@ export function EmailListing() {
             <ListItem item={email} isSelected={get('email.selectedEmailId') == email.id} onPress={() => set('email.selectedEmailId', email.id)} />
           </React.Fragment>
         ))}
-        <HiddenOrnament spot="email" style={{alignSelf: 'center', margin: 16}} />
       </ScrollView>
     </View>
   );
