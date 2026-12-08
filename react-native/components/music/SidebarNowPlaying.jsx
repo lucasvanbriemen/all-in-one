@@ -51,7 +51,6 @@ const createStyles = () => StyleSheet.create({
     padding: 8,
     marginBottom: 12,
     borderRadius: 16,
-    borderWidth: 1,
     backgroundColor: colorWithTransparency('surface', 0.5)
   },
   info: {
