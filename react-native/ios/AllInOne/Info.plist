@@ -46,6 +46,10 @@
 	<string></string>
 	<key>NSSiriUsageDescription</key>
 	<string>Lets you ask Siri to play songs in All in one.</string>
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>INSendMessageIntent</string>
+	</array>
 	<key>NSUserNotificationsUsageDescription</key>
 	<string>All in one alerts you about new email and other events from the server.</string>
 	<key>RCTNewArchEnabled</key>

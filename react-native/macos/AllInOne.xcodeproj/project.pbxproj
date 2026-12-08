@@ -7,10 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		30CCC846DA86840393DD7493 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9A33423CF299FE5A2EBD298 /* NotificationService.swift */; };
 		5142014D2437B4B30078DB4F /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 5142014C2437B4B30078DB4F /* AppDelegate.mm */; };
 		514201522437B4B40078DB4F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 514201512437B4B40078DB4F /* Assets.xcassets */; };
 		514201552437B4B40078DB4F /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 514201532437B4B40078DB4F /* Main.storyboard */; };
 		514201582437B4B40078DB4F /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 514201572437B4B40078DB4F /* main.m */; };
+		5B6883981917527C2895AA7A /* NotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C1ED2B035C5908C817BF1DD8 /* NotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		5D1D14C5615BDE89677704A5 /* SidecarServer.m in Sources */ = {isa = PBXBuildFile; fileRef = F9AEE3B0229BDE171BFD0BFD /* SidecarServer.m */; };
 		9C56D442527F143851522FDA /* libPods-AllInOne-macOS.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 51D7A7A288CDBC43DC190B35 /* libPods-AllInOne-macOS.a */; };
 		A1B2C3D4000300FDA0DE0003 /* FolderPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4000100FDA0DE0001 /* FolderPicker.swift */; };
@@ -30,10 +32,35 @@
 		DFCA6E5640BC03B37BC6DC91 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FA8B636D4C8DC87B5ACBABB6 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		EF78F7191F656D28188DE09B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3A383EE7F5CD49F61C8C334D;
+			remoteInfo = NotificationService;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		1EA9519E2D17A2770E74679B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5B6883981917527C2895AA7A /* NotificationService.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		13B07F961A680F5B00A75B9A /* AllInOne.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AllInOne.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		17ABD8ECD90521D405E4146A /* Pods-AllInOne-macOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-AllInOne-macOS.debug.xcconfig"; path = "Target Support Files/Pods-AllInOne-macOS/Pods-AllInOne-macOS.debug.xcconfig"; sourceTree = "<group>"; };
 		261EC1AB6F033A60773A3AC4 /* SidecarServer.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = SidecarServer.h; sourceTree = "<group>"; };
+		44CE7CE4901CF991285A4C00 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
 		5048F9C2B2E49DE76DCA47F0 /* Pods-AllInOne-macOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-AllInOne-macOS.release.xcconfig"; path = "Target Support Files/Pods-AllInOne-macOS/Pods-AllInOne-macOS.release.xcconfig"; sourceTree = "<group>"; };
 		514201492437B4B30078DB4F /* AllInOne.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AllInOne.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5142014B2437B4B30078DB4F /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
@@ -45,6 +72,7 @@
 		514201592437B4B40078DB4F /* AllInOne.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AllInOne.entitlements; sourceTree = "<group>"; };
 		51D7A7A288CDBC43DC190B35 /* libPods-AllInOne-macOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-AllInOne-macOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		71E70C37A4A60F7215DC7DD6 /* AllInOne-Bridging-Header.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "AllInOne-Bridging-Header.h"; sourceTree = "<group>"; };
+		75E702B768C7BB9089D98AAC /* NotificationService.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; name = NotificationService.entitlements; path = NotificationService/NotificationService.entitlements; sourceTree = SOURCE_ROOT; };
 		A1B2C3D4000100FDA0DE0001 /* FolderPicker.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FolderPicker.swift; sourceTree = "<group>"; };
 		A1B2C3D4000200FDA0DE0002 /* FolderPicker.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = FolderPicker.m; sourceTree = "<group>"; };
 		A1B2C3D4000500FDA0DE0005 /* ContextMenu.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContextMenu.swift; sourceTree = "<group>"; };
@@ -59,7 +87,10 @@
 		B1A6CF43F2BB8B941DB393C7 /* Sidecar.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = Sidecar.entitlements; sourceTree = "<group>"; };
 		BB20E2001B0E20B0E20BB001 /* MediaPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MediaPicker.swift; path = ../native/MediaPicker/MediaPicker.swift; sourceTree = SOURCE_ROOT; };
 		BB20E2003B0E20B0E20BB003 /* MediaPicker.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = MediaPicker.m; path = ../native/MediaPicker/MediaPicker.m; sourceTree = SOURCE_ROOT; };
+		C1ED2B035C5908C817BF1DD8 /* NotificationService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C876564E53AB47352E4D4415 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = Info.plist; path = NotificationService/Info.plist; sourceTree = SOURCE_ROOT; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		F9A33423CF299FE5A2EBD298 /* NotificationService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationService.swift; path = ../native/NotificationService/NotificationService.swift; sourceTree = SOURCE_ROOT; };
 		F9AEE3B0229BDE171BFD0BFD /* SidecarServer.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = SidecarServer.m; sourceTree = "<group>"; };
 		FA8B636D4C8DC87B5ACBABB6 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -80,6 +111,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5CABCA111B30B4EB159BD1D5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -88,8 +126,17 @@
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				51D7A7A288CDBC43DC190B35 /* libPods-AllInOne-macOS.a */,
+				40880E8689CDC20C5C7CA4BA /* OS X */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		40880E8689CDC20C5C7CA4BA /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				44CE7CE4901CF991285A4C00 /* Cocoa.framework */,
+			);
+			name = "OS X";
 			sourceTree = "<group>";
 		};
 		5142014A2437B4B30078DB4F /* AllInOne-macOS */ = {
@@ -139,6 +186,7 @@
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				FA8B636D4C8DC87B5ACBABB6 /* PrivacyInfo.xcprivacy */,
 				F6E35A70ABC442EF92FC8BEE /* Pods */,
+				EAB14219E7802D5415AD2C0A /* NotificationService */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -150,8 +198,19 @@
 			children = (
 				13B07F961A680F5B00A75B9A /* AllInOne.app */,
 				514201492437B4B30078DB4F /* AllInOne.app */,
+				C1ED2B035C5908C817BF1DD8 /* NotificationService.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		EAB14219E7802D5415AD2C0A /* NotificationService */ = {
+			isa = PBXGroup;
+			children = (
+				F9A33423CF299FE5A2EBD298 /* NotificationService.swift */,
+				C876564E53AB47352E4D4415 /* Info.plist */,
+				75E702B768C7BB9089D98AAC /* NotificationService.entitlements */,
+			);
+			name = NotificationService;
 			sourceTree = "<group>";
 		};
 		F6E35A70ABC442EF92FC8BEE /* Pods */ = {
@@ -184,6 +243,23 @@
 			productReference = 13B07F961A680F5B00A75B9A /* AllInOne.app */;
 			productType = "com.apple.product-type.application";
 		};
+		3A383EE7F5CD49F61C8C334D /* NotificationService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 68EC64C7FFC81B1E377F9096 /* Build configuration list for PBXNativeTarget "NotificationService" */;
+			buildPhases = (
+				598C3E9A8CED10F2C71847B9 /* Sources */,
+				5CABCA111B30B4EB159BD1D5 /* Frameworks */,
+				DE9062703A036A646A2FB782 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NotificationService;
+			productName = NotificationService;
+			productReference = C1ED2B035C5908C817BF1DD8 /* NotificationService.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		514201482437B4B30078DB4F /* AllInOne-macOS */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 5142015A2437B4B40078DB4F /* Build configuration list for PBXNativeTarget "AllInOne-macOS" */;
@@ -192,6 +268,7 @@
 				514201452437B4B30078DB4F /* Sources */,
 				514201462437B4B30078DB4F /* Frameworks */,
 				514201472437B4B30078DB4F /* Resources */,
+				1EA9519E2D17A2770E74679B /* Embed Foundation Extensions */,
 				381D8A6E24576A4E00465D17 /* Bundle React Native code and images */,
 				906E0679629F42EB6A28A692 /* Stage sidecar server */,
 				08AA6FD8A45B44A667C6BB44 /* [CP] Embed Pods Frameworks */,
@@ -200,6 +277,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				4DF891CDEA12346339AAB230 /* PBXTargetDependency */,
 			);
 			name = "AllInOne-macOS";
 			productName = AllInOne;
@@ -238,6 +316,7 @@
 			targets = (
 				13B07F861A680F5B00A75B9A /* AllInOne-iOS */,
 				514201482437B4B30078DB4F /* AllInOne-macOS */,
+				3A383EE7F5CD49F61C8C334D /* NotificationService */,
 			);
 		};
 /* End PBXProject section */
@@ -259,6 +338,13 @@
 				A1C0000000000000000000B2 /* AppIcon.icon in Resources */,
 				514201552437B4B40078DB4F /* Main.storyboard in Resources */,
 				A2D3CC7B5795A9A08615F348 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE9062703A036A646A2FB782 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -419,7 +505,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		598C3E9A8CED10F2C71847B9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				30CCC846DA86840393DD7493 /* NotificationService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4DF891CDEA12346339AAB230 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = NotificationService;
+			target = 3A383EE7F5CD49F61C8C334D /* NotificationService */;
+			targetProxy = EF78F7191F656D28188DE09B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		514201532437B4B40078DB4F /* Main.storyboard */ = {
@@ -480,6 +583,32 @@
 				PRODUCT_NAME = AllInOne;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		4B83112A1D69A2FA16D3886E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				CODE_SIGN_ENTITLEMENTS = NotificationService/NotificationService.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = DGTBJZL464;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NotificationService/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nl.ltvb.aio.NotificationService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
@@ -675,6 +804,33 @@
 			};
 			name = Release;
 		};
+		E24E2B84439E4CB78F0F7E2D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				CODE_SIGN_ENTITLEMENTS = NotificationService/NotificationService.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = DGTBJZL464;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NotificationService/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nl.ltvb.aio.NotificationService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -692,6 +848,15 @@
 			buildConfigurations = (
 				5142015B2437B4B40078DB4F /* Debug */,
 				5142015C2437B4B40078DB4F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		68EC64C7FFC81B1E377F9096 /* Build configuration list for PBXNativeTarget "NotificationService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4B83112A1D69A2FA16D3886E /* Release */,
+				E24E2B84439E4CB78F0F7E2D /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

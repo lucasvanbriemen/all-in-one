@@ -24,7 +24,16 @@ module Push
         n.priority = 10
         n.alert = { title: notification.title.to_s, body: notification.body.to_s }
         n.sound = "default"
-        n.custom_payload = { notification_id: notification.id, source: notification.source }
+        # One Notification Center thread per chat (or per source otherwise).
+        n.thread_id = notification.source if notification.source.present?
+
+        payload = { notification_id: notification.id, source: notification.source }
+        if (communication = notification.communication)
+          # Lets the notification service extension rewrite it with the sender's picture before it shows.
+          n.mutable_content = 1
+          payload[:communication] = communication
+        end
+        n.custom_payload = payload
       end
     end
   end

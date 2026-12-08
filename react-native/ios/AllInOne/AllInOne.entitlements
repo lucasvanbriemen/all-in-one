@@ -7,5 +7,11 @@
 	<string>development</string>
 	<key>com.apple.developer.siri</key>
 	<true/>
+	<!--
+	  Communication notifications: lets the NotificationService extension show
+	  a chat push with the sender's picture instead of the app icon.
+	-->
+	<key>com.apple.developer.usernotifications.communication</key>
+	<true/>
 </dict>
 </plist>

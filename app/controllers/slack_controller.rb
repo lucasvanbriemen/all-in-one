@@ -127,6 +127,7 @@ class SlackController < ApplicationController
       title: contact.name,
       body: RichText.to_plain(message.body, platform: "slack"),
       source: "messages.slack.#{event["channel"]}",
+      sender_id: contact.id,
       silent: channel.muted && !pinged
     )
   end

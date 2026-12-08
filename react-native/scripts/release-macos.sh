@@ -105,6 +105,15 @@ if [ -d "$APP/Contents/Frameworks" ]; then
   done < <(find "$APP/Contents/Frameworks" -maxdepth 1 -type d -name '*.framework' -o -maxdepth 1 -name '*.dylib')
 fi
 
+# The notification service extension (sender pictures on chat pushes) is a
+# bundle of its own inside the app, so it is signed before the app, with its
+# own sandbox entitlements.
+APPEX="$APP/Contents/PlugIns/NotificationService.appex"
+if [ -d "$APPEX" ]; then
+  echo "  NotificationService.appex"
+  sign macos/NotificationService/NotificationService.entitlements "$APPEX"
+fi
+
 echo "  AllInOne.app"
 # The checked-in entitlements carry the development APNs environment so local
 # Xcode runs can register; a Developer ID build must use production.

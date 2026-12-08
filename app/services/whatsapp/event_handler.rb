@@ -126,7 +126,8 @@ module Whatsapp
       Notification.create!(
         title: payload["sender_name"],
         body: RichText.to_plain(record.body, platform: "whatsapp"),
-        source: "messages.whatsapp.#{chat}"
+        source: "messages.whatsapp.#{chat}",
+        sender_id: sender.id
       )
     end
 
