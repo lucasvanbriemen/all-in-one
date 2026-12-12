@@ -85,6 +85,9 @@ Rails.application.routes.draw do
   post "/lights/scenes", to: "lights#apply_scene", as: :lights_scenes
 
   post "/lights/events", to: "lights/events#create", as: :lights_events
+
+  post "/ai/chat", to: "ai#chat", as: :ai_chat
+  post "/ai/reset", to: "ai#reset", as: :ai_reset
   post "/phone/events", to: "phone_events#create", as: :phone_events
   get "/driving", to: "driving#index", as: :driving
 

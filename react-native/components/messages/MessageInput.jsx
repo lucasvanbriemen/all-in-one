@@ -12,7 +12,9 @@ import {playEffect, startBlizzard} from '../seasonal/store';
 import {useColor} from '../theme';
 
 // platform is "slack", "whatsapp", or null while the channel is still loading.
-export function MessageInput({threadId = null, platform = null}) {
+// onSend(text) replaces posting to the active channel, for a text-only chat like the AI page:
+// no attachments, GIFs or replies then. It returns a promise; the text clears once it resolves.
+export function MessageInput({threadId = null, platform = null, onSend = null, placeholder = null, disabled = false}) {
   const styles = createStyles();
   const [text, setText] = useState("");
   const [attachment, setAttachment] = useState(null);
@@ -96,6 +98,7 @@ export function MessageInput({threadId = null, platform = null}) {
   }
 
   async function pasteImage(file) {
+    if (onSend) return; // a text-only chat takes no images
     try {
       const prepared = await mediaPicker.preparePastedImage(file);
       setAttachment(prepared);
@@ -131,7 +134,7 @@ export function MessageInput({threadId = null, platform = null}) {
 
   // A reply picked in another chat (or the thread pane) doesn't belong to this input.
   const replyTo = get("messages.replyTo");
-  const quote = !threadId && replyTo?.channel === activeChannel ? replyTo : null;
+  const quote = !onSend && !threadId && replyTo?.channel === activeChannel ? replyTo : null;
 
   useEffect(() => {
     if (quote) inputRef.current?.focus();
@@ -153,11 +156,11 @@ export function MessageInput({threadId = null, platform = null}) {
   function sendMessage() {
     // Enter on an empty box shouldn't post an empty message.
     // Holding or double-tapping Enter shouldn't send the same message twice.
-    if ((!text.trim() && !attachment) || sending.current) return;
+    if ((!text.trim() && !attachment) || sending.current || disabled) return;
     sending.current = true;
 
     const outgoing = outgoingText();
-    const request = attachment
+    const request = onSend ? Promise.resolve(onSend(outgoing)) : attachment
       ? api.upload(`/channels/${activeChannel}/files`, {file: attachment.file || {uri: attachment.uri, name: attachment.name, type: attachment.type}, text: outgoing || null, thread_id: threadId, quote_id: quote?.id})
       : api.post(`/channels/${activeChannel}/messages`, {text: outgoing, thread_id: threadId, quote_id: quote?.id});
 
@@ -176,7 +179,7 @@ export function MessageInput({threadId = null, platform = null}) {
     }).finally(() => { sending.current = false; })
   }
 
-  const canSend = !!text.trim() || !!attachment;
+  const canSend = (!!text.trim() || !!attachment) && !disabled;
 
   return (
     <View style={styles.container}>
@@ -227,6 +230,7 @@ export function MessageInput({threadId = null, platform = null}) {
       )}
 
       <View style={styles.content}>
+        {!onSend && <>
         <Pressable onPress={pickAttachment} accessibilityLabel="Attach a file"
           style={({pressed, hovered}) => [styles.iconButton, (pressed || hovered) && styles.iconButtonActive]}>
           <Icon name="paperclip" size={20} color={styles.iconColor.color} />
@@ -236,6 +240,7 @@ export function MessageInput({threadId = null, platform = null}) {
           style={({pressed, hovered}) => [styles.iconButton, (pressed || hovered || gifOpen) && styles.iconButtonActive]}>
           <Text style={[styles.gifLabel, styles.iconColor]}>GIF</Text>
         </Pressable>
+        </>}
 
         <TextInput ref={inputRef} style={styles.input}
           {...(Platform.OS === 'macos' ? {
@@ -274,7 +279,7 @@ export function MessageInput({threadId = null, platform = null}) {
             setSelection(event.nativeEvent.selection);
             setForcedSelection(null);
           }}
-          placeholder={attachment ? "Add a comment..." : "Type a message..."} value={text} onChangeText={value => {
+          placeholder={placeholder ?? (attachment ? "Add a comment..." : "Type a message...")} value={text} onChangeText={value => {
           changeText(value);
           // Type "hohoho" for a blizzard (the web build also listens document-wide).
           if (isDecorated() && /hohoho$/i.test(value)) startBlizzard(10);

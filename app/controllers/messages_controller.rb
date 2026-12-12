@@ -17,7 +17,8 @@ class MessagesController < ApplicationController
 
     messages = channel.messages.top_level.includes(:contact, :file_uploads, :replies, reactions: :contact, quoted_message: [ :contact, :file_uploads ]).limit(50).offset((page - 1) * 50).order(created_at: :desc).reverse
 
-    mark_as_read(channel) if page == 1
+    # peek: the AI assistant reads chats without clearing their unread count.
+    mark_as_read(channel) if page == 1 && params[:peek].blank?
 
     render json: with_emoji(with_mentions(messages.as_json(include: MESSAGE_INCLUDES, methods: [ :from_me, :reply_count, :platform ])))
   end

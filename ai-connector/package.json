@@ -1,10 +1,11 @@
 {
-    "name": "claude-connector",
+    "name": "ai-connector",
     "private": true,
     "type": "module",
-    "description": "Connects to Claude, so we can use it for home assistant",
+    "description": "Runs Claude Code in the background as the app's assistant, with the app's tools over MCP.",
     "scripts": {
-        "start": "node --env-file-if-exists=../.env index.mjs"
+        "start": "node --env-file-if-exists=../.env index.mjs",
+        "mcp": "node --env-file-if-exists=../.env mcp.mjs"
     },
     "engines": {
         "node": ">=22"

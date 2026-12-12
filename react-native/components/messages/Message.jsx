@@ -22,7 +22,8 @@ const SWIPE_MAX = 90;
 // Memoized: a chat refresh keeps the older message objects, so only new ones re-render.
 // grouped: follows a message from the same sender a moment earlier, so it sits
 // close under it and doesn't repeat the sender.
-export const Message = React.memo(function Message({message, showSender = false, grouped = false}) {
+// interactive: false shows just the bubble, without reactions or replies (the AI chat uses that).
+export const Message = React.memo(function Message({message, showSender = false, grouped = false, interactive = true}) {
   const compact = useCompactLayout();
   const styles = createStyles();
   const {get, set} = useAppContext();
@@ -42,8 +43,8 @@ export const Message = React.memo(function Message({message, showSender = false,
   );
 
   // WhatsApp replies quote the message; Slack has no quotes, so a reply there goes into the thread.
-  const canQuote = message.platform === 'whatsapp';
-  const canReply = canQuote || !message.thread_id;
+  const canQuote = interactive && message.platform === 'whatsapp';
+  const canReply = interactive && (canQuote || !message.thread_id);
 
   function reply() {
     setPickerOpen(false);
@@ -117,7 +118,7 @@ export const Message = React.memo(function Message({message, showSender = false,
     )}
 
     <Pressable
-      onLongPress={() => setPickerOpen(open => !open)}
+      onLongPress={interactive ? () => setPickerOpen(open => !open) : undefined}
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}
       style={[styles.chatContainer, message.from_me && styles.from_me, mentionsMe && styles.mentionsMe]}>
@@ -179,7 +180,7 @@ export const Message = React.memo(function Message({message, showSender = false,
       )}
 
       {/* Hover toolbar floats over the bubble's corner, so it never changes the bubble's size. */}
-      {CAN_HOVER && (hovered || pickerOpen) && (
+      {interactive && CAN_HOVER && (hovered || pickerOpen) && (
         <View style={[styles.toolbar, message.from_me ? styles.toolbarFromMe : styles.toolbarFromThem]}>
           {canReply && (
             <Pressable onPress={reply} accessibilityLabel="Reply"
