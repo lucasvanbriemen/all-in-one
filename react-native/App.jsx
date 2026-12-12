@@ -28,6 +28,7 @@ const APPLICATIONS = {
   money: MoneyPage,
   messages: MessagesPage,
   lights: LightsPage,
+  ai: HomePage,
 };
 
 export default function App() {
