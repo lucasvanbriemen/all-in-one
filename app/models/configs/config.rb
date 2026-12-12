@@ -7,7 +7,7 @@ module Config
     money: MoneyConfig::GROUPS,
     messages: MessagesConfig::GROUPS,
     lights: LightsConfig::GROUPS,
-    ai: AIConfig::GROUPS
+    ai: AiConfig::GROUPS
   }.freeze
 
   ALLOWED_PLATFORMS = {
