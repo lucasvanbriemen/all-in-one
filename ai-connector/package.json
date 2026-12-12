@@ -4,7 +4,7 @@
     "type": "module",
     "description": "Connects to Claude, so we can use it for home assistant",
     "scripts": {
-        "start": "node --env-file-if-exists=../.env index.mjs"
+        "start": "node --env-file-if-exists=../.env index.js"
     },
     "engines": {
         "node": ">=22"
