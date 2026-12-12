@@ -2,7 +2,7 @@ import {AppProvider, store, useAppContext} from './context/AppContext';
 import {AppState, Platform, StyleSheet, View} from 'react-native';
 import React, { useEffect, useState } from 'react';
 import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
-
+import {AiPage} from './components/ai/HomePage';
 import {CodePage} from './components/code/CodePage';
 import {EmailPage} from './components/email/EmailPage';
 import {HomePage} from './components/home/HomePage';
@@ -28,7 +28,7 @@ const APPLICATIONS = {
   money: MoneyPage,
   messages: MessagesPage,
   lights: LightsPage,
-  ai: HomePage,
+  ai: AiPage,
 };
 
 export default function App() {
