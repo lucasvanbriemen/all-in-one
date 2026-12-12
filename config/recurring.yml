@@ -32,6 +32,12 @@ production:
     queue: default
     schedule: every <%= ENV.fetch("IMAP_FETCH_INTERVAL_SECONDS", 15) %> seconds
   
+  # Wake-up alarms: the sunrise in the bedroom, then good morning (see AlarmClockJob).
+  alarm_clock:
+    class: AlarmClockJob
+    queue: default
+    schedule: every minute
+
   # Rate limit is 4 times a day
   sync_all_bank_connections:
     class: SyncAllBankConnectionsJob

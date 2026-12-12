@@ -31,6 +31,9 @@ module Authentication
   attr_reader :current_account
 
   def require_login
+    # The AI's tools (ai-connector) call the app on the same server with the connector's secret.
+    return @current_account = { "id" => "ai-connector" } if connector_request?
+
     token = auth_token
     @current_account = fetch_account(token) if token.present?
 
@@ -43,6 +46,12 @@ module Authentication
       store_auth_cookie(token)
       redirect_to clean_url
     end
+  end
+
+  def connector_request?
+    secret = ENV["AI_CONNECTOR_SECRET"]
+    given = request.headers["X-Connector-Secret"].to_s
+    secret.present? && given.present? && ActiveSupport::SecurityUtils.secure_compare(given, secret)
   end
 
   def auth_token

@@ -17,8 +17,9 @@ module Ai
 
     # Waits for the whole answer: { "reply" => "...", "tools" => [...] }.
     # The connector streams it as it's written (newline-delimited JSON); the app gets it in one go for now.
-    def self.chat(conversation:, message:)
-      events = post("/chat", conversation: conversation, message: message).body.to_s.lines.filter_map do |line|
+    # mode: "chat" (the AI page), "voice" (the speaker) or "announce" (spoken, without tools).
+    def self.chat(conversation:, message:, token: nil, mode: "chat")
+      events = post("/chat", conversation: conversation, message: message, token: token, mode: mode).body.to_s.lines.filter_map do |line|
         JSON.parse(line)
       rescue JSON::ParserError
         nil

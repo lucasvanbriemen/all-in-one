@@ -1,9 +1,11 @@
 // The AI connector: Rails sends chat messages here, Claude Code (running in the
 // background, see claude.mjs) answers them, using the app's tools (tools.mjs).
 //
-//   POST /chat   { conversation, message }  -> newline-delimited JSON events:
+//   POST /chat   { conversation, message, mode, token }  -> newline-delimited JSON events:
 //                {type: "text", text} ... {type: "tool", name} ... {type: "done", reply, tools}
 //                or {type: "error", error}
+//                mode: "chat" (the app's AI page), "voice" (the speaker) or "announce"
+//                (greetings and read-outs: spoken, and no tools, since it reads other people's messages)
 //   POST /reset  { conversation }           -> forgets that conversation
 //   GET  /health
 //
@@ -21,18 +23,17 @@ const MODEL = process.env.AI_MODEL || null; // null: Claude Code's own default m
 
 // A conversation nobody has used for this long is closed, and its Claude Code process with it.
 const IDLE_MS = 30 * 60_000;
-const MAX_CONVERSATIONS = 5;
+const MAX_CONVERSATIONS = 6;
+const MODES = ["chat", "voice", "announce"];
 
-if (!SECRET) {
-  console.error("AI_CONNECTOR_SECRET is not set; refusing to start.");
-  process.exit(1);
-}
+// Without a secret it keeps running (so `foreman start` doesn't stop everything) but turns every chat down.
+if (!SECRET) console.warn("AI_CONNECTOR_SECRET is not set: the AI is off until it's in .env (Rails needs the same value).");
 
 const conversations = new Map(); // id -> { session, usedAt }
 
-function sessionFor(id) {
+function sessionFor(id, mode, appToken) {
   let conversation = conversations.get(id);
-  if (!conversation || !conversation.session.alive) {
+  if (!conversation || !conversation.session.alive || conversation.mode !== mode) {
     conversation?.session.close();
     // Make room by closing the conversation that was used longest ago.
     if (conversations.size >= MAX_CONVERSATIONS) {
@@ -40,7 +41,8 @@ function sessionFor(id) {
       oldest.session.close();
       conversations.delete(oldestId);
     }
-    conversation = { session: new ClaudeSession({ systemPrompt: systemPrompt(), model: MODEL }), usedAt: Date.now() };
+    const session = new ClaudeSession({ systemPrompt: systemPrompt(mode), model: MODEL, appToken, tools: mode !== "announce" });
+    conversation = { session, mode, usedAt: Date.now() };
     conversations.set(id, conversation);
   }
   conversation.usedAt = Date.now();
@@ -76,14 +78,16 @@ function authorized(req) {
 }
 
 async function chat(req, res) {
-  const { conversation, message } = await readJson(req);
+  // token: the login of the person chatting; Claude's tools call the app with it.
+  const { conversation, message, token, mode = "chat" } = await readJson(req);
   if (!conversation || !message?.trim()) return json(res, 400, { error: "conversation and message are required" });
+  if (!MODES.includes(mode)) return json(res, 400, { error: `mode must be one of ${MODES.join(", ")}` });
 
   res.writeHead(200, { "Content-Type": "application/x-ndjson" });
   const send = event => res.write(`${JSON.stringify(event)}\n`);
 
   try {
-    const reply = await sessionFor(String(conversation)).ask(withContext(message), send);
+    const reply = await sessionFor(String(conversation), mode, token).ask(withContext(message), send);
     send({ type: "done", reply: reply.text, tools: reply.tools, model: reply.model });
   } catch (error) {
     forget(String(conversation)); // the next message starts a fresh Claude Code process
@@ -96,6 +100,7 @@ const server = http.createServer(async (req, res) => {
   const { pathname } = new URL(req.url, "http://localhost");
 
   if (req.method === "GET" && pathname === "/health") return json(res, 200, { ok: true, conversations: conversations.size });
+  if (!SECRET) return json(res, 503, { error: "The AI is off: AI_CONNECTOR_SECRET is not set" });
   if (!authorized(req)) return json(res, 401, { error: "Unauthorized" });
 
   try {

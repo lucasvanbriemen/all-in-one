@@ -8,7 +8,8 @@ class AiController < ApplicationController
     conversation = params.require(:conversation).to_s
     message = params.require(:message).to_s
 
-    render json: Ai::Connector.chat(conversation: conversation, message: message)
+    # Claude's tools call this app with the same login as the person chatting.
+    render json: Ai::Connector.chat(conversation: conversation, message: message, token: auth_token)
   end
 
   # POST /ai/reset { conversation }: the next message starts a new conversation.

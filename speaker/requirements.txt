@@ -1,0 +1,5 @@
+# On Ubuntu first: sudo apt install libportaudio2
+openwakeword==0.6.0
+onnxruntime
+sounddevice
+numpy

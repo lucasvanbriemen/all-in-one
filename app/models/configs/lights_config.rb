@@ -61,7 +61,7 @@ module LightsConfig
   # only_if: everything else that has to be true at that moment.
   #          at_home: the last home_wifi event; between: local time, may run past midnight.
   # then:    lights: :all, a room ({ room: "bedroom" }) or a list of slugs, plus on/brightness/hex/mireds;
-  #          heating: a HEATING preset.
+  #          heating: a HEATING preset; greet: true has Jarvis welcome you home with a summary (AiConfig).
   # off_after: turns those lights off again after this long, counted from the last time the rule ran.
   AUTOMATIONS = [
     {
@@ -72,7 +72,7 @@ module LightsConfig
     {
       name: "Coming home",
       when: { phone: "home_wifi", value: true },
-      then: { heating: :home }
+      then: { heating: :home, greet: true }
     },
     {
       name: "Bedtime",

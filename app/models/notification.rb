@@ -7,6 +7,8 @@ class Notification < ApplicationRecord
   belongs_to :sender, class_name: "Contact", optional: true
 
   after_create_commit -> { PushNotificationJob.perform_later(id) unless silent }
+  # Read out loud at home by the speaker (see Assistant::Announcer).
+  after_create_commit -> { Assistant::Announcer.notification_arrived(self) }
 
   def source_top_level
     self[:source].to_s.split(".").first

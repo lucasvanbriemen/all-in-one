@@ -88,6 +88,15 @@ Rails.application.routes.draw do
 
   post "/ai/chat", to: "ai#chat", as: :ai_chat
   post "/ai/reset", to: "ai#reset", as: :ai_reset
+
+  # The "hey Jarvis" speaker, with its own secret.
+  post "/assistant/ask", to: "assistant#ask", as: :assistant_ask
+  post "/assistant/reset", to: "assistant#reset", as: :assistant_reset
+
+  get "/alarms", to: "alarms#index", as: :alarms
+  post "/alarms", to: "alarms#create"
+  post "/alarms/snooze", to: "alarms#snooze", as: :snooze_alarm
+  delete "/alarms/:id", to: "alarms#destroy", as: :alarm
   post "/phone/events", to: "phone_events#create", as: :phone_events
   get "/driving", to: "driving#index", as: :driving
 
