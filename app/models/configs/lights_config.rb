@@ -3,56 +3,92 @@ module LightsConfig
     {
       path: "lights",
       name: "Lights"
+    },
+    {
+      path: "climate",
+      name: "Climate"
     }
   ].freeze
 
-  # ALLOWED_PLATFORMS = [ "web", "macOS", "iOS" ].freeze
-  ALLOWED_PLATFORMS = [].freeze
+  ALLOWED_PLATFORMS = [ "web", "macOS", "iOS" ].freeze
 
   ROOMS = {
-    "bedroom" => {
-      name: "Bedroom",
-      slug: "bedroom",
-      lights: [ "bed" ]
-    },
-    "living-room" => {
-      name: "Living Room",
-      slug: "living-room",
-      lights: [ "living-room" ]
-    }
+    "living-room" => { name: "Living room" },
+    "bedroom" => { name: "Bedroom" }
   }.freeze
 
+  # Every paired device, keyed by its bridge id (`curl <pi>:4003/devices` lists them).
+  # The kind (colour light, sensor, ...) comes from the bridge, so it isn't repeated here.
+  # Devices without a room (the thermostat) belong to the whole house.
+  DEVICES = {
+    "1-1" => { slug: "bed", name: "Bed lamp", room: "bedroom" },
+    "2-1" => { slug: "living-room", name: "Living room lamp", room: "living-room" }
+    # "3-1" => { slug: "thermostat", name: "Thermostat" }
+  }.freeze
+
+  # The Tado, once it's paired and listed in DEVICES.
+  THERMOSTAT = "thermostat".freeze
+
+  # The temperatures automations and the Climate page switch between.
+  HEATING = {
+    home: 20.5,
+    away: 16.0,
+    night: 17.0
+  }.freeze
+
+  # brightness is the lamp's own scale: 1-254. mireds sets a white light: 153 cool to 454 warm.
   SCENES = [
     {
-      name: "sleep",
+      name: "Sleep",
       room: "bedroom",
-      lights: {
-        "bed" => {
-          hex: "#FFD700",
-          brightness: 80
-        }
+      devices: {
+        "bed" => { hex: "#FFD700", brightness: 80 }
       }
     },
     {
-      name: "wake",
+      name: "Wake",
       room: "bedroom",
-      lights: {
-        "bed" => {
-          hex: "#FFFFFF",
-          brightness: 254
-        }
+      devices: {
+        "bed" => { hex: "#FFFFFF", brightness: 254 }
       }
     }
   ].freeze
 
-  LIGHTS_NAMES = {
-    "1-1" => {
-      name: "Bedroom Light",
-      slug: "bed"
+  # Rules that run by themselves. To pause one, comment it out.
+  #
+  # when:    the event that sets it off. Phone events come from iOS Shortcuts (POST /phone/events),
+  #          device events from the bridge: { device: "toilet-door", attribute: "open", value: true }.
+  # only_if: everything else that has to be true at that moment.
+  #          at_home: the last home_wifi event; between: local time, may run past midnight.
+  # then:    lights: :all, a room ({ room: "bedroom" }) or a list of slugs, plus on/brightness/hex/mireds;
+  #          heating: a HEATING preset.
+  # off_after: turns those lights off again after this long, counted from the last time the rule ran.
+  AUTOMATIONS = [
+    {
+      name: "Leaving home",
+      when: { phone: "home_wifi", value: false },
+      then: { lights: :all, on: false, heating: :away }
     },
-    "2-1" => {
-      name: "Living Room Light",
-      slug: "living-room"
+    {
+      name: "Coming home",
+      when: { phone: "home_wifi", value: true },
+      then: { heating: :home }
+    },
+    {
+      name: "Bedtime",
+      when: { phone: "charger", value: true },
+      only_if: { at_home: true, between: [ "22:30", "04:00" ] },
+      then: { lights: :all, on: false, heating: :night }
     }
-  }.freeze
+    # Once the toilet door sensor and lights are paired:
+    # {
+    #   name: "Toilet door",
+    #   when: { device: "toilet-door", attribute: "open", value: true },
+    #   then: { lights: { room: "toilet" }, on: true, brightness: 220, mireds: 370 },
+    #   off_after: 15.minutes
+    # }
+  ].freeze
+
+  # Automations compare clock times in this zone; the server itself runs in UTC.
+  TIME_ZONE = "Europe/Amsterdam".freeze
 end

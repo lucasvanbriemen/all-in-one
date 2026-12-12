@@ -18,6 +18,11 @@ module Lights
         }
       end
       DeviceEvent.insert_all(rows) if rows.any?
+
+      # A snapshot is the state after a bridge restart, not something that just happened.
+      rows.reject { |row| row[:snapshot] }.each do |row|
+        Lights::Automations.enqueue(source: :bridge, device_id: row[:device_id], attribute: row[:attribute_name], value: row[:value], at: row[:occurred_at])
+      end
       head :ok
     end
 

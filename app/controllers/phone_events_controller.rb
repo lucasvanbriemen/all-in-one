@@ -1,11 +1,12 @@
 class PhoneEventsController < ApplicationController
-  # Sent by iOS Shortcuts automations, e.g. event=home_wifi value=true, or
+  # Sent by iOS Shortcuts automations, e.g. event=home_wifi value=true, event=charger value=true, or
   # event=carplay value={"connected": true, "lat": 51.99, "lng": 5.86}.
+  # home_wifi and charger also drive LightsConfig::AUTOMATIONS.
   def create
     event = params.require(:event).to_s
     now = Time.current
 
-    DeviceEvent.create!(
+    device_event = DeviceEvent.create!(
       device_id: params[:device].presence || "iphone",
       device_type: "phone",
       attribute_name: event,
@@ -13,6 +14,7 @@ class PhoneEventsController < ApplicationController
       occurred_at: now,
       created_at: now
     )
+    Lights::Automations.enqueue(source: :phone, device_id: device_event.device_id, attribute: event, value: device_event.value, at: now)
     head :ok
   end
 

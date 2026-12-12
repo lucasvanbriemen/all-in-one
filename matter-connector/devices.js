@@ -41,6 +41,7 @@ async function addNodedevices(nodeId, node) {
   const ids = [];
   for (const endpoint of node.getDevices()) {
     const device = new Device(nodeId, endpoint);
+    if (!device.type) continue; // something we don't support
     devices[device.id] = device;
     await device.trackState();
     recordSnapshot(device);
@@ -62,13 +63,7 @@ for (const [i, result] of results.entries()) {
   await addNodedevices(nodeId, result.value);
 }
 
-console.log(`Found ${Object.keys(devices).length} lamp(s): ${Object.keys(devices).join(", ")}`);
-
-// Add this to colour and brightness commands so they also work while the lamp is off.
-export const EVEN_IF_OFF = {
-  optionsMask: { executeIfOff: true },
-  optionsOverride: { executeIfOff: true },
-};
+console.log(`Found ${Object.keys(devices).length} device(s): ${Object.values(devices).map(d => `${d.id} (${d.type})`).join(", ")}`);
 
 // Pairs a new device using its 11-digit manual pairing code (dashes/spaces are fine),
 // connects to it, and adds its lights to `devices` right away. Returns the new lamp ids.

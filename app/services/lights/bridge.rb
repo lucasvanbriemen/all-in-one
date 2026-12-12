@@ -1,32 +1,36 @@
 require "net/http"
 
 module Lights
+  # The only way Rails reaches devices: the matter-connector on the Pi, over ZeroTier.
   class Bridge
     BASE_URL = "http://10.167.192.213:4003/" # ZeroTier IP to the raspberry pi running the lights bridge
 
-    def self.change(hex, brightness: 254, id: nil)
-      # Send a post request to /change
-      uri = URI.join(BASE_URL, "change")
-      http = Net::HTTP.new(uri.host, uri.port)
+    # What a change may contain; the bridge answers 422 for something a device can't do.
+    CHANGE_KEYS = %i[on brightness hex mireds setpoint mode].freeze
+
+    class Error < StandardError; end
+
+    def self.change(id, changes)
+      post("devices/#{id}", changes.to_h.symbolize_keys.slice(*CHANGE_KEYS))
+    end
+
+    def self.change_many(ids, changes)
+      return if ids.empty?
+
+      post("devices", changes.to_h.symbolize_keys.slice(*CHANGE_KEYS).merge(ids: ids))
+    end
+
+    def self.post(path, body)
+      uri = URI.join(BASE_URL, path)
       request = Net::HTTP::Post.new(uri.path, { "Content-Type" => "application/json" })
-      request.body = { id: id, hex: hex, brightness: brightness.to_i }.compact.to_json
-      http.request(request)
-    end
+      request.body = body.to_json
 
-    def self.status
-      uri = URI.join(BASE_URL, "status")
-      response = Net::HTTP.start(uri.host, uri.port, open_timeout: 2, read_timeout: 4) { |http| http.get(uri.path) }
+      response = Net::HTTP.start(uri.host, uri.port, open_timeout: 2, read_timeout: 4) { |http| http.request(request) }
+      raise Error, "bridge answered #{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
 
-      JSON.parse(response.body).fetch("devices", [])
-    end
-
-    # Scenes are keyed by slug, the bridge by lamp id, so look up each light's id and change it separately.
-    def self.apply_scene(scene)
-      ids_by_slug = LightsConfig::LIGHTS_NAMES.to_h { |id, light| [ light[:slug], id ] }
-
-      scene[:lights].map do |slug, settings|
-        change(settings[:hex], brightness: settings[:brightness], id: ids_by_slug.fetch(slug.to_s))
-      end
+      response
+    rescue SystemCallError, Net::OpenTimeout, Net::ReadTimeout, SocketError => error
+      raise Error, "bridge unreachable: #{error.message}"
     end
   end
 end

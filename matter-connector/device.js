@@ -1,9 +1,18 @@
-import { OnOff, LevelControl, ColorControl, BooleanState } from "@matter/main/clusters";
+import { OnOff, LevelControl, ColorControl, BooleanState, Thermostat } from "@matter/main/clusters";
 import { colorUtils } from "./colors.js";
 
 // Fades send many in-between values, so these are only reported once they've been stable for a moment.
 const SETTLING_ATTRIBUTES = ["brightness", "currentHex", "mireds"];
 const SETTLE_MS = 1000;
+
+// Add this to colour and brightness commands so they also work while the lamp is off.
+export const EVEN_IF_OFF = {
+  optionsMask: { executeIfOff: true },
+  optionsOverride: { executeIfOff: true },
+};
+
+// A change asks for something this device can't do (a colour for a plug, anything for a sensor).
+export class UnsupportedChange extends Error {}
 
 export class Device {
   constructor(nodeId, endpoint) {
@@ -13,6 +22,7 @@ export class Device {
     this.level = endpoint.getClusterClient(LevelControl.Complete);
     this.color = endpoint.getClusterClient(ColorControl.Complete);
     this.contact = endpoint.getClusterClient(BooleanState.Complete);
+    this.thermostat = endpoint.getClusterClient(Thermostat.Complete);
     this.type = this.detectType();
     this.state = {};
     this.onChange = null; // (device, attribute, value) => void
@@ -20,7 +30,19 @@ export class Device {
   }
 
   async trackState() {
-    const { onOff, level, color, contact, state } = this;
+    const { onOff, level, color, contact, thermostat, state } = this;
+
+    if (this.type === "thermostat") {
+      // Matter sends temperatures in hundredths of a degree.
+      const toCelsius = value => (value == null ? null : value / 100);
+      state.temperature = toCelsius(await thermostat.getLocalTemperatureAttribute());
+      state.setpoint = toCelsius(await thermostat.getOccupiedHeatingSetpointAttribute());
+      state.mode = modeName(await thermostat.getSystemModeAttribute());
+      thermostat.addLocalTemperatureAttributeListener(value => this.update("temperature", toCelsius(value)));
+      thermostat.addOccupiedHeatingSetpointAttributeListener(value => this.update("setpoint", toCelsius(value)));
+      thermostat.addSystemModeAttributeListener(value => this.update("mode", modeName(value)));
+      return;
+    }
 
     if (onOff) {
       state.isTurnedOn = await onOff.getOnOffAttribute();
@@ -70,13 +92,77 @@ export class Device {
     }, SETTLE_MS);
   }
 
+  // Throws UnsupportedChange before anything is queued, so the caller can answer 422.
+  // change: { on, brightness (1-254), hex, mireds, setpoint (°C), mode ("heat" | "off") }
+  checkChange(change) {
+    const can = {
+      on: !!this.onOff,
+      brightness: !!this.level,
+      hex: this.type === "color_light",
+      mireds: this.type === "white_light",
+      setpoint: this.type === "thermostat",
+      mode: this.type === "thermostat",
+    };
+    const asked = Object.keys(change).filter(key => change[key] != null);
+    if (asked.length === 0) throw new UnsupportedChange("Nothing to change");
+
+    const unsupported = asked.filter(key => !can[key]);
+    if (unsupported.length) throw new UnsupportedChange(`${this.type ?? "device"} ${this.id} can't change ${unsupported.join(", ")}`);
+  }
+
+  // Does only what's in the change. Runs from the queue in index.js.
+  async apply(change) {
+    const { onOff, level, color, thermostat } = this;
+
+    if (change.setpoint != null) {
+      await thermostat.setOccupiedHeatingSetpointAttribute(Math.round(change.setpoint * 100));
+    }
+    if (change.mode != null) {
+      await thermostat.setSystemModeAttribute(change.mode === "off" ? Thermostat.SystemMode.Off : Thermostat.SystemMode.Heat);
+    }
+    if (this.type === "thermostat") return;
+
+    if (change.on === false) {
+      await onOff.off();
+      return;
+    }
+
+    if (change.hex != null) {
+      const { hue, saturation } = colorUtils.hexToHueAndSaturation(change.hex);
+      const target = { enhancedHue: Math.round((hue / 360) * 65535), saturation, ...EVEN_IF_OFF };
+      // A lamp that's off would fade from its old colour while turning on, so jump there first.
+      if (!(await onOff.getOnOffAttribute())) {
+        await color.enhancedMoveToHueAndSaturation({ ...target, transitionTime: 0 });
+      }
+      await color.enhancedMoveToHueAndSaturation({ ...target, transitionTime: 5 });
+    }
+
+    if (change.mireds != null) {
+      await color.moveToColorTemperature({ colorTemperatureMireds: Math.round(change.mireds), transitionTime: 5, ...EVEN_IF_OFF });
+    }
+
+    if (change.brightness != null && level) {
+      await level.moveToLevelWithOnOff({ level: Math.round(change.brightness), transitionTime: 5, ...EVEN_IF_OFF });
+    } else if (change.on === true || change.hex != null || change.mireds != null) {
+      await onOff.on();
+    }
+  }
+
   toJSON() {
     return { id: this.id, type: this.type, ...this.state };
   }
 
+  // Check the most capable kinds first: a colour bulb also has brightness and on/off.
   detectType() {
+    if (this.thermostat) return "thermostat";
     if (this.color?.supportedFeatures.hueSaturation) return "color_light";
     if (this.color?.supportedFeatures.colorTemperature) return "white_light";
+    if (this.level) return "dimmable_light";
     if (this.contact) return "contact_sensor";
+    if (this.onOff) return "plug";
   }
+}
+
+function modeName(systemMode) {
+  return systemMode === Thermostat.SystemMode.Off ? "off" : "heat";
 }

@@ -1,51 +1,30 @@
 import http from "node:http";
-import { devices, EVEN_IF_OFF, disconnect, pair } from "./devices.js"
-import { colorUtils } from "./colors.js"
+import { devices, disconnect, pair } from "./devices.js"
+import { UnsupportedChange } from "./device.js"
 
 const PORT = 4003;
 
-// Each lamp gets its own queue, so a slow lamp doesn't hold up the others.
-// queues[lampId] = { pendingChanges, isBusy }
+// The keys a change may contain; anything else in a request body is ignored.
+const CHANGE_KEYS = ["on", "brightness", "hex", "mireds", "setpoint", "mode"];
+
+// Each device gets its own queue, so a slow lamp doesn't hold up the others.
+// While a change is being sent, newer ones are merged into one, so dragging a
+// slider never makes the lamp fall behind: it only ever gets the latest value.
+// queues[deviceId] = { pendingChanges, isBusy }
 const queues = {};
-const MAX_PENDING_CHANGES = 10;
 
 const ROUTES = [
-  {
-    path: "/",
-    method: "GET",
-    handler: (req, res) => {
-      jsonResponse(res, 200, { devices: Object.keys(devices) });
-    }
-  },
-  {
-    path: "/status",
-    method: "GET",
-    handler: (req, res) => {
-      statusData(req, res);
-    }
-  },
-  {
-    path: "/change",
-    method: "POST",
-    handler: (req, res) => {
-      changeData(req, res);
-    }
-  },
-  {
-    path: "/pair",
-    method: "GET",
-    handler: (req, res) => {
-      pairData(req, res);
-    }
-  },
-  {
-    path: "*",
-    method: "GET",
-    handler: (req, res) => {
-      notFound(res);
-    }
-  }
-]
+  // GET /devices: every device with its kind and current state, from memory.
+  { method: "GET", path: /^\/devices$/, handler: (req, res) => jsonResponse(res, 200, { devices: Object.values(devices) }) },
+  // POST /devices/:id { on, brightness, hex, mireds, setpoint, mode }
+  { method: "POST", path: /^\/devices\/([^/]+)$/, handler: (req, res, id) => changeDevices(req, res, [decodeURIComponent(id)]) },
+  // POST /devices { ids: [...], ...change }: rooms, scenes and automations.
+  { method: "POST", path: /^\/devices$/, handler: (req, res) => changeDevices(req, res, null) },
+  // Kept for the server's health check (lib/server_data.rb).
+  { method: "GET", path: /^\/status$/, handler: (req, res) => jsonResponse(res, 200, { status: "ok", devices: Object.values(devices) }) },
+  // GET /pair?code=<manual pairing code>. Takes 10-60s while the device is commissioned.
+  { method: "GET", path: /^\/pair$/, handler: (req, res) => pairDevice(req, res) },
+];
 
 function jsonResponse(res, status, data) {
   res.writeHead(status, { "Content-Type": "application/json" });
@@ -55,12 +34,11 @@ function jsonResponse(res, status, data) {
 const server = http.createServer((req, res) => {
   const path = new URL(req.url, "http://localhost").pathname;
 
-  const route = ROUTES.find(r => r.path === path || r.path === "*");
-  if (route && route.method === req.method) {
-    route.handler(req, res);
-  } else {
-    notFound(res);
+  for (const route of ROUTES) {
+    const match = route.method === req.method && path.match(route.path);
+    if (match) return route.handler(req, res, ...match.slice(1));
   }
+  jsonResponse(res, 404, { error: "Not Found" });
 });
 
 server.listen(PORT, () => {
@@ -72,38 +50,60 @@ process.on("SIGINT", async () => {
   process.exit(0);
 });
 
-
-function notFound(res) {
-  jsonResponse(res, 404, { error: "Not Found" });
+async function readJson(req) {
+  const body = [];
+  for await (const chunk of req) body.push(chunk);
+  return JSON.parse(Buffer.concat(body).toString() || "{}");
 }
 
-function addPendingChanges(lampId, incomingChange) {
-  const queue = queues[lampId] ??= { pendingChanges: null, isBusy: false };
-  queue.pendingChanges = { ...queue.pendingChanges, ...incomingChange };
-
-  // Limit the number of pending changes to avoid memory issues
-  if (Object.keys(queue.pendingChanges).length > MAX_PENDING_CHANGES) {
-    queue.pendingChanges = Object.fromEntries(Object.entries(queue.pendingChanges).slice(-MAX_PENDING_CHANGES));
+async function changeDevices(req, res, ids) {
+  let data;
+  try {
+    data = await readJson(req);
+  } catch {
+    return jsonResponse(res, 400, { error: "Body isn't valid JSON" });
   }
 
-  if (!queue.isBusy) {
-    applyPending(lampId);
+  ids ??= Array.isArray(data.ids) ? data.ids.map(String) : [];
+  const change = Object.fromEntries(CHANGE_KEYS.filter(key => data[key] != null).map(key => [key, data[key]]));
+
+  const unknown = ids.filter(id => !devices[id]);
+  if (unknown.length) return jsonResponse(res, 404, { error: `Unknown device ${unknown.join(", ")}` });
+
+  try {
+    ids.forEach(id => devices[id].checkChange(change));
+  } catch (error) {
+    if (!(error instanceof UnsupportedChange)) throw error;
+    return jsonResponse(res, 422, { error: error.message });
+  }
+
+  ids.forEach(id => addPendingChange(id, change));
+  jsonResponse(res, 202, { status: "queued", devices: ids });
+}
+
+function addPendingChange(deviceId, change) {
+  const queue = queues[deviceId] ??= { pendingChanges: null, isBusy: false };
+  queue.pendingChanges = { ...queue.pendingChanges, ...change };
+  if (!queue.isBusy) applyPending(deviceId);
+}
+
+async function applyPending(deviceId) {
+  const queue = queues[deviceId];
+  queue.isBusy = true;
+  try {
+    while (queue.pendingChanges) {
+      const change = queue.pendingChanges;
+      queue.pendingChanges = null;
+      await devices[deviceId].apply(change);
+    }
+  } catch (error) {
+    console.error(`Failed to update device ${deviceId}:`, error.message);
+  } finally {
+    queue.isBusy = false;
   }
 }
 
-function statusData(req, res) {
-  const id = new URL(req.url, "http://localhost").searchParams.get("id");
-
-  if (id) {
-    if (!devices[id]) return jsonResponse(res, 404, { error: `Unknown lamp ${id}` });
-    return jsonResponse(res, 200, { status: "ok", ...devices[id].toJSON() });
-  }
-
-  jsonResponse(res, 200, { status: "ok", devices: Object.values(devices) });
-}
-
-// GET /pair?code=<manual pairing code>. Takes 10-60s while the device is commissioned.
-async function pairData(req, res) {
+async function pairDevice(req, res) {
   const code = new URL(req.url, "http://localhost").searchParams.get("code");
   if (!code) return jsonResponse(res, 400, { error: "Missing ?code=" });
 
@@ -114,59 +114,4 @@ async function pairData(req, res) {
     console.error("Pairing failed:", error.message);
     jsonResponse(res, 500, { error: `Pairing failed: ${error.message}` });
   }
-}
-
-async function changeData(req, res) {
-  const body = [];
-  for await (const chunk of req) {
-    body.push(chunk);
-  }
-
-  let data = JSON.parse(Buffer.concat(body).toString());
-
-  // Send { id } to target one lamp; leave it out to change all devices at once.
-  if (data.id && !devices[data.id]) {
-    return jsonResponse(res, 404, { error: `Unknown lamp ${data.id}` });
-  }
-  const targetIds = data.id ? [data.id] : Object.keys(devices);
-
-  for (const lampId of targetIds) {
-    addPendingChanges(lampId, { brightness: data.brightness, hex: data.hex });
-  }
-  jsonResponse(res, 202, { status: "queued", devices: targetIds });
-}
-
-async function applyPending(lampId) {
-  const queue = queues[lampId];
-  queue.isBusy = true;
-  try {
-    while (queue.pendingChanges) {
-      const change = queue.pendingChanges;
-      queue.pendingChanges = null;
-      await applyChange(devices[lampId], change);
-    }
-  } catch (error) {
-    console.error(`Failed to update lamp ${lampId}:`, error.message);
-  } finally {
-    queue.isBusy = false;
-  }
-}
-
-async function applyChange(lamp, change) {
-  const { onOff, level, color } = lamp;
-  const isTurnedOn = await onOff.getOnOffAttribute();
-
-  let brightness = change.brightness;
-  let hex = change.hex;
-
-  let { hue, saturation } = colorUtils.hexToHueAndSaturation(hex);
-
-  // If a lamp is off with a diffrent color saved, it starts from there and tradulay transitions to the new color when turning on
-  // This leads to weird color transition, so we set it to the wanted color immediately when turning on, so transition feels smooth
-  if (!isTurnedOn) {
-    await color.enhancedMoveToHueAndSaturation({ enhancedHue: Math.round((hue / 360) * 65535), saturation: saturation, transitionTime: 0, ...EVEN_IF_OFF });
-  }
-
-  await color.enhancedMoveToHueAndSaturation({ enhancedHue: Math.round((hue / 360) * 65535), saturation: saturation, transitionTime: 5, ...EVEN_IF_OFF });
-  await level.moveToLevelWithOnOff({ level: brightness, transitionTime: 5, ...EVEN_IF_OFF });
 }

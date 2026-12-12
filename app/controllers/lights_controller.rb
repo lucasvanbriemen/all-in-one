@@ -1,54 +1,60 @@
 class LightsController < ApplicationController
+  rescue_from Lights::Bridge::Error do |error|
+    render json: { error: error.message }, status: :bad_gateway
+  end
+
+  # Everything the Lights and Climate pages show, in one call.
   def index
-    statuses = DeviceEvent.latest_states
-    ids_by_slug = LightsConfig::LIGHTS_NAMES.to_h { |id, light| [ light[:slug], id ] }
+    house = Lights::House.new
 
-    rooms = LightsConfig::ROOMS.map do |slug, room|
-      room.merge(
-        scenes: LightsConfig::SCENES.select { |scene| scene[:room] == slug },
-        lights: room[:lights].map { |light_slug| light_json(ids_by_slug[light_slug], statuses) }
-      )
-    end
-
-    render json: rooms
-  end
-
-  def update
-    hex = params[:hex]
-    brightness = (params[:on] == false) ? 0 : (params[:brightness] || 254)
-    Lights::Bridge.change(hex, brightness: brightness, id: params[:id].presence)
-    render json: { success: true }
-  end
-
-  def update_room
-    slug = params[:slug]
-    should_turn_on = params[:on] != false
-    brightness = should_turn_on ? (params[:brightness] || 254) : 0
-    Lights::Bridge.change(nil, brightness: brightness, room_slug: slug)
-    render json: { success: true }
-  end
-
-  def apply_scene
-    scene_name = params[:scene]
-    scene = LightsConfig::SCENES.find { |s| s[:name] == scene_name }
-
-    Lights::Bridge.apply_scene(scene)
-    render json: { success: true }
-  end
-
-  def light_json(id, statuses)
-    light = LightsConfig::LIGHTS_NAMES.fetch(id)
-    status = statuses[id].presence
-
-    {
-      id: id,
-      name: light[:name],
-      slug: light[:slug],
-      status: status && {
-        on: status["isTurnedOn"],
-        brightness: status["brightness"],
-        hex: status["currentHex"]
-      }
+    render json: {
+      rooms: house.rooms_json,
+      scenes: LightsConfig::SCENES,
+      climate: house.climate_json,
+      at_home: house.at_home?
     }
+  end
+
+  # POST /lights/devices/:slug { on, brightness, hex, mireds, setpoint, mode }
+  def update_device
+    id = Lights::House.id_for(params[:slug])
+    return head :not_found unless id
+
+    Lights::Bridge.change(id, change_params)
+    head :accepted
+  end
+
+  # POST /lights/rooms/:slug { on, brightness, ... }: every light in the room.
+  def update_room
+    return head :not_found unless LightsConfig::ROOMS.key?(params[:slug])
+
+    ids = Lights::House.new.light_ids(room: params[:slug])
+    Lights::Bridge.change_many(ids, change_params)
+    head :accepted
+  end
+
+  # POST /lights/all { on }
+  def update_all
+    ids = Lights::House.new.light_ids(:all)
+    Lights::Bridge.change_many(ids, change_params)
+    head :accepted
+  end
+
+  # POST /lights/scenes { name }
+  def apply_scene
+    scene = LightsConfig::SCENES.find { |s| s[:name] == params[:name] }
+    return head :not_found unless scene
+
+    scene[:devices].each do |slug, change|
+      id = Lights::House.id_for(slug)
+      Lights::Bridge.change(id, { on: true }.merge(change)) if id
+    end
+    head :accepted
+  end
+
+  private
+
+  def change_params
+    params.permit(*Lights::Bridge::CHANGE_KEYS).to_h.symbolize_keys
   end
 end
