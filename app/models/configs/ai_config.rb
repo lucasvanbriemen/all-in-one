@@ -1,4 +1,4 @@
-module AIConfig
+module AiConfig
   GROUPS = [
     {
       path: "ai",

@@ -18,6 +18,6 @@ module Config
     money: MoneyConfig::ALLOWED_PLATFORMS,
     messages: MessagesConfig::ALLOWED_PLATFORMS,
     lights: LightsConfig::ALLOWED_PLATFORMS,
-    ai: AIConfig::ALLOWED_PLATFORMS
+    ai: AiConfig::ALLOWED_PLATFORMS
   }.freeze
 end
