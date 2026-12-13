@@ -14,7 +14,8 @@ module LightsConfig
 
   ROOMS = {
     "living-room" => { name: "Living room" },
-    "bedroom" => { name: "Bedroom" }
+    "bedroom" => { name: "Bedroom" },
+    "wc" => { name: "WC" }
   }.freeze
 
   # Every paired device, keyed by its bridge id (`curl <pi>:4003/devices` lists them).
@@ -22,8 +23,10 @@ module LightsConfig
   # Devices without a room (the thermostat) belong to the whole house.
   DEVICES = {
     "1-1" => { slug: "bed", name: "Bed lamp", room: "bedroom" },
-    "2-1" => { slug: "living-room", name: "Living room lamp", room: "living-room" }
-    # "3-1" => { slug: "thermostat", name: "Thermostat" }
+    "2-1" => { slug: "living-room", name: "Living room lamp", room: "living-room" },
+    "11-1" => { slug: "wc-door", name: "WC door", room: "wc" },
+    "12-1" => { slug: "wc-1", name: "WC light 1", room: "wc" },
+    "13-1" => { slug: "wc-2", name: "WC light 2", room: "wc" }
   }.freeze
 
   # The Tado, once it's paired and listed in DEVICES.
@@ -57,7 +60,7 @@ module LightsConfig
   # Rules that run by themselves. To pause one, comment it out.
   #
   # when:    the event that sets it off. Phone events come from iOS Shortcuts (POST /phone/events),
-  #          device events from the bridge: { device: "toilet-door", attribute: "open", value: true }.
+  #          device events from the bridge: { device: "wc-door", attribute: "open", value: true }.
   # only_if: everything else that has to be true at that moment.
   #          at_home: the last home_wifi event; between: local time, may run past midnight.
   # then:    lights: :all, a room ({ room: "bedroom" }) or a list of slugs, plus on/brightness/hex/mireds;
@@ -79,14 +82,13 @@ module LightsConfig
       when: { phone: "charger", value: true },
       only_if: { at_home: true, between: [ "22:30", "04:00" ] },
       then: { lights: :all, on: false, heating: :night }
+    },
+    {
+      name: "WC door",
+      when: { device: "wc-door", attribute: "open", value: true },
+      then: { lights: { room: "wc" }, on: true, brightness: 220, mireds: 370 },
+      off_after: 15.minutes
     }
-    # Once the toilet door sensor and lights are paired:
-    # {
-    #   name: "Toilet door",
-    #   when: { device: "toilet-door", attribute: "open", value: true },
-    #   then: { lights: { room: "toilet" }, on: true, brightness: 220, mireds: 370 },
-    #   off_after: 15.minutes
-    # }
   ].freeze
 
   # Automations compare clock times in this zone; the server itself runs in UTC.
