@@ -32,6 +32,12 @@ module Lights
 
     # The names of the rules that ran.
     def run
+      LightsConfig::AUTOMATIONS.each do |rule|
+        track_visit(rule) if rule[:off_when_left]
+      rescue Bridge::Error => error
+        Rails.logger.warn("[automations] #{rule[:name]} failed: #{error.message}")
+      end
+
       LightsConfig::AUTOMATIONS.filter_map do |rule|
         next unless triggered?(rule[:when]) && conditions_met?(rule[:only_if] || {})
 
@@ -96,11 +102,52 @@ module Lights
       end
     end
 
+    # A room with one door: every time it closes, someone went in or came out.
+    # The first close starts a visit (kept in the cache); a close at least shortest_visit later ends it,
+    # and the lights go off shortly after. Opening the door again in that moment runs the rule
+    # and so cancels the switch-off. Starting a visit switches the lights on too. A door left open for left_open means nobody's inside:
+    # lights off, visit over (LightsDoorLeftOpenJob). The visit also expires with off_after.
+    def track_visit(rule)
+      left = rule[:off_when_left]
+      return unless @source == :bridge && @device_id == House.id_for(left[:device]) && @attribute == "open"
+
+      if same_value?(true, @value)
+        door_opened(rule, left)
+      else
+        door_closed(rule, left)
+      end
+    end
+
+    def door_opened(rule, left)
+      Rails.cache.write(self.class.door_open_key(rule), @at.iso8601(3), expires_in: 1.day)
+      LightsDoorLeftOpenJob.set(wait: left[:left_open]).perform_later(rule[:name], @at.iso8601(3))
+    end
+
+    def door_closed(rule, left)
+      Rails.cache.delete(self.class.door_open_key(rule))
+      key = self.class.visit_key(rule)
+      started = Rails.cache.read(key)
+
+      if started.nil?
+        Rails.cache.write(key, @at, expires_in: rule[:off_after])
+        # Usually they're on already; not when you walked in through a door that was left open.
+        perform(rule)
+      elsif @at - started >= left[:shortest_visit]
+        Rails.cache.delete(key)
+        ids = @house.light_ids(rule[:then][:lights])
+        schedule_off(rule, ids, wait: left[:after]) if ids.any?
+        Rails.logger.info("[automations] #{rule[:name]}: came out, lights off in #{left[:after].inspect}")
+      end
+    end
+
+    def self.visit_key(rule) = "automations/#{rule[:name]}/visit_started"
+    def self.door_open_key(rule) = "automations/#{rule[:name]}/door_opened"
+
     # Every run bumps a counter. The job only switches off if no later run bumped it
     # again, so a door that keeps moving keeps the lights on.
-    def schedule_off(rule, ids)
+    def schedule_off(rule, ids, wait: rule[:off_after])
       version = Rails.cache.increment("automations/#{rule[:name]}", 1, expires_in: 1.day)
-      LightsAutomationOffJob.set(wait: rule[:off_after]).perform_later(rule[:name], version, ids)
+      LightsAutomationOffJob.set(wait:).perform_later(rule[:name], version, ids)
     end
   end
 end

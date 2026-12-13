@@ -17,6 +17,9 @@ export function recordEvent(device, attribute, value, { snapshot = false } = {})
     at: new Date().toISOString(),
   });
   if (queue.length > MAX_QUEUED) queue = queue.slice(-MAX_QUEUED);
+  // A real change (a door opening) can set off an automation, so it goes out right away.
+  // Snapshots aren't urgent and wait for the next tick.
+  if (!snapshot) setImmediate(flush);
 }
 
 // Records every value a device has right now, so the timeline has a known starting point after a restart.
@@ -32,6 +35,7 @@ async function flush() {
   sending = true;
   const batch = queue;
   queue = [];
+  let sent = false;
   try {
     const response = await fetch(EVENTS_URL, {
       method: "POST",
@@ -40,6 +44,7 @@ async function flush() {
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) throw new Error(`Rails answered ${response.status}`);
+    sent = true;
   } catch (error) {
     // Keep them for the next try; older ones go first once the queue is full.
     console.error("Sending events failed:", error.message);
@@ -47,6 +52,8 @@ async function flush() {
   } finally {
     sending = false;
   }
+  // Whatever came in while this batch was on its way. After a failure, wait for the next tick.
+  if (sent && queue.some(event => !event.snapshot)) setImmediate(flush);
 }
 
 setInterval(flush, FLUSH_EVERY_MS).unref();

@@ -5,6 +5,9 @@ import { colorUtils } from "./colors.js";
 const SETTLING_ATTRIBUTES = ["brightness", "currentHex", "mireds"];
 const SETTLE_MS = 1000;
 
+// Tenths of a second: how long a lamp that's already on takes to fade to a new colour or brightness.
+const FADE = 5;
+
 // Add this to colour and brightness commands so they also work while the lamp is off.
 export const EVEN_IF_OFF = {
   optionsMask: { executeIfOff: true },
@@ -127,22 +130,22 @@ export class Device {
       return;
     }
 
+    // A lamp that's off switches on at once (with its colour and warmth already set);
+    // one that's already on fades smoothly to the new values.
+    const wasOff = !this.state.isTurnedOn;
+    const fade = wasOff ? 0 : FADE;
+
     if (change.hex != null) {
       const { hue, saturation } = colorUtils.hexToHueAndSaturation(change.hex);
-      const target = { enhancedHue: Math.round((hue / 360) * 65535), saturation, ...EVEN_IF_OFF };
-      // A lamp that's off would fade from its old colour while turning on, so jump there first.
-      if (!(await onOff.getOnOffAttribute())) {
-        await color.enhancedMoveToHueAndSaturation({ ...target, transitionTime: 0 });
-      }
-      await color.enhancedMoveToHueAndSaturation({ ...target, transitionTime: 5 });
+      await color.enhancedMoveToHueAndSaturation({ enhancedHue: Math.round((hue / 360) * 65535), saturation, transitionTime: fade, ...EVEN_IF_OFF });
     }
 
     if (change.mireds != null) {
-      await color.moveToColorTemperature({ colorTemperatureMireds: Math.round(change.mireds), transitionTime: 5, ...EVEN_IF_OFF });
+      await color.moveToColorTemperature({ colorTemperatureMireds: Math.round(change.mireds), transitionTime: fade, ...EVEN_IF_OFF });
     }
 
     if (change.brightness != null && level) {
-      await level.moveToLevelWithOnOff({ level: Math.round(change.brightness), transitionTime: 5, ...EVEN_IF_OFF });
+      await level.moveToLevelWithOnOff({ level: Math.round(change.brightness), transitionTime: fade, ...EVEN_IF_OFF });
     } else if (change.on === true || change.hex != null || change.mireds != null) {
       await onOff.on();
     }

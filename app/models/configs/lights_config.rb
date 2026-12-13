@@ -66,6 +66,10 @@ module LightsConfig
   # then:    lights: :all, a room ({ room: "bedroom" }) or a list of slugs, plus on/brightness/hex/mireds;
   #          heating: a HEATING preset; greet: true has Jarvis welcome you home with a summary (AiConfig).
   # off_after: turns those lights off again after this long, counted from the last time the rule ran.
+  # off_when_left: for a room with one door. Each close is someone going in or coming out; a close
+  #          at least shortest_visit after the one that started the visit means they left, and the
+  #          lights go off `after` later. A door left open for left_open means nobody's inside:
+  #          lights off, and the next close starts a new visit. off_after stays as the backstop.
   AUTOMATIONS = [
     {
       name: "Leaving home",
@@ -87,7 +91,8 @@ module LightsConfig
       name: "WC door",
       when: { device: "wc-door", attribute: "open", value: true },
       then: { lights: { room: "wc" }, on: true, brightness: 220, mireds: 370 },
-      off_after: 15.minutes
+      off_after: 15.minutes,
+      off_when_left: { device: "wc-door", shortest_visit: 30.seconds, after: 5.seconds, left_open: 1.minute }
     }
   ].freeze
 
