@@ -1,9 +1,8 @@
 module Lights
   # The lamp bridge (matter-connector on the Pi) posts batches of state changes here:
   # { events: [{ device_id, device_type, attribute, value, snapshot, at }] }
+  # No secret for now: anyone who knows this URL can post events.
   class EventsController < ActionController::API
-    before_action :verify_secret
-
     def create
       now = Time.current
       rows = params.require(:events).map do |event|
@@ -24,15 +23,6 @@ module Lights
         Lights::Automations.enqueue(source: :bridge, device_id: row[:device_id], attribute: row[:attribute_name], value: row[:value], at: row[:occurred_at])
       end
       head :ok
-    end
-
-    private
-
-    def verify_secret
-      secret = ENV["LIGHTS_BRIDGE_SECRET"]
-      return if secret.present? && ActiveSupport::SecurityUtils.secure_compare(request.headers["X-Bridge-Secret"].to_s, secret)
-
-      head :unauthorized
     end
   end
 end

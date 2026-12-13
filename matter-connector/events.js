@@ -1,14 +1,13 @@
-const URL = process.env.EVENTS_URL; 
-const SECRET = process.env.EVENTS_SECRET;
 const FLUSH_EVERY_MS = 2000;
 const MAX_QUEUED = 5000;
+
+// Rails' Lights::EventsController.
+const EVENTS_URL = "https://aio.ltvb.nl/lights/events";
 
 let queue = [];
 let sending = false;
 
 export function recordEvent(device, attribute, value, { snapshot = false } = {}) {
-  if (!URL || !SECRET) return;
-
   queue.push({
     device_id: device.id,
     device_type: device.type,
@@ -33,13 +32,21 @@ async function flush() {
   sending = true;
   const batch = queue;
   queue = [];
-  await fetch(URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-Bridge-Secret": SECRET },
-    body: JSON.stringify({ events: batch }),
-    signal: AbortSignal.timeout(10_000),
-  });
-  sending = false;
+  try {
+    const response = await fetch(EVENTS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ events: batch }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) throw new Error(`Rails answered ${response.status}`);
+  } catch (error) {
+    // Keep them for the next try; older ones go first once the queue is full.
+    console.error("Sending events failed:", error.message);
+    queue = [...batch, ...queue].slice(-MAX_QUEUED);
+  } finally {
+    sending = false;
+  }
 }
 
 setInterval(flush, FLUSH_EVERY_MS).unref();
