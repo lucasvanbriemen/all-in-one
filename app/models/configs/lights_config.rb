@@ -14,7 +14,11 @@ module LightsConfig
 
   ROOMS = {
     "living-room" => { name: "Living room" },
+    "dining-room" => { name: "Dining room" },
     "bedroom" => { name: "Bedroom" },
+    "office" => { name: "Office" },
+    "hallway" => { name: "Hallway" },
+    "bathroom" => { name: "Bathroom" },
     "wc" => { name: "WC" }
   }.freeze
 
@@ -23,7 +27,21 @@ module LightsConfig
   # Devices without a room (the thermostat) belong to the whole house.
   DEVICES = {
     "1-1" => { slug: "bed", name: "Bed lamp", room: "bedroom" },
+    "14-1" => { slug: "bedroom-1", name: "Bedroom light 1", room: "bedroom" },
+    "15-1" => { slug: "bedroom-2", name: "Bedroom light 2", room: "bedroom" },
+    "16-1" => { slug: "bedroom-3", name: "Bedroom light 3", room: "bedroom" },
     "2-1" => { slug: "living-room", name: "Living room lamp", room: "living-room" },
+    "9-1" => { slug: "living-room-2", name: "Living room light", room: "living-room" },
+    "8-1" => { slug: "dining-room", name: "Dining room lamp", room: "dining-room" },
+    "5-1" => { slug: "office-1", name: "Office light 1", room: "office" },
+    "6-1" => { slug: "office-2", name: "Office light 2", room: "office" },
+    "7-1" => { slug: "office-3", name: "Office light 3", room: "office" },
+    "3-1" => { slug: "hallway-1", name: "Hallway light 1", room: "hallway" },
+    "4-1" => { slug: "hallway-2", name: "Hallway light 2", room: "hallway" },
+    "10-1" => { slug: "hallway-3", name: "Hallway light 3", room: "hallway" },
+    "17-1" => { slug: "bathroom-1", name: "Bathroom light 1", room: "bathroom" },
+    "18-1" => { slug: "bathroom-2", name: "Bathroom light 2", room: "bathroom" },
+    "19-1" => { slug: "bathroom-3", name: "Bathroom light 3", room: "bathroom" },
     "11-1" => { slug: "wc-door", name: "WC door", room: "wc" },
     "12-1" => { slug: "wc-1", name: "WC light 1", room: "wc" },
     "13-1" => { slug: "wc-2", name: "WC light 2", room: "wc" }
