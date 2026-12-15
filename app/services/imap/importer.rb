@@ -119,6 +119,10 @@ module Imap
       @email = Email.find_or_create_by(profile_id: attrs[:profile_id], message_id: attrs[:message_id]) do |email|
         email.assign_attributes(attrs)
         email.sender = find_or_update_sender(mapper)
+        # Saved in the same transaction as the email: if a file cannot be
+        # written the email is not stored either, so it stays in INBOX and the
+        # next run tries again instead of archiving it without its files.
+        email.attachments = mapper.attachments
       end
 
       notify(@email) if @email.previously_new_record?

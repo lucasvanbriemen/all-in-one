@@ -34,7 +34,9 @@ class EmailsController < ApplicationController
       to: @email.to,
       time_ago: helpers.time_ago_in_words(@email.created_at),
       internal: @email.internal?,
-      html_body: @email.html_body,
+      html_body: @email.internal? ? @email.html_body : @email.html_body_with_attachments(request.base_url),
+      # Inline images that the body already shows are left out of the list.
+      attachments: @email.attachments.reject { |a| a.inline && a.content_id && @email.html_body.to_s.include?("cid:#{a.content_id}") },
       sender_name: @email.sender&.name,
       sender_email: @email.sender&.email,
       sender_image_url: @email.sender_image_url

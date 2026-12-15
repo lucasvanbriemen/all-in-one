@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_12_120000) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_14_120000) do
   create_table "alarms", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -154,6 +154,19 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_12_120000) do
     t.string "environment", default: "production", null: false
     t.datetime "last_active_at"
     t.index ["token"], name: "index_device_tokens_on_token", unique: true
+  end
+
+  create_table "email_attachments", id: { type: :string, limit: 36 }, charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.bigint "email_id", null: false, unsigned: true
+    t.string "filename", null: false
+    t.string "mimetype"
+    t.bigint "size", default: 0, null: false
+    t.string "content_id"
+    t.boolean "inline", default: false, null: false
+    t.string "path", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email_id"], name: "index_email_attachments_on_email_id"
   end
 
   create_table "emails", id: { type: :bigint, unsigned: true }, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
@@ -311,6 +324,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_12_120000) do
 
   add_foreign_key "bank_accounts", "bank_connections"
   add_foreign_key "bank_transactions", "bank_accounts"
+  add_foreign_key "email_attachments", "emails", on_delete: :cascade
   add_foreign_key "emails", "senders", name: "emails_sender_id_foreign", on_delete: :nullify
   add_foreign_key "message_reactions", "contacts"
   add_foreign_key "messages", "channels"

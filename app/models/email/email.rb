@@ -1,5 +1,6 @@
 class Email < ApplicationRecord
   belongs_to :sender, optional: true
+  has_many :attachments, class_name: "EmailAttachment", dependent: :destroy
 
   delegate :image_url, to: :sender, prefix: true, allow_nil: true
 
@@ -86,6 +87,19 @@ class Email < ApplicationRecord
       sender.name
     else
       "must be the wind"
+    end
+  end
+
+  # The HTML body with inline images ("cid:" links) pointing at their stored
+  # attachment, so they show up instead of as broken images.
+  def html_body_with_attachments(base_url)
+    body = html_body.to_s
+    by_content_id = attachments.select(&:content_id).index_by(&:content_id)
+    return body if by_content_id.empty?
+
+    body.gsub(/cid:([^"'\s)>]+)/i) do |match|
+      attachment = by_content_id[CGI.unescape(Regexp.last_match(1))]
+      attachment ? "#{base_url}/email_attachments/#{attachment.id}" : match
     end
   end
 

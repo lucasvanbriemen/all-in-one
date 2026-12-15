@@ -29,6 +29,21 @@ module Imap
       @mail[:from]&.display_names&.first
     end
 
+    # Every file that came with the message, as unsaved EmailAttachments.
+    # Besides named attachments this includes nameless inline images that only
+    # carry a Content-ID, since the HTML body shows them through "cid:" links.
+    def attachments
+      attachment_parts.map.with_index(1) do |part, index|
+        EmailAttachment.new(
+          filename: clean(part.filename).presence || "attachment-#{index}#{extension_for(part)}",
+          mimetype: part.mime_type,
+          content_id: part.content_id.to_s.delete("<>").presence,
+          inline: part.respond_to?(:inline?) && part.inline? ? true : false,
+          data: part.decoded
+        )
+      end
+    end
+
     private
 
     # Message-ID when present, otherwise a digest of the raw source so the
@@ -36,6 +51,19 @@ module Imap
     def message_identifier
       mid = @mail.message_id
       mid.present? ? clean(mid) : "sha256:#{Digest::SHA256.hexdigest(@raw_source)}"
+    end
+
+    def attachment_parts
+      return [] unless @mail.multipart?
+
+      @mail.all_parts.reject(&:multipart?).select do |part|
+        part.attachment? || (part.content_id.present? && !part.mime_type.to_s.start_with?("text/"))
+      end
+    end
+
+    def extension_for(part)
+      type = Mime::Type.lookup(part.mime_type.to_s)
+      type.symbol ? ".#{type.symbol}" : ""
     end
 
     def to_addresses
