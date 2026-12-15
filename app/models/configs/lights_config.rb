@@ -42,6 +42,7 @@ module LightsConfig
     "17-1" => { slug: "bathroom-1", name: "Bathroom light 1", room: "bathroom" },
     "18-1" => { slug: "bathroom-2", name: "Bathroom light 2", room: "bathroom" },
     "19-1" => { slug: "bathroom-3", name: "Bathroom light 3", room: "bathroom" },
+    "20-1" => { slug: "bathroom-door", name: "Bathroom door", room: "bathroom" },
     "11-1" => { slug: "wc-door", name: "WC door", room: "wc" },
     "12-1" => { slug: "wc-1", name: "WC light 1", room: "wc" },
     "13-1" => { slug: "wc-2", name: "WC light 2", room: "wc" }
@@ -111,6 +112,14 @@ module LightsConfig
       then: { lights: { room: "wc" }, on: true, brightness: 220, mireds: 370 },
       off_after: 15.minutes,
       off_when_left: { device: "wc-door", shortest_visit: 30.seconds, after: 5.seconds, left_open: 1.minute }
+    },
+    {
+      # Same idea as the WC, with a longer backstop so a long shower stays lit.
+      name: "Bathroom door",
+      when: { device: "bathroom-door", attribute: "open", value: true },
+      then: { lights: { room: "bathroom" }, on: true, brightness: 220, mireds: 370 },
+      off_after: 1.hour,
+      off_when_left: { device: "bathroom-door", shortest_visit: 30.seconds, after: 5.seconds, left_open: 1.minute }
     }
   ].freeze
 
