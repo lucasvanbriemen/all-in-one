@@ -6,11 +6,7 @@ $root = Split-Path $PSScriptRoot
 if (-not (Test-Path "$root\.env")) { throw "Create $root\.env first (see speaker/README.md)." }
 
 # Python 3.11: the newest that all the speech packages support.
-$hasPython = $false
-if (Get-Command py -ErrorAction SilentlyContinue) {
-  $hasPython = [bool]((& py --list) -match "3\.11")
-}
-if (-not $hasPython) {
+if (-not (& "$PSScriptRoot\python.ps1")) {
   winget install --exact --id Python.Python.3.11 --silent --accept-package-agreements --accept-source-agreements
   if ($LASTEXITCODE -ne 0) { throw "Installing Python failed. Install Python 3.11 from python.org, then run this again." }
   $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")

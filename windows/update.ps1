@@ -26,7 +26,11 @@ try {
     if ((Test-Path $stamp) -and (Get-Content $stamp) -eq $wanted) { continue }
 
     Write-Output "Installing packages for $app (the first time takes a while)..."
-    if (-not (Test-Path $python)) { Invoke-Checked "py" @("-3.11", "-m", "venv", $venv) }
+    if (-not (Test-Path $python)) {
+      $base = & "$PSScriptRoot\python.ps1"
+      if (-not $base) { throw "Python 3.11 isn't installed. Run setup.ps1 again." }
+      Invoke-Checked $base @("-m", "venv", $venv)
+    }
     if ($app -eq "voice-server") {
       # The CUDA build, in the version chatterbox-tts asks for.
       Invoke-Checked $python @("-m", "pip", "install", "torch==2.6.0", "torchaudio==2.6.0", "--index-url", "https://download.pytorch.org/whl/cu124")
