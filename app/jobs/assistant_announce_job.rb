@@ -7,7 +7,16 @@ class AssistantAnnounceJob < ApplicationJob
     Rails.logger.warn("[assistant] couldn't speak: #{error.message}")
   end
 
-  def perform(kind, *args)
+  # The PC may still be waking up: hold a greeting or good morning for up to three minutes.
+  PC_RETRY = 15.seconds
+  PC_ATTEMPTS = 12
+
+  def perform(kind, *args, attempt: 1)
+    if Assistant::Pc.configured? && !Assistant::Pc.ready?
+      return if kind == "notifications" # asleep: they're in the next summary
+      return self.class.set(wait: PC_RETRY).perform_later(kind, *args, attempt: attempt + 1) if attempt <= PC_ATTEMPTS
+    end
+
     announcer = Assistant::Announcer.new
     case kind
     when "greet" then announcer.greet

@@ -1,8 +1,9 @@
-"""Jarvis's voice and ears, on the GPU server: text to speech (Chatterbox) and speech to text
+"""Jarvis's voice and ears, on the Windows PC with the GPU: text to speech (Chatterbox) and speech to text
 (faster-whisper), both on CUDA. Only the speaker (speaker/) talks to it.
 
   POST /tts  {"text": "..."}         -> audio/wav
   POST /stt  <audio/wav body>         -> {"text": "..."}
+  POST /sleep                         -> hibernates the PC (Windows), or 409 while someone's using it
   GET  /health                        -> {"ready": true/false}
 
 Every request except /health needs the X-Assistant-Secret header (ASSISTANT_SECRET).
@@ -13,6 +14,7 @@ import hmac
 import io
 import json
 import os
+import subprocess
 import sys
 import threading
 import time
@@ -81,9 +83,16 @@ def stt_model():
     global _stt
     with _stt_lock:
         if _stt is None:
+            if sys.platform == "win32":
+                # Whisper needs the CUDA libraries that come with PyTorch, which Windows only finds like this.
+                import torch
+                os.environ["PATH"] = str(Path(torch.__file__).parent / "lib") + os.pathsep + os.environ["PATH"]
             from faster_whisper import WhisperModel
             try:
-                _stt = WhisperModel(WHISPER_MODEL, device="cuda", compute_type="float16")
+                model = WhisperModel(WHISPER_MODEL, device="cuda", compute_type="float16")
+                # Missing CUDA libraries only show up on first use, so use it once here.
+                list(model.transcribe(np.zeros(16000, np.float32), language="en")[0])
+                _stt = model
             except Exception as error:  # no CUDA build of CTranslate2: fall back to the CPU
                 print(f"Whisper on the CPU ({error})", flush=True)
                 _stt = WhisperModel(WHISPER_MODEL, device="cpu", compute_type="int8")
@@ -132,6 +141,40 @@ def transcribe(wav_bytes):
     return " ".join(segment.text for segment in segments).strip()
 
 
+def restart_after_sleep():
+    """Hibernating breaks what's loaded on the GPU. The clock jumping ahead means the PC slept:
+    quit, and windows/run.ps1 starts this again fresh."""
+    last = time.time()
+    while True:
+        time.sleep(5)
+        if time.time() - last > 30:
+            print("The PC slept: restarting.", flush=True)
+            os._exit(0)
+        last = time.time()
+
+
+# Someone at the PC (or on it through Moonlight) within this long keeps it awake.
+IN_USE = 15 * 60
+
+
+def idle_seconds():
+    """Since the last key press or mouse move (Windows)."""
+    import ctypes
+
+    class LastInput(ctypes.Structure):
+        _fields_ = [("size", ctypes.c_uint), ("tick", ctypes.c_uint)]
+
+    info = LastInput(ctypes.sizeof(LastInput), 0)
+    if not ctypes.windll.user32.GetLastInputInfo(ctypes.byref(info)):
+        return float("inf")
+    return ((ctypes.windll.kernel32.GetTickCount() - info.tick) & 0xFFFFFFFF) / 1000
+
+
+def hibernate():
+    time.sleep(1)  # let the answer go out first
+    subprocess.run(["shutdown", "/h"], check=False)
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -159,6 +202,13 @@ class Handler(BaseHTTPRequestHandler):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
         started = time.time()
         try:
+            if self.path == "/sleep":
+                if sys.platform != "win32":
+                    return self.reply(501, {"error": "only on Windows"})
+                if idle_seconds() < IN_USE:
+                    return self.reply(409, {"error": "someone is using the PC"})
+                threading.Thread(target=hibernate, daemon=True).start()
+                return self.reply(202, {"sleeping": True})
             if self.path == "/tts":
                 text = json.loads(body or b"{}").get("text", "").strip()[:600]
                 if not text:
@@ -182,5 +232,7 @@ if __name__ == "__main__":
     # Load both models in the background, so the first question isn't the slow one.
     threading.Thread(target=tts_model, daemon=True).start()
     threading.Thread(target=stt_model, daemon=True).start()
+    if sys.platform == "win32":
+        threading.Thread(target=restart_after_sleep, daemon=True).start()
     print(f"Voice server on http://{HOST}:{PORT}", flush=True)
     ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()

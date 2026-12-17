@@ -90,10 +90,11 @@ module Lights
       action = rule[:then]
       # First, so a bridge that's down doesn't cost the greeting.
       Assistant::Announcer.greet_later if action[:greet]
+      Assistant::Pc.automate(action[:pc]) if action[:pc]
 
       if action[:lights]
         ids = @house.light_ids(action[:lights])
-        Bridge.change_many(ids, action.except(:lights, :heating, :greet))
+        Bridge.change_many(ids, action.except(:lights, :heating, :greet, :pc))
         schedule_off(rule, ids) if rule[:off_after] && ids.any?
       end
 

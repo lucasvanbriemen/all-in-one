@@ -41,4 +41,12 @@ module AiConfig
   # The bedroom lights go from off to the "Wake" scene over this long before the alarm.
   SUNRISE = 20.minutes
   SUNRISE_ROOM = "bedroom".freeze
+
+  # The Windows PC that runs Jarvis (Assistant::Pc, at ASSISTANT_PC_URL) hibernates while you're out or
+  # in bed. Without that setting it's left alone.
+  PC_MAC = "7C:57:58:FA:E7:6F".freeze
+  # After leaving or bedtime: time to change your mind, or to ask for one last thing.
+  PC_SLEEP_AFTER = 10.minutes
+  # Awake this long before an alarm. Waking and loading the voice takes a minute or two.
+  PC_WAKE_BEFORE = 20.minutes
 end

@@ -14,7 +14,7 @@ notifications and alarms. Jarvis also talks by itself:
 ## How it fits together
 
 ```
-GPU server at home (ZeroTier)                      Rails server
+Windows PC at home (ZeroTier)                      Rails server
 ┌──────────────────────────────┐                   ┌─────────────────────────────────┐
 │ speaker/  mic, wake word,    │ POST /assistant/ask│ AssistantController             │
 │           plays the answer   │ ─────────────────▶ │   → ai-connector (Claude Code,  │
@@ -25,56 +25,59 @@ GPU server at home (ZeroTier)                      Rails server
 └──────────────────────────────┘                   └─────────────────────────────────┘
 ```
 
-The thinking stays in `ai-connector` next to Rails; the GPU server only does ears, voice and
+The thinking stays in `ai-connector` next to Rails; the PC only does ears, voice and
 the microphone. Both programs here are Python because the speech and wake-word models only exist
 for Python.
 
-## Setting up the GPU server
+## Setting up the PC
 
-Ubuntu with the NVIDIA driver, a microphone and a speaker, on ZeroTier.
+Windows 11 with an NVIDIA card, its SSH server on, on ZeroTier, with a USB speakerphone. Everything
+lives in `C:\jarvis`. Log in as an administrator (`ssh karaoke@10.167.192.19`).
 
-1. **Get the code:** clone the repo to `~/all-in-one` (only `voice-server/` and `speaker/` are used).
-2. **Settings:** create `~/all-in-one/.env`:
+1. **Copy the code**, from a checkout of this repo on your Mac:
+
+   ```
+   COPYFILE_DISABLE=1 tar -czf - --exclude=.venv --exclude=__pycache__ speaker voice-server windows | ssh karaoke@10.167.192.19 "mkdir C:\jarvis & tar -xzf - -C C:\jarvis"
+   ```
+
+2. **Settings:** on the PC, `notepad` (or `scp` a file) `C:\jarvis\.env`:
 
    ```
    ASSISTANT_SECRET=<the same long random string as on the Rails server>
    AIO_URL=https://aio.ltvb.nl
-   SPEAKER_HOST=<this server's ZeroTier IP>
+   VOICE_HOST=0.0.0.0
+   SPEAKER_HOST=0.0.0.0
    ```
 
-3. **Voice server:**
+   The firewall rule from the next step only lets ZeroTier in.
+
+3. **Install** (Python, packages, firewall, sleep settings and two tasks that start at login; downloads a few GB):
 
    ```
-   cd ~/all-in-one/voice-server
-   python3 -m venv .venv
-   .venv/bin/pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124   # match your CUDA
-   .venv/bin/pip install -r requirements.txt
-   .venv/bin/python server.py      # first start downloads the models; Ctrl+C once it says it's ready
+   powershell -ExecutionPolicy Bypass -File C:\jarvis\windows\setup.ps1
    ```
 
-4. **Speaker:**
+4. **Log in automatically.** Jarvis runs in the logged-in session, so after a restart (Windows Update)
+   someone has to be logged in. Microsoft's Autologon does that: run it once on the PC (through Moonlight)
+   and enter the Windows password. Anyone who switches the PC on then lands on the desktop.
 
-   ```
-   sudo apt install libportaudio2
-   cd ~/all-in-one/speaker
-   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-   .venv/bin/python speaker.py --list               # find the mic and speaker
-   .venv/bin/python speaker.py --say "Hello, I'm Jarvis."   # needs the voice server running
-   ```
+5. **Microphone and speaker:** `cd C:\jarvis\speaker`, then `.venv\Scripts\python speaker.py --list`. If the defaults
+   are wrong, add `SPEAKER_MIC=` and `SPEAKER_OUTPUT=` (a name or number from the list) to `.env`. In Windows
+   Settings > Privacy > Microphone, desktop apps must be allowed.
 
-   If the default devices are wrong, add `SPEAKER_MIC=` and `SPEAKER_OUTPUT=` (a name or number from
-   `--list`) to `.env`.
+## Sleeping and waking
 
-5. **Run both for good**, also after a reboot:
+With `ASSISTANT_PC_URL` set, the PC hibernates while you're out or in bed (`pc:` in `LightsConfig::AUTOMATIONS`,
+timings in `AiConfig`):
 
-   ```
-   mkdir -p ~/.config/systemd/user
-   cp ~/all-in-one/voice-server/jarvis-voice.service ~/all-in-one/speaker/jarvis-speaker.service ~/.config/systemd/user/
-   systemctl --user daemon-reload
-   systemctl --user enable --now jarvis-voice jarvis-speaker
-   sudo loginctl enable-linger $USER          # keep them running without a login
-   journalctl --user -u jarvis-speaker -f     # what Jarvis hears and says
-   ```
+| When | What |
+|---|---|
+| Leaving home, bedtime (phone on the charger) | Hibernates after 10 minutes, unless someone is using it or an alarm is due within the hour |
+| Coming home | The Pi wakes it (Wake-on-LAN); the greeting waits until Jarvis is ready |
+| 20 minutes before an alarm | The Pi wakes it; not up after 10 minutes: a push to set an alarm on your phone |
+| Phone off the charger, 05:00-12:00 | The Pi wakes it, for mornings without an alarm |
+
+While it sleeps Jarvis can't hear you. After waking, both programs restart themselves.
 
 ## On the Rails server
 
@@ -82,18 +85,47 @@ Add to its environment, then restart Rails:
 
 ```
 ASSISTANT_SECRET=<same as above>
-ASSISTANT_SPEAKER_URL=http://<GPU server's ZeroTier IP>:4006
+ASSISTANT_SPEAKER_URL=http://10.167.192.19:4006
+ASSISTANT_PC_URL=http://10.167.192.19:4005
 ```
 
-Without `ASSISTANT_SPEAKER_URL`, Jarvis stays quiet and nothing else changes. Run
+Without `ASSISTANT_SPEAKER_URL` Jarvis stays quiet, and without `ASSISTANT_PC_URL` the PC is left alone. Run
 `bin/rails db:migrate` for the alarms table. The alarm clock runs every minute through Solid Queue's
 recurring tasks (`config/recurring.yml`), which only run in production.
+
+## Updating
+
+Every deploy of the app also updates the PC, with this follow-up command:
+
+```
+RAILS_ENV=production bin/rails jarvis:deploy || echo "WARN: Jarvis PC deploy failed; the aio deploy itself is fine"
+```
+
+It does nothing when `speaker/`, `voice-server/` and `windows/` didn't change. Otherwise it wakes the PC if needed, sends
+the code, installs changed `requirements.txt` files, restarts Jarvis and lets the PC sleep again.
+
+It needs its own key, once. On the Rails server, as the user that deploys:
+
+```
+ssh-keygen -t ed25519 -N "" -f ~/.ssh/jarvis_pc_deploy && cat ~/.ssh/jarvis_pc_deploy.pub
+```
+
+On the PC, add that key on one line to `C:\ProgramData\ssh\administrators_authorized_keys`, so it can only deploy:
+
+```
+restrict,command="C:\jarvis\bin\receive.cmd" ssh-ed25519 AAAA...
+```
+
+After changing `windows/setup.ps1` or `windows/receive.cmd`, run `setup.ps1` on the PC again.
 
 ## Checking it
 
 | What | How |
 |---|---|
-| Voice server | `curl localhost:4005/health` on the GPU server says `"ready": true` |
+| Voice server | `curl http://localhost:4005/health` on the PC says `"ready": true` |
 | Speaker reachable from Rails | `bin/rails runner 'Assistant::Speaker.say("Testing")'` on the Rails server |
 | A greeting, now | `bin/rails runner 'Assistant::Announcer.new.greet'` (only while you're home, not in quiet hours) |
 | The whole loop | "Hey Jarvis, what's the weather?" |
+| Logs | `C:\jarvis\logs\voice-server.log` and `speaker.log` on the PC |
+| Waking the PC | `bin/rails runner 'Assistant::Pc.send_wake'` on the Rails server |
+| Sleeping | `bin/rails runner 'p Assistant::Pc.hibernate'`: `:ok`, or `:busy` while someone's using it |

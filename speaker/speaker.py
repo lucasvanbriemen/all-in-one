@@ -70,6 +70,18 @@ def log(*parts):
     print(time.strftime("%H:%M:%S"), *parts, flush=True)
 
 
+def restart_after_sleep():
+    """Hibernating breaks open audio devices. The clock jumping ahead means the PC slept:
+    quit, and windows/run.ps1 starts this again fresh."""
+    last = time.time()
+    while True:
+        time.sleep(5)
+        if time.time() - last > 30:
+            print("The PC slept: restarting.", flush=True)
+            os._exit(0)
+        last = time.time()
+
+
 def post(url, body, content_type="application/json", timeout=60):
     data = body if isinstance(body, bytes) else json.dumps(body).encode()
     request = urllib.request.Request(url, data, {"Content-Type": content_type, "X-Assistant-Secret": SECRET})
@@ -120,6 +132,20 @@ def say(player, text):
             log("voice error:", error)
             break
     player.wait()
+
+
+def wait_for_voice(timeout=120):
+    """Just after waking up, the voice server is still loading its models."""
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        try:
+            with urllib.request.urlopen(f"{VOICE_URL}/health", timeout=3) as response:
+                if json.loads(response.read()).get("ready"):
+                    return
+        except Exception:
+            pass
+        time.sleep(1)
+    log("the voice server still isn't ready")
 
 
 class Player:
@@ -272,6 +298,7 @@ class Speaker:
             if not self.announcements.empty():
                 text, chime = self.announcements.get()
                 log(f"Jarvis (on its own): {text}")
+                wait_for_voice()
                 self.player.add(CHIMES.get(chime, CHIMES["notice"]))
                 self.say(text)
                 self.flush_mic()
@@ -351,6 +378,8 @@ if __name__ == "__main__":
 
     jarvis = Speaker(device(os.environ.get("SPEAKER_MIC")), device(os.environ.get("SPEAKER_OUTPUT")))
     serve(jarvis)
+    if sys.platform == "win32":
+        threading.Thread(target=restart_after_sleep, daemon=True).start()
     try:
         jarvis.run()
     except KeyboardInterrupt:

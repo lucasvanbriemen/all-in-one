@@ -1,6 +1,7 @@
 import http from "node:http";
 import { devices, disconnect, pair } from "./devices.js"
 import { UnsupportedChange } from "./device.js"
+import { isMac, wake } from "./wake.js"
 
 const PORT = 4003;
 
@@ -20,6 +21,8 @@ const ROUTES = [
   { method: "POST", path: /^\/devices\/([^/]+)$/, handler: (req, res, id) => changeDevices(req, res, [decodeURIComponent(id)]) },
   // POST /devices { ids: [...], ...change }: rooms, scenes and automations.
   { method: "POST", path: /^\/devices$/, handler: (req, res) => changeDevices(req, res, null) },
+  // POST /wake { mac }: Wake-on-LAN for the Jarvis PC (Assistant::Pc in Rails).
+  { method: "POST", path: /^\/wake$/, handler: (req, res) => wakeComputer(req, res) },
   // Kept for the server's health check (lib/server_data.rb).
   { method: "GET", path: /^\/status$/, handler: (req, res) => jsonResponse(res, 200, { status: "ok", devices: Object.values(devices) }) },
   // GET /pair?code=<manual pairing code>. Takes 10-60s while the device is commissioned.
@@ -100,6 +103,23 @@ async function applyPending(deviceId) {
     console.error(`Failed to update device ${deviceId}:`, error.message);
   } finally {
     queue.isBusy = false;
+  }
+}
+
+async function wakeComputer(req, res) {
+  let mac;
+  try {
+    ({ mac } = await readJson(req));
+  } catch {
+    return jsonResponse(res, 400, { error: "Body isn't valid JSON" });
+  }
+  if (!isMac(mac)) return jsonResponse(res, 422, { error: "mac must look like 00:11:22:33:44:55" });
+
+  try {
+    jsonResponse(res, 202, { status: "sent", networks: await wake(mac) });
+  } catch (error) {
+    console.error("Wake-up failed:", error.message);
+    jsonResponse(res, 500, { error: `Wake-up failed: ${error.message}` });
   }
 }
 
