@@ -45,17 +45,18 @@ module LightsConfig
     "20-1" => { slug: "bathroom-door", name: "Bathroom door", room: "bathroom" },
     "11-1" => { slug: "wc-door", name: "WC door", room: "wc" },
     "12-1" => { slug: "wc-1", name: "WC light 1", room: "wc" },
-    "13-1" => { slug: "wc-2", name: "WC light 2", room: "wc" }
+    "13-1" => { slug: "wc-2", name: "WC light 2", room: "wc" },
+    "21-1" => { slug: "thermostat", name: "Thermostat" }
   }.freeze
 
-  # The Tado, once it's paired and listed in DEVICES.
+  # The Tado; automations, the alarm and the Climate page set its temperature.
   THERMOSTAT = "thermostat".freeze
 
   # The temperatures automations and the Climate page switch between.
   HEATING = {
-    home: 20.5,
-    away: 16.0,
-    night: 17.0
+    home: 19.0,
+    away: 15.0,
+    night: 16.0
   }.freeze
 
   # brightness is the lamp's own scale: 1-254. mireds sets a white light: 153 cool to 454 warm.
