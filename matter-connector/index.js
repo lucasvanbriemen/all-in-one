@@ -1,6 +1,6 @@
 import { logLines } from "./log.js"
 import http from "node:http";
-import { devices, disconnect, pair } from "./devices.js"
+import { devices, disconnect, nodeStates, pair } from "./devices.js"
 import { UnsupportedChange } from "./device.js"
 import { isMac, wake } from "./wake.js"
 
@@ -26,6 +26,8 @@ const ROUTES = [
   { method: "POST", path: /^\/wake$/, handler: (req, res) => wakeComputer(req, res) },
   // GET /logs: the bridge's last printed lines, newest last (failed commands show up here).
   { method: "GET", path: /^\/logs$/, handler: (req, res) => jsonResponse(res, 200, { lines: logLines }) },
+  // GET /nodes: each paired node's connection state (Connected, Reconnecting, ...).
+  { method: "GET", path: /^\/nodes$/, handler: (req, res) => jsonResponse(res, 200, { nodes: nodeStates() }) },
   // Kept for the server's health check (lib/server_data.rb).
   { method: "GET", path: /^\/status$/, handler: (req, res) => jsonResponse(res, 200, { status: "ok", devices: Object.values(devices) }) },
   // GET /pair?code=<manual pairing code>. Takes 10-60s while the device is commissioned.

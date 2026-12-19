@@ -2,10 +2,11 @@ import { Environment, Logger } from "@matter/main";
 import { GeneralCommissioning } from "@matter/main/clusters";
 import { ManualPairingCodeCodec } from "@matter/main/types";
 import { CommissioningController } from "@project-chip/matter.js";
+import { NodeStates } from "@project-chip/matter.js/device";
 import { Device } from "./device.js";
 import { recordEvent, recordSnapshot } from "./events.js";
 
-Logger.level = "error";
+Logger.level = "warn";
 
 // How long to wait for a paired lamp to come online at startup before skipping it.
 const CONNECT_TIMEOUT_MS = 15_000;
@@ -24,6 +25,8 @@ await controller.start();
 // (so one unplugged lamp doesn't block the whole server from starting).
 async function connectNode(nodeId) {
   const node = await controller.getNode(nodeId);
+  nodes[nodeId] = node;
+  node.events.stateChanged.on(state => console.log(`Node ${nodeId}: ${NodeStates[state]}`));
   node.connect();
   if (!node.initialized) {
     await Promise.race([
@@ -32,6 +35,13 @@ async function connectNode(nodeId) {
     ]);
   }
   return node;
+}
+
+// Every paired node by id, for GET /nodes: whether the bridge can actually reach it.
+export const nodes = {};
+
+export function nodeStates() {
+  return Object.fromEntries(Object.entries(nodes).map(([id, node]) => [id, NodeStates[node.connectionState]]));
 }
 
 // All paired devices, keyed by Device#id ("<nodeId>-<endpoint>").
