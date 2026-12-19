@@ -1,3 +1,4 @@
+import { logLines } from "./log.js"
 import http from "node:http";
 import { devices, disconnect, pair } from "./devices.js"
 import { UnsupportedChange } from "./device.js"
@@ -23,6 +24,8 @@ const ROUTES = [
   { method: "POST", path: /^\/devices$/, handler: (req, res) => changeDevices(req, res, null) },
   // POST /wake { mac }: Wake-on-LAN for the Jarvis PC (Assistant::Pc in Rails).
   { method: "POST", path: /^\/wake$/, handler: (req, res) => wakeComputer(req, res) },
+  // GET /logs: the bridge's last printed lines, newest last (failed commands show up here).
+  { method: "GET", path: /^\/logs$/, handler: (req, res) => jsonResponse(res, 200, { lines: logLines }) },
   // Kept for the server's health check (lib/server_data.rb).
   { method: "GET", path: /^\/status$/, handler: (req, res) => jsonResponse(res, 200, { status: "ok", devices: Object.values(devices) }) },
   // GET /pair?code=<manual pairing code>. Takes 10-60s while the device is commissioned.
