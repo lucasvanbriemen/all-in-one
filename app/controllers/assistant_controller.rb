@@ -1,4 +1,4 @@
-# The "hey Jarvis" speaker (speaker/ in this repo) asks its questions here. It has no login,
+# Jarvis on the PC at home (jarvis/ in this repo) asks its questions here. It has no login,
 # so it shows ASSISTANT_SECRET, the same secret Rails uses to make it talk.
 class AssistantController < ActionController::API
   CONVERSATION = "speaker".freeze

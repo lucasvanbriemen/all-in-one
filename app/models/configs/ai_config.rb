@@ -8,8 +8,8 @@ module AiConfig
 
   ALLOWED_PLATFORMS = [ "web", "macOS", "iOS" ].freeze
 
-  # The speaker (speaker/ in this repo) runs on the GPU server at home. Rails reaches it over
-  # ZeroTier at ASSISTANT_SPEAKER_URL; without that, the assistant stays quiet.
+  # Jarvis (jarvis/ in this repo) runs on the Windows PC at home. Rails reaches it over
+  # ZeroTier at ASSISTANT_PC_URL; without that, the assistant stays quiet.
   NAME = "Jarvis".freeze
 
   # Said out loud a little after the phone joins the home Wi-Fi: long enough to get inside.

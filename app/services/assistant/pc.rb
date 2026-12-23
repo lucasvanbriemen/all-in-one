@@ -1,7 +1,7 @@
 require "net/http"
 
 module Assistant
-  # The Windows PC at home that runs Jarvis's voice (voice-server/). It hibernates while you're out
+  # The Windows PC at home that runs Jarvis (jarvis/ in this repo). It hibernates while you're out
   # or in bed, and the Pi wakes it over the home network (matter-connector's POST /wake).
   #
   # Every wake or sleep gets a new version, and a job only acts while its version is the newest. So
@@ -43,7 +43,7 @@ module Assistant
 
       def version = Rails.cache.read(VERSION_KEY, raw: true).to_i
 
-      # Awake, with both speech models loaded.
+      # Awake, with Jarvis loaded.
       def ready?
         response = request(Net::HTTP::Get.new("/health"))
         response.is_a?(Net::HTTPSuccess) && JSON.parse(response.body)["ready"] == true

@@ -63,3 +63,4 @@ config/*.pem
 
 /ai-connector/node_modules
 /ai-connector/.env
+__pycache__/

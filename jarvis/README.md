@@ -14,20 +14,20 @@ notifications and alarms. Jarvis also talks by itself:
 ## How it fits together
 
 ```
-Windows PC at home (ZeroTier)                      Rails server
-┌──────────────────────────────┐                   ┌─────────────────────────────────┐
-│ speaker/  mic, wake word,    │ POST /assistant/ask│ AssistantController             │
-│           plays the answer   │ ─────────────────▶ │   → ai-connector (Claude Code,  │
-│     │ /stt, /tts             │                   │     the app's tools)            │
-│     ▼                        │ ◀───────────────── │ Assistant::Announcer + jobs     │
-│ voice-server/  Whisper +     │   POST /say        │   (greeting, read-outs,         │
-│                Chatterbox    │                   │    AlarmClockJob)               │
-└──────────────────────────────┘                   └─────────────────────────────────┘
+Windows PC at home (ZeroTier)                       Rails server
+┌───────────────────────────────┐ POST /assistant/ask ┌────────────────────────────────┐
+│ jarvis/                       │ ──────────────────▶ │ AssistantController            │
+│   main.py    ties it together │                     │   → ai-connector (Claude Code, │
+│   ears.py    mic, wake word,  │                     │     the app's tools)           │
+│              Whisper          │                     │ Assistant::Announcer + jobs    │
+│   voice.py   Chatterbox       │     POST /say       │   (greeting, read-outs,        │
+│   player.py  plays the sound  │ ◀────────────────── │    AlarmClockJob)              │
+│   server.py  /say, /sleep     │                     │                                │
+└───────────────────────────────┘                     └────────────────────────────────┘
 ```
 
-The thinking stays in `ai-connector` next to Rails; the PC only does ears, voice and
-the microphone. Both programs here are Python because the speech and wake-word models only exist
-for Python.
+The thinking stays in `ai-connector` next to Rails; the PC only does ears and voice. It's Python because the
+speech and wake-word models only exist for Python.
 
 ## Setting up the PC
 
@@ -37,21 +37,18 @@ lives in `C:\jarvis`. Log in as an administrator (`ssh karaoke@10.167.192.19`).
 1. **Copy the code**, from a checkout of this repo on your Mac:
 
    ```
-   COPYFILE_DISABLE=1 tar -czf - --exclude=.venv --exclude=__pycache__ speaker voice-server windows | ssh karaoke@10.167.192.19 "mkdir C:\jarvis & tar -xzf - -C C:\jarvis"
+   COPYFILE_DISABLE=1 tar -czf - --exclude=.venv --exclude=__pycache__ jarvis windows | ssh karaoke@10.167.192.19 "mkdir C:\jarvis & tar -xzf - -C C:\jarvis"
    ```
 
 2. **Settings:** on the PC, `notepad` (or `scp` a file) `C:\jarvis\.env`:
 
    ```
    ASSISTANT_SECRET=<the same long random string as on the Rails server>
-   AIO_URL=https://aio.ltvb.nl
-   VOICE_HOST=0.0.0.0
-   SPEAKER_HOST=0.0.0.0
    ```
 
    The firewall rule from the next step only lets ZeroTier in.
 
-3. **Install** (Python, packages, firewall, sleep settings and two tasks that start at login; downloads a few GB):
+3. **Install** (Python, packages, firewall, sleep settings and a task that starts at login; downloads a few GB):
 
    ```
    powershell -ExecutionPolicy Bypass -File C:\jarvis\windows\setup.ps1
@@ -61,7 +58,7 @@ lives in `C:\jarvis`. Log in as an administrator (`ssh karaoke@10.167.192.19`).
    someone has to be logged in. Microsoft's Autologon does that: run it once on the PC (through Moonlight)
    and enter the Windows password. Anyone who switches the PC on then lands on the desktop.
 
-5. **Microphone and speaker:** `cd C:\jarvis\speaker`, then `.venv\Scripts\python speaker.py --list`. If the defaults
+5. **Microphone and speaker:** `cd C:\jarvis\jarvis`, then `.venv\Scripts\python -m sounddevice`. If the defaults
    are wrong, add `SPEAKER_MIC=` and `SPEAKER_OUTPUT=` (a name or number from the list) to `.env`. In Windows
    Settings > Privacy > Microphone, desktop apps must be allowed.
 
@@ -77,7 +74,7 @@ timings in `AiConfig`):
 | 20 minutes before an alarm | The Pi wakes it; not up after 10 minutes: a push to set an alarm on your phone |
 | Phone off the charger, 05:00-12:00 | The Pi wakes it, for mornings without an alarm |
 
-While it sleeps Jarvis can't hear you. After waking, both programs restart themselves.
+While it sleeps Jarvis can't hear you. After waking, Jarvis restarts itself.
 
 ## On the Rails server
 
@@ -85,11 +82,10 @@ Add to its environment, then restart Rails:
 
 ```
 ASSISTANT_SECRET=<same as above>
-ASSISTANT_SPEAKER_URL=http://10.167.192.19:4006
 ASSISTANT_PC_URL=http://10.167.192.19:4005
 ```
 
-Without `ASSISTANT_SPEAKER_URL` Jarvis stays quiet, and without `ASSISTANT_PC_URL` the PC is left alone. Run
+Without `ASSISTANT_PC_URL` Jarvis stays quiet and the PC is left alone. Run
 `bin/rails db:migrate` for the alarms table. The alarm clock runs every minute through Solid Queue's
 recurring tasks (`config/recurring.yml`), which only run in production.
 
@@ -101,8 +97,8 @@ Every deploy of the app also updates the PC, with this follow-up command:
 RAILS_ENV=production bin/rails jarvis:deploy || echo "WARN: Jarvis PC deploy failed; the aio deploy itself is fine"
 ```
 
-It does nothing when `speaker/`, `voice-server/` and `windows/` didn't change. Otherwise it wakes the PC if needed, sends
-the code, installs changed `requirements.txt` files, restarts Jarvis and lets the PC sleep again.
+It does nothing when `jarvis/` and `windows/` didn't change. Otherwise it wakes the PC if needed, sends
+the code, installs a changed `requirements.txt`, restarts Jarvis and lets the PC sleep again.
 
 It needs its own key, once. On the Rails server, as the user that deploys:
 
@@ -122,10 +118,10 @@ After changing `windows/setup.ps1` or `windows/receive.cmd`, run `setup.ps1` on 
 
 | What | How |
 |---|---|
-| Voice server | `curl http://localhost:4005/health` on the PC says `"ready": true` |
-| Speaker reachable from Rails | `bin/rails runner 'Assistant::Speaker.say("Testing")'` on the Rails server |
+| Jarvis has loaded | `curl http://localhost:4005/health` on the PC says `"ready": true` |
+| Reachable from Rails | `bin/rails runner 'Assistant::Speaker.say("Testing")'` on the Rails server |
 | A greeting, now | `bin/rails runner 'Assistant::Announcer.new.greet'` (only while you're home, not in quiet hours) |
 | The whole loop | "Hey Jarvis, what's the weather?" |
-| Logs | `C:\jarvis\logs\voice-server.log` and `speaker.log` on the PC |
+| Logs | `C:\jarvis\logs\jarvis.log` on the PC |
 | Waking the PC | `bin/rails runner 'Assistant::Pc.send_wake'` on the Rails server |
 | Sleeping | `bin/rails runner 'p Assistant::Pc.hibernate'`: `:ok`, or `:busy` while someone's using it |
