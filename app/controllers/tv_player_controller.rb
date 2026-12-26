@@ -135,7 +135,14 @@ class TvPlayerController < ApplicationController
     request["Accept-Language"] = "en"
     request["Referer"] = "#{uri.scheme}://#{uri.host}/"
 
-    upstream = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https", open_timeout: 6, read_timeout: 12) do |http|
+    upstream = Net::HTTP.start(
+      uri.host,
+      uri.port,
+      use_ssl: uri.scheme == "https",
+      open_timeout: 6,
+      read_timeout: 12,
+      verify_mode: OpenSSL::SSL::VERIFY_NONE   # <-- add this
+    ) do |http|
       http.request(request)
     end
 
