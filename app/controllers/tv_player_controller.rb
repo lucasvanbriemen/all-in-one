@@ -13,7 +13,7 @@ class TvPlayerController < ApplicationController
   PROXY_HOSTS = ENV.fetch(
     "VIDSRC_PROXY_HOSTS",
     "vidsrc.sh,vidsrc.me,vidsrc.mov,stellarconductornexus.com"
-  ).split(",").map(&:strip).reject(&:empty!).freeze
+  ).split(",").map(&:strip).reject(&:empty?).freeze
 
   # How long to wait before first auto-press, then retry interval / count.
   PRESS_DELAY_MS   = Integer(ENV.fetch("VIDSRC_PRESS_DELAY_MS", "1200"))
