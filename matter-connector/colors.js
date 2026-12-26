@@ -36,6 +36,17 @@ export const colorUtils = {
     return { hue: Math.round(h * 360), saturation: Math.round(s * MAX_SATURATION) };
   },
 
+  // A white's colour temperature (mireds: 153 cool to 454 warm) as the colour a colour lamp
+  // can show instead. Tanner Helland's fit of black-body colours, good from 1000K to 40000K.
+  miredsToHex: (mireds) => {
+    const kelvin = 1_000_000 / Math.min(Math.max(mireds, 25), 1000) / 100;
+    const clamp = n => Math.round(Math.min(Math.max(n, 0), 255));
+    const r = kelvin <= 66 ? 255 : 329.698727446 * Math.pow(kelvin - 60, -0.1332047592);
+    const g = kelvin <= 66 ? 99.4708025861 * Math.log(kelvin) - 161.1195681661 : 288.1221695283 * Math.pow(kelvin - 60, -0.0755148492);
+    const b = kelvin >= 66 ? 255 : kelvin <= 19 ? 0 : 138.5177312231 * Math.log(kelvin - 10) - 305.0447927307;
+    return "#" + [r, g, b].map(n => clamp(n).toString(16).padStart(2, "0")).join("");
+  },
+
   // Returns the color at full brightness, since brightness lives on the lamp separately.
   hueAndSaturationToHex: (hue, saturation) => {
     const h = (((hue % 360) + 360) % 360) / 60;

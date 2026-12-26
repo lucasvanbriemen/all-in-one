@@ -54,8 +54,11 @@ async function addNodedevices(nodeId, node) {
     if (!device.type) continue; // something we don't support
     devices[device.id] = device;
     await device.trackState();
+    // A lamp that's unplugged keeps its last state, so Rails needs to know it isn't really there.
+    device.state.reachable = node.connectionState === NodeStates.Connected;
     recordSnapshot(device);
     device.onChange = recordEvent;
+    node.events.stateChanged.on(state => device.update("reachable", state === NodeStates.Connected));
     ids.push(device.id);
   }
   return ids;

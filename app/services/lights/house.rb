@@ -35,8 +35,15 @@ module Lights
       any_on?(light_ids(room: room))
     end
 
+    # An unplugged lamp keeps reporting its last state, so it never counts as on.
     def any_on?(ids)
-      ids.any? { |id| ActiveModel::Type::Boolean.new.cast(@states.dig(id, "isTurnedOn")) }
+      ids.any? { |id| reachable?(id) && ActiveModel::Type::Boolean.new.cast(@states.dig(id, "isTurnedOn")) }
+    end
+
+    # Known, and its node connected to the bridge (devices from before the bridge reported this count as reachable).
+    def reachable?(id)
+      state = @states.fetch(id, nil) # fetch: reading a missing key would add an empty entry
+      state.present? && state["reachable"] != false
     end
 
     # What a motion sensor last reported; unknown counts as empty.
@@ -97,7 +104,7 @@ module Lights
         slug: device[:slug],
         name: device[:name],
         type: state&.dig("type"),
-        reachable: state.present?,
+        reachable: reachable?(id),
         state: state && {
           on: state["isTurnedOn"],
           brightness: state["brightness"],

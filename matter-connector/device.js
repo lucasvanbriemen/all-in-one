@@ -109,7 +109,8 @@ export class Device {
       on: !!this.onOff,
       brightness: !!this.level,
       hex: this.type === "color_light",
-      mireds: this.type === "white_light",
+      // A colour light takes it too: as its own colour temperature, or as the matching colour.
+      mireds: this.type === "white_light" || this.type === "color_light",
       setpoint: this.type === "thermostat",
       mode: this.type === "thermostat",
     };
@@ -147,8 +148,13 @@ export class Device {
       await color.enhancedMoveToHueAndSaturation({ enhancedHue: Math.round((hue / 360) * 65535), saturation, transitionTime: fade, ...EVEN_IF_OFF });
     }
 
-    if (change.mireds != null) {
-      await color.moveToColorTemperature({ colorTemperatureMireds: Math.round(change.mireds), transitionTime: fade, ...EVEN_IF_OFF });
+    if (change.mireds != null && change.hex == null) {
+      if (this.type === "white_light" || color.supportedFeatures.colorTemperature) {
+        await color.moveToColorTemperature({ colorTemperatureMireds: Math.round(change.mireds), transitionTime: fade, ...EVEN_IF_OFF });
+      } else {
+        const { hue, saturation } = colorUtils.hexToHueAndSaturation(colorUtils.miredsToHex(change.mireds));
+        await color.enhancedMoveToHueAndSaturation({ enhancedHue: Math.round((hue / 360) * 65535), saturation, transitionTime: fade, ...EVEN_IF_OFF });
+      }
     }
 
     if (change.brightness != null && level) {

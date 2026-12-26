@@ -225,6 +225,13 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     assert_empty Lights::Automations.handle(source: :bridge, device_id: "27-2", attribute: "occupied", value: true, at: local("23:30"))
   end
 
+  test "an unplugged lamp that was last on doesn't keep the bedroom from lighting up" do
+    report "1-1", "color_light", "reachable", false
+    %w[14-1 15-1 16-1].each { |id| report id, "white_light", "isTurnedOn", false }
+
+    assert_equal [ "Bedroom motion" ], Lights::Automations.handle(source: :bridge, device_id: "27-2", attribute: "occupied", value: true, at: local("20:00"))
+  end
+
   test "a late kitchen visit lights only the kitchen" do
     report "24-1", "color_light", "isTurnedOn", false
 
