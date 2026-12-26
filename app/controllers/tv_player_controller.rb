@@ -145,8 +145,8 @@ class TvPlayerController < ApplicationController
   end
 
   def inject(html, uri)
-    tags = %(<base href="#{ERB::Util.html_escape(uri.to_s)}"><script>#{press_script}</script>).b
-
+    base = "#{uri.scheme}://#{uri.host}/"   # origin only
+    tags = %(<base href="#{ERB::Util.html_escape(base)}"><script>#{press_script}</script>).b
     if html.match?(/<head[^>]*>/i)
       html.sub(/<head[^>]*>/i) { |head| head + tags }
     elsif html.match?(/<html[^>]*>/i)
