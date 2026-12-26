@@ -30,6 +30,11 @@ module Lights
       ids.select { |id| LIGHT_TYPES.include?(type_of(id)) }
     end
 
+    # Whether any light in the room is on right now, so a timed scene only changes a room in use.
+    def lit?(room)
+      light_ids(room: room).any? { |id| ActiveModel::Type::Boolean.new.cast(@states.dig(id, "isTurnedOn")) }
+    end
+
     # Nil until the thermostat is in DEVICES and has reported in through the bridge.
     def thermostat_id
       id = self.class.id_for(LightsConfig::THERMOSTAT)

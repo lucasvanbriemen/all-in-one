@@ -37,9 +37,52 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     assert_includes @calls, [ :change, THERMOSTAT_ID, { setpoint: LightsConfig::HEATING[:away], mode: "heat" } ]
   end
 
-  test "coming home turns the heating back up and leaves the lights alone" do
-    assert_equal [ "Coming home" ], phone_event("home_wifi", true, at: local("18:00"))
+  test "coming home in daylight turns the heating back up and leaves the lights alone" do
+    assert_equal [ "Coming home" ], phone_event("home_wifi", true, at: local("15:00"))
     assert_equal [ [ :change, THERMOSTAT_ID, { setpoint: LightsConfig::HEATING[:home], mode: "heat" } ] ], @calls
+  end
+
+  test "coming home after sunset lights the hallway and sets the living room to golden hour" do
+    assert_equal [ "Coming home", "Coming home after dark", "Coming home in the evening" ],
+      phone_event("home_wifi", true, at: local("18:00"))
+    assert_includes @calls, [ :change, "2-1", { on: true, hex: "#FFA640", brightness: 200 } ]
+  end
+
+  test "coming home in the middle of the night lights only the hallway" do
+    assert_equal [ "Coming home", "Coming home after dark" ], phone_event("home_wifi", true, at: local("02:00"))
+  end
+
+  test "the wc door follows the time of day: bright by day, dim and warm at night" do
+    report "12-1", "white_light", "isTurnedOn", false
+
+    door "11-1", true, at: local("12:00")
+    assert_includes @calls, [ :change_many, [ "12-1" ], { on: true, brightness: 230, mireds: 350 } ]
+
+    @calls.clear
+    door "11-1", true, at: local("03:00")
+    assert_includes @calls, [ :change_many, [ "12-1" ], { on: true, brightness: 25, mireds: 454 } ]
+  end
+
+  test "at sunset a lit living room goes to golden hour" do
+    sunset = Lights::Sun.sunset(Date.new(2026, 12, 12))
+
+    assert_equal [ "Sunset" ], Lights::Automations.tick(sunset)
+    assert_includes @calls, [ :change, "8-1", { on: true, hex: "#FFB067", brightness: 170 } ]
+    assert_empty Lights::Automations.tick(sunset + 5.minutes)
+  end
+
+  test "half an hour after sunrise the living space goes off" do
+    sunrise = Lights::Sun.sunrise(Date.new(2026, 12, 12))
+
+    assert_equal [ "Morning" ], Lights::Automations.tick(sunrise + 30.minutes)
+    assert_includes @calls, [ :change_many, [ "2-1" ], { on: false } ]
+  end
+
+  test "at sunset a dark living room stays dark" do
+    report "2-1", "color_light", "isTurnedOn", false
+
+    assert_empty Lights::Automations.tick(Lights::Sun.sunset(Date.new(2026, 12, 12)))
+    assert_empty @calls
   end
 
   test "plugging the phone in late at home is bedtime" do
@@ -94,6 +137,10 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
 
   def phone(attribute, value, at:)
     DeviceEvent.create!(device_id: "iphone", device_type: "phone", attribute_name: attribute, value: value, occurred_at: at, created_at: at)
+  end
+
+  def door(id, open, at:)
+    Lights::Automations.handle(source: :bridge, device_id: id, attribute: "open", value: open, at: at)
   end
 
   def phone_event(attribute, value, at:)

@@ -42,13 +42,8 @@ class LightsController < ApplicationController
 
   # POST /lights/scenes { name }
   def apply_scene
-    scene = LightsConfig::SCENES.find { |s| s[:name] == params[:name] }
-    return head :not_found unless scene
+    return head :not_found unless Lights::Scenes.apply(params[:name])
 
-    scene[:devices].each do |slug, change|
-      id = Lights::House.id_for(slug)
-      Lights::Bridge.change(id, { on: true }.merge(change)) if id
-    end
     head :accepted
   end
 

@@ -5,7 +5,7 @@ class AlarmClockJob < ApplicationJob
   queue_as :default
 
   # A warm start for colour lights; the Wake scene takes over at the end.
-  SUNRISE_HEX = "#FF8A3D".freeze
+  SUNRISE_HEX = "#FFAA55".freeze
   # An alarm the server slept through isn't rung at lunchtime.
   TOO_LATE = 15.minutes
 

@@ -4,9 +4,14 @@ module Lights
   class Automations
     BOOLEAN = ActiveModel::Type::Boolean.new
 
-    # source: :phone or :bridge. value is whatever the event carried.
+    # source: :phone, :bridge or :clock. value is whatever the event carried.
     def self.handle(source:, device_id:, attribute:, value:, at: Time.current)
       new(source:, device_id:, attribute:, value:, at:).run
+    end
+
+    # Every minute (LightsClockJob): runs the rules with a `when: { at: ... }` for this minute.
+    def self.tick(at = Time.current)
+      handle(source: :clock, device_id: nil, attribute: "time", value: nil, at:)
     end
 
     # Whether any rule listens for this event, so most events never queue a job.
@@ -53,6 +58,8 @@ module Lights
     def triggered?(trigger)
       if trigger[:phone]
         @source == :phone && @attribute == trigger[:phone].to_s && same_value?(trigger[:value], @value)
+      elsif trigger[:at]
+        @source == :clock && Clock.minute_of_day(@at) == Clock.minutes(trigger[:at], @at)
       elsif trigger[:device]
         @source == :bridge && @device_id == House.id_for(trigger[:device]) &&
           @attribute == trigger[:attribute].to_s && same_value?(trigger[:value], @value)
@@ -63,7 +70,8 @@ module Lights
 
     def conditions_met?(conditions)
       return false if conditions.key?(:at_home) && @house.at_home? != conditions[:at_home]
-      return false if conditions[:between] && !within?(*conditions[:between])
+      return false if conditions[:between] && !Clock.within?(*conditions[:between], @at)
+      return false if conditions[:lights_on] && !@house.lit?(conditions[:lights_on])
 
       true
     end
@@ -77,30 +85,29 @@ module Lights
       actual.to_s == expected.to_s
     end
 
-    # "22:30".."04:00" runs past midnight; "09:00".."17:00" doesn't.
-    def within?(from, to)
-      local = @at.in_time_zone(LightsConfig::TIME_ZONE)
-      now = local.hour * 60 + local.min
-      start, finish = [ from, to ].map { |time| hours, minutes = time.split(":").map(&:to_i); hours * 60 + minutes }
-
-      start <= finish ? (start <= now && now < finish) : (now >= start || now < finish)
-    end
-
     def perform(rule)
       action = rule[:then]
       # First, so a bridge that's down doesn't cost the greeting.
       Assistant::Announcer.greet_later if action[:greet]
       Assistant::Pc.automate(action[:pc]) if action[:pc]
+      Scenes.apply(action[:scene]) if action[:scene]
 
       if action[:lights]
         ids = @house.light_ids(action[:lights])
-        Bridge.change_many(ids, action.except(:lights, :heating, :greet, :pc))
+        Bridge.change_many(ids, light_change(action))
         schedule_off(rule, ids) if rule[:off_after] && ids.any?
       end
 
       if action[:heating] && (thermostat = @house.thermostat_id)
         Bridge.change(thermostat, setpoint: LightsConfig::HEATING.fetch(action[:heating]), mode: "heat")
       end
+    end
+
+    # mood: true takes brightness and colour from the time of day (LightsConfig::MOODS).
+    def light_change(action)
+      change = action.except(:lights, :heating, :greet, :pc, :scene, :mood)
+      change = Clock.mood(@at).slice(:brightness, :mireds).merge(change) if action[:mood]
+      change
     end
 
     # A room with one door: every time it closes, someone went in or came out.

@@ -15,6 +15,7 @@ module LightsConfig
   ROOMS = {
     "living-room" => { name: "Living room" },
     "dining-room" => { name: "Dining room" },
+    "kitchen" => { name: "Kitchen" },
     "bedroom" => { name: "Bedroom" },
     "office" => { name: "Office" },
     "hallway" => { name: "Hallway" },
@@ -32,7 +33,10 @@ module LightsConfig
     "16-1" => { slug: "bedroom-3", name: "Bedroom light 3", room: "bedroom" },
     "2-1" => { slug: "living-room", name: "Living room lamp", room: "living-room" },
     "9-1" => { slug: "living-room-2", name: "Living room light", room: "living-room" },
+    "22-1" => { slug: "tv-1", name: "TV lamp 1", room: "living-room" },
+    "23-1" => { slug: "tv-2", name: "TV lamp 2", room: "living-room" },
     "8-1" => { slug: "dining-room", name: "Dining room lamp", room: "dining-room" },
+    "24-1" => { slug: "kitchen", name: "Kitchen light", room: "kitchen" },
     "5-1" => { slug: "office-1", name: "Office light 1", room: "office" },
     "6-1" => { slug: "office-2", name: "Office light 2", room: "office" },
     "7-1" => { slug: "office-3", name: "Office light 3", room: "office" },
@@ -60,7 +64,136 @@ module LightsConfig
   }.freeze
 
   # brightness is the lamp's own scale: 1-254. mireds sets a white light: 153 cool to 454 warm.
+  # hex is for colour lights only. on: false switches a light off as part of the scene.
+  # Living room scenes set the whole open-plan space: living room, dining table and kitchen.
   SCENES = [
+    {
+      # The warm glow for when it gets dark; automations switch to it at sunset.
+      name: "Golden hour",
+      room: "living-room",
+      devices: {
+        "living-room" => { hex: "#FFA640", brightness: 200 },
+        "living-room-2" => { mireds: 454, brightness: 110 },
+        "tv-1" => { hex: "#FFA235", brightness: 160 },
+        "tv-2" => { mireds: 454, brightness: 130 },
+        "dining-room" => { hex: "#FFB067", brightness: 170 },
+        "kitchen" => { hex: "#FFC27A", brightness: 150 }
+      }
+    },
+    {
+      # Low and amber, for the end of the evening.
+      name: "Cozy",
+      room: "living-room",
+      devices: {
+        "living-room" => { hex: "#FFA54F", brightness: 120 },
+        "living-room-2" => { on: false },
+        "tv-1" => { hex: "#FFA347", brightness: 90 },
+        "tv-2" => { mireds: 454, brightness: 50 },
+        "dining-room" => { hex: "#FFB060", brightness: 60 },
+        "kitchen" => { hex: "#FFB060", brightness: 40 }
+      }
+    },
+    {
+      # The table lit, the rest dim around it.
+      name: "Dinner",
+      room: "living-room",
+      devices: {
+        "dining-room" => { hex: "#FFB46B", brightness: 230 },
+        "living-room" => { hex: "#FFAA55", brightness: 70 },
+        "living-room-2" => { on: false },
+        "tv-1" => { hex: "#FFA347", brightness: 50 },
+        "tv-2" => { on: false },
+        "kitchen" => { hex: "#FFD2A0", brightness: 110 }
+      }
+    },
+    {
+      # A blue glow behind the TV and almost nothing else.
+      name: "Movie",
+      room: "living-room",
+      devices: {
+        "tv-1" => { hex: "#3B2BFF", brightness: 70 },
+        "living-room" => { hex: "#4A3BFF", brightness: 25 },
+        "living-room-2" => { on: false },
+        "tv-2" => { on: false },
+        "dining-room" => { on: false },
+        "kitchen" => { hex: "#FFAA55", brightness: 12 }
+      }
+    },
+    {
+      # Northern lights: green, blue and indigo.
+      name: "Aurora",
+      room: "living-room",
+      devices: {
+        "living-room" => { hex: "#2BD9A8", brightness: 140 },
+        "living-room-2" => { on: false },
+        "tv-1" => { hex: "#3A6BFF", brightness: 140 },
+        "tv-2" => { on: false },
+        "dining-room" => { hex: "#6A5BFF", brightness: 110 },
+        "kitchen" => { hex: "#24C8FF", brightness: 90 }
+      }
+    },
+    {
+      # Everything up, for cleaning or finding something.
+      name: "Bright",
+      room: "living-room",
+      devices: {
+        "living-room" => { hex: "#FFFFFF", brightness: 254 },
+        "living-room-2" => { mireds: 250, brightness: 254 },
+        "tv-1" => { hex: "#FFFFFF", brightness: 254 },
+        "tv-2" => { mireds: 250, brightness: 254 },
+        "dining-room" => { hex: "#FFFFFF", brightness: 254 },
+        "kitchen" => { hex: "#FFFFFF", brightness: 254 }
+      }
+    },
+    {
+      name: "Focus",
+      room: "office",
+      devices: {
+        "office-1" => { mireds: 230, brightness: 254 },
+        "office-2" => { mireds: 230, brightness: 254 },
+        "office-3" => { mireds: 230, brightness: 254 }
+      }
+    },
+    {
+      # Even, neutral light on your face.
+      name: "Video call",
+      room: "office",
+      devices: {
+        "office-1" => { mireds: 320, brightness: 230 },
+        "office-2" => { mireds: 320, brightness: 230 },
+        "office-3" => { mireds: 320, brightness: 230 }
+      }
+    },
+    {
+      # Warm and low; automations switch a lit office to it in the evening.
+      name: "Wind down",
+      room: "office",
+      devices: {
+        "office-1" => { mireds: 454, brightness: 90 },
+        "office-2" => { mireds: 454, brightness: 60 },
+        "office-3" => { mireds: 454, brightness: 60 }
+      }
+    },
+    {
+      name: "Read",
+      room: "bedroom",
+      devices: {
+        "bed" => { hex: "#FFC58A", brightness: 210 },
+        "bedroom-1" => { on: false },
+        "bedroom-2" => { on: false },
+        "bedroom-3" => { on: false }
+      }
+    },
+    {
+      name: "Unwind",
+      room: "bedroom",
+      devices: {
+        "bed" => { hex: "#FFAA55", brightness: 90 },
+        "bedroom-1" => { mireds: 454, brightness: 20 },
+        "bedroom-2" => { mireds: 454, brightness: 20 },
+        "bedroom-3" => { mireds: 454, brightness: 20 }
+      }
+    },
     {
       name: "Sleep",
       room: "bedroom",
@@ -74,16 +207,42 @@ module LightsConfig
       devices: {
         "bed" => { hex: "#FFFFFF", brightness: 254 }
       }
+    },
+    {
+      # Just enough to find your way at night.
+      name: "Night path",
+      room: "hallway",
+      devices: {
+        "hallway-1" => { mireds: 454, brightness: 10 },
+        "hallway-2" => { mireds: 454, brightness: 10 },
+        "hallway-3" => { mireds: 454, brightness: 10 }
+      }
     }
   ].freeze
+
+  # How bright and how warm lights are at each time of day, for rules with mood: true
+  # (WC, bathroom, coming home). The first window that holds the time wins; the last mood is the rest.
+  # Times may be "HH:MM", "sunrise" or "sunset", optionally with minutes: "sunset-30".
+  MOODS = [
+    { name: :night, between: [ "22:30", "07:00" ], brightness: 25, mireds: 454 },
+    { name: :evening, between: [ "sunset", "22:30" ], brightness: 150, mireds: 420 },
+    { name: :day, brightness: 230, mireds: 350 }
+  ].freeze
+
+  # Roughly where the house is, for sunrise and sunset (Lights::Sun).
+  HOME = { lat: 51.99, lng: 5.86 }.freeze
 
   # Rules that run by themselves. To pause one, comment it out.
   #
   # when:    the event that sets it off. Phone events come from iOS Shortcuts (POST /phone/events),
-  #          device events from the bridge: { device: "wc-door", attribute: "open", value: true }.
+  #          device events from the bridge: { device: "wc-door", attribute: "open", value: true },
+  #          a time of day: { at: "sunset" } or { at: "21:30" } (checked every minute, LightsClockJob).
   # only_if: everything else that has to be true at that moment.
-  #          at_home: the last home_wifi event; between: local time, may run past midnight.
-  # then:    lights: :all, a room ({ room: "bedroom" }) or a list of slugs, plus on/brightness/hex/mireds;
+  #          at_home: the last home_wifi event; between: local time (see MOODS), may run past midnight;
+  #          lights_on: a room where at least one light is on, so timed scenes leave empty rooms dark.
+  # then:    scene: a SCENES name;
+  #          lights: :all, a room ({ room: "bedroom" }) or a list of slugs, plus on/brightness/hex/mireds,
+  #          or mood: true for the time of day's brightness and warmth (MOODS);
   #          heating: a HEATING preset; greet: true has Jarvis welcome you home with a summary (AiConfig);
   #          pc: the Jarvis PC (Assistant::Pc): :sleep, :night (stays asleep until morning), :welcome
   #          (wake, unless it's night) or :wake.
@@ -104,6 +263,47 @@ module LightsConfig
       then: { heating: :home, greet: true, pc: :welcome }
     },
     {
+      # Walking into a dark house: the hallway on, in the time of day's mood.
+      name: "Coming home after dark",
+      when: { phone: "home_wifi", value: true },
+      only_if: { between: [ "sunset", "sunrise" ] },
+      then: { lights: { room: "hallway" }, on: true, mood: true }
+    },
+    {
+      name: "Coming home in the evening",
+      when: { phone: "home_wifi", value: true },
+      only_if: { between: [ "sunset", "22:30" ] },
+      then: { scene: "Golden hour" }
+    },
+    {
+      # Daylight's up: nothing left on from the night before in the living space and hallway.
+      name: "Morning",
+      when: { at: "sunrise+30" },
+      only_if: { at_home: true },
+      then: {
+        lights: %w[living-room living-room-2 tv-1 tv-2 dining-room kitchen hallway-1 hallway-2 hallway-3],
+        on: false
+      }
+    },
+    {
+      name: "Sunset",
+      when: { at: "sunset" },
+      only_if: { at_home: true, lights_on: "living-room" },
+      then: { scene: "Golden hour" }
+    },
+    {
+      name: "Late evening",
+      when: { at: "21:30" },
+      only_if: { at_home: true, lights_on: "living-room" },
+      then: { scene: "Cozy" }
+    },
+    {
+      name: "Office evening",
+      when: { at: "19:00" },
+      only_if: { at_home: true, lights_on: "office" },
+      then: { scene: "Wind down" }
+    },
+    {
       name: "Bedtime",
       when: { phone: "charger", value: true },
       only_if: { at_home: true, between: [ "22:30", "04:00" ] },
@@ -119,7 +319,7 @@ module LightsConfig
     {
       name: "WC door",
       when: { device: "wc-door", attribute: "open", value: true },
-      then: { lights: { room: "wc" }, on: true, brightness: 220, mireds: 370 },
+      then: { lights: { room: "wc" }, on: true, mood: true },
       off_after: 15.minutes,
       off_when_left: { device: "wc-door", shortest_visit: 30.seconds, after: 5.seconds, left_open: 1.minute }
     },
@@ -127,7 +327,7 @@ module LightsConfig
       # Same idea as the WC, with a longer backstop so a long shower stays lit.
       name: "Bathroom door",
       when: { device: "bathroom-door", attribute: "open", value: true },
-      then: { lights: { room: "bathroom" }, on: true, brightness: 220, mireds: 370 },
+      then: { lights: { room: "bathroom" }, on: true, mood: true },
       off_after: 1.hour,
       off_when_left: { device: "bathroom-door", shortest_visit: 30.seconds, after: 5.seconds, left_open: 1.minute }
     }

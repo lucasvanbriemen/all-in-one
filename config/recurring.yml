@@ -38,6 +38,12 @@ production:
     queue: default
     schedule: every minute
 
+  # Light automations that go by the clock, like the living room scene at sunset (LightsConfig::AUTOMATIONS).
+  lights_clock:
+    class: LightsClockJob
+    queue: default
+    schedule: every minute
+
   # Rate limit is 4 times a day
   sync_all_bank_connections:
     class: SyncAllBankConnectionsJob
