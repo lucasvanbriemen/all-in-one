@@ -9,6 +9,7 @@ class TvPlayerController < ApplicationController
     "https://vidsrc.me/embed/movie/{imdbId}?autoplay=1&start={start}",
     "https://vidsrc.xyz/embed/movie/{imdbId}?autoplay=1&start={start}",
     "https://vidsrc.net/embed/movie/{imdbId}?autoplay=1&start={start}",
+    # vidsrc.to often returns a broken nested iframe — keep last or remove
     "https://vidsrc.to/embed/movie/{imdbId}?autoplay=1&start={start}",
     "https://vidsrc.mov/embed/movie/{imdbId}?autoplay=1&start={start}"
   ].freeze
@@ -117,7 +118,14 @@ class TvPlayerController < ApplicationController
 
   def unavailable?(html)
     text = html.force_encoding("UTF-8").encode("UTF-8", invalid: :replace, undef: :replace)
-    UNAVAILABLE_PATTERNS.any? { |pat| text.match?(pat) }
+
+    return true if UNAVAILABLE_PATTERNS.any? { |pat| text.match?(pat) }
+
+    # vidsrc.to (and similar) sometimes embed a broken empty-ID frame
+    return true if text.match?(%r{embed/movie//+}i)
+    return true if text.match?(%r{src=["']https?://[^"']+/embed/movie/*["']}i)
+
+    false
   end
 
   def fetch(uri, redirects = 5)
