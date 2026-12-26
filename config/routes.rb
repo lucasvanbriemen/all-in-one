@@ -84,6 +84,7 @@ Rails.application.routes.draw do
   post "/lights/rooms/:slug", to: "lights#update_room", as: :lights_room
   post "/lights/all", to: "lights#update_all", as: :lights_all
   post "/lights/scenes", to: "lights#apply_scene", as: :lights_scenes
+  post "/lights/guests", to: "lights#update_guests", as: :lights_guests
 
   post "/lights/events", to: "lights/events#create", as: :lights_events
 

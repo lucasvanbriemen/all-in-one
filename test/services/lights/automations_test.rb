@@ -131,11 +131,50 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     assert_empty @calls
   end
 
-  test "an empty office goes dark after a while, even when it was lit by hand" do
+  test "a quiet office goes dark after the long backstop, even when it was lit by hand" do
     %w[5-1 6-1 7-1].each { |id| report id, "white_light", "isTurnedOn", true }
 
-    assert_enqueued_with(job: LightsAutomationOffJob, args: ->(args) { args[0] == "Office motion" && args[2] == %w[5-1 6-1 7-1] }) do
-      motion(false, at: local("10:00"))
+    assert_equal 45, office_off_in { motion(false, at: local("10:00")) }
+  end
+
+  test "showing up in another room turns the office off a minute after it goes quiet" do
+    with_memory_cache do
+      %w[5-1 6-1 7-1].each { |id| report id, "white_light", "isTurnedOn", true }
+      report "25-2", "motion_sensor", "occupied", true
+
+      assert_nil office_off_in { door "11-1", true, at: local("10:00") }
+      assert_equal 1, office_off_in { motion(false, at: local("10:00:50")) }
+    end
+  end
+
+  test "a door opening elsewhere while the office is already quiet turns it off a minute later" do
+    with_memory_cache do
+      %w[5-1 6-1 7-1].each { |id| report id, "white_light", "isTurnedOn", true }
+      report "25-2", "motion_sensor", "occupied", false
+
+      assert_equal 1, office_off_in { door "11-1", true, at: local("10:00") }
+    end
+  end
+
+  test "with guests over, someone else in the wc doesn't turn the office off" do
+    with_memory_cache do
+      %w[5-1 6-1 7-1].each { |id| report id, "white_light", "isTurnedOn", true }
+      report "25-2", "motion_sensor", "occupied", false
+      report "house", "house", "guests", true
+
+      assert_nil office_off_in { door "11-1", true, at: local("10:00") }
+      assert_equal 45, office_off_in { motion(false, at: local("10:00:30")) }
+    end
+  end
+
+  test "coming back to the office forgets that you were elsewhere" do
+    with_memory_cache do
+      %w[5-1 6-1 7-1].each { |id| report id, "white_light", "isTurnedOn", true }
+      report "25-2", "motion_sensor", "occupied", true
+
+      door "11-1", true, at: local("10:00")
+      motion(true, at: local("10:00:30"))
+      assert_equal 45, office_off_in { motion(false, at: local("10:00:50")) }
     end
   end
 
@@ -168,6 +207,25 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
 
   def door(id, open, at:)
     Lights::Automations.handle(source: :bridge, device_id: id, attribute: "open", value: open, at: at)
+  end
+
+  # Minutes until the office's switch-off that the block schedules, or nil when it schedules none.
+  def office_off_in
+    before = enqueued_jobs.size
+    freeze_time do
+      yield
+      job = enqueued_jobs.drop(before).find { |j| j["job_class"] == "LightsAutomationOffJob" && j["arguments"][0] == "Office motion" }
+      job && ((Time.zone.parse(job["scheduled_at"]) - Time.current) / 60).round
+    end
+  end
+
+  # The test env caches nothing; "seen elsewhere" needs a real cache.
+  def with_memory_cache
+    original = Rails.cache
+    Rails.cache = ActiveSupport::Cache::MemoryStore.new
+    yield
+  ensure
+    Rails.cache = original
   end
 
   def motion(occupied, at:)

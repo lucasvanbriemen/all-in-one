@@ -11,7 +11,8 @@ class LightsController < ApplicationController
       rooms: house.rooms_json,
       scenes: LightsConfig::SCENES,
       climate: house.climate_json,
-      at_home: house.at_home?
+      at_home: house.at_home?,
+      guests: house.guests?
     }
   end
 
@@ -44,6 +45,12 @@ class LightsController < ApplicationController
   def apply_scene
     return head :not_found unless Lights::Scenes.apply(params[:name])
 
+    head :accepted
+  end
+
+  # POST /lights/guests { on }: guest mode, so automations stop assuming you're the only one home.
+  def update_guests
+    Lights::House.set_guests(ActiveModel::Type::Boolean.new.cast(params[:on]) || false)
     head :accepted
   end
 

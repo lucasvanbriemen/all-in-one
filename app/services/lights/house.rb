@@ -35,10 +35,26 @@ module Lights
       light_ids(room: room).any? { |id| ActiveModel::Type::Boolean.new.cast(@states.dig(id, "isTurnedOn")) }
     end
 
+    # What a motion sensor last reported; unknown counts as empty.
+    def occupied?(id)
+      ActiveModel::Type::Boolean.new.cast(@states.dig(id, "occupied")) || false
+    end
+
     # Nil until the thermostat is in DEVICES and has reported in through the bridge.
     def thermostat_id
       id = self.class.id_for(LightsConfig::THERMOSTAT)
       id if type_of(id) == "thermostat"
+    end
+
+    # Guest mode (the switch on the Lights page). Stored as an event of the "house" itself,
+    # so it lives next to everything else House reads. Off unless switched on.
+    def guests?
+      ActiveModel::Type::Boolean.new.cast(@states.dig("house", "guests")) || false
+    end
+
+    def self.set_guests(on)
+      now = Time.current
+      DeviceEvent.create!(device_id: "house", device_type: "house", attribute_name: "guests", value: on, occurred_at: now, created_at: now)
     end
 
     # From the phone's last home_wifi event; unknown counts as home.

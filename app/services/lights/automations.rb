@@ -4,6 +4,11 @@ module Lights
   class Automations
     BOOLEAN = ActiveModel::Type::Boolean.new
 
+    # How long being seen in another room counts as "left" for a room with off_when_elsewhere.
+    # Longer than the sensor takes to report empty after you walk out; short enough that popping
+    # out and straight back in (the sensor never saw you leave) is forgotten by the time you sit still.
+    ELSEWHERE_WINDOW = 3.minutes
+
     # source: :phone, :bridge or :clock. value is whatever the event carried.
     def self.handle(source:, device_id:, attribute:, value:, at: Time.current)
       new(source:, device_id:, attribute:, value:, at:).run
@@ -40,6 +45,7 @@ module Lights
       LightsConfig::AUTOMATIONS.each do |rule|
         track_visit(rule) if rule[:off_when_left]
         track_motion(rule) if rule[:off_when_empty]
+        track_elsewhere(rule) if rule[:off_when_elsewhere]
       rescue Bridge::Error => error
         Rails.logger.warn("[automations] #{rule[:name]} failed: #{error.message}")
       end
@@ -158,9 +164,28 @@ module Lights
 
       if same_value?(true, @value)
         cancel_off(rule)
+        Rails.cache.delete(self.class.elsewhere_key(rule))
       elsif (ids = rule_light_ids(rule)).any?
-        schedule_off(rule, ids, wait: rule[:off_when_empty])
+        left = rule[:off_when_elsewhere] && !@house.guests? && Rails.cache.exist?(self.class.elsewhere_key(rule))
+        schedule_off(rule, ids, wait: left ? rule[:off_when_elsewhere] : rule[:off_when_empty])
       end
+    end
+
+    # Motion in another room, or a door there opening, means you've left this one (one person at home,
+    # so not in guest mode: then only off_when_empty applies).
+    # Remembered for ELSEWHERE_WINDOW so the sensor here going quiet soon after counts as you leaving;
+    # if it's quiet already, the lights go off off_when_elsewhere from now.
+    def track_elsewhere(rule)
+      return unless @source == :bridge && %w[occupied open].include?(@attribute) && same_value?(true, @value)
+      return if @house.guests?
+
+      sensor = House.id_for(rule[:when][:device])
+      room = LightsConfig::DEVICES.dig(@device_id, :room)
+      return if room.nil? || room == LightsConfig::DEVICES.dig(sensor, :room)
+
+      Rails.cache.write(self.class.elsewhere_key(rule), @at.iso8601, expires_in: ELSEWHERE_WINDOW)
+      ids = rule_light_ids(rule)
+      schedule_off(rule, ids, wait: rule[:off_when_elsewhere]) if ids.any? && !@house.occupied?(sensor)
     end
 
     # The lights a rule switches: its lights selector, or the lights in its scene.
@@ -174,6 +199,7 @@ module Lights
 
     def self.visit_key(rule) = "automations/#{rule[:name]}/visit_started"
     def self.door_open_key(rule) = "automations/#{rule[:name]}/door_opened"
+    def self.elsewhere_key(rule) = "automations/#{rule[:name]}/seen_elsewhere"
 
     # Every run bumps a counter. The job only switches off if no later run bumped it
     # again, so a door that keeps moving keeps the lights on.

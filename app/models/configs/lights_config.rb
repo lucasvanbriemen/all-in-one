@@ -256,6 +256,10 @@ module LightsConfig
   # off_when_empty: for a rule set off by a motion sensor (attribute "occupied"). Once the sensor
   #          reports the room empty, its lights (or its scene's) go off this long later; new motion
   #          before then keeps them on, even when the rule itself doesn't run (lights_off).
+  #          Keep it long: sitting still looks the same as an empty room.
+  # off_when_elsewhere: the quick way out, assuming one person at home. Motion in another room or a
+  #          door there opening means you left: once this room's sensor is quiet too, its lights go off
+  #          this long later. Movement here again cancels it. Off in guest mode (the Lights page).
   AUTOMATIONS = [
     {
       name: "Leaving home",
@@ -322,19 +326,22 @@ module LightsConfig
       then: { pc: :wake }
     },
     {
-      # Walking into a dark office lights it for the time of day; empty for 10 minutes, it goes dark.
+      # Walking into a dark office lights it for the time of day. It goes dark a minute after you show
+      # up in another room, or after 45 quiet minutes, so working without moving keeps it lit.
       name: "Office motion",
       when: { device: "office-motion", attribute: "occupied", value: true },
       only_if: { between: [ "07:00", "19:00" ], lights_off: "office" },
       then: { scene: "Focus" },
-      off_when_empty: 10.minutes
+      off_when_empty: 45.minutes,
+      off_when_elsewhere: 1.minute
     },
     {
       name: "Office motion in the evening",
       when: { device: "office-motion", attribute: "occupied", value: true },
       only_if: { between: [ "19:00", "07:00" ], lights_off: "office" },
       then: { scene: "Wind down" },
-      off_when_empty: 10.minutes
+      off_when_empty: 45.minutes,
+      off_when_elsewhere: 1.minute
     },
     {
       name: "WC door",

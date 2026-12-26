@@ -24,7 +24,7 @@ function LightsOverview({lights}) {
   const {set} = useAppContext();
   const bottomInset = useBottomInset();
   const [openSlug, setOpenSlug] = useState(null);
-  const {rooms, scenes, climate, atHome, activeScene} = lights;
+  const {rooms, scenes, climate, atHome, guests, activeScene} = lights;
 
   const openRoom = rooms.find(room => room.slug === openSlug);
   if (openRoom) return <RoomView room={openRoom} lights={lights} onBack={() => setOpenSlug(null)} />;
@@ -54,6 +54,14 @@ function LightsOverview({lights}) {
             <View style={[styles.chipDot, {backgroundColor: atHome ? styles.home.color : styles.away.color}]} />
             <Text style={styles.chipText}>{atHome ? 'Home' : 'Away'}</Text>
           </View>
+          <Pressable
+            onPress={() => lights.setGuests(!guests)}
+            accessibilityRole="switch"
+            accessibilityState={{checked: guests}}
+            accessibilityLabel="Guests"
+            style={({pressed}) => [styles.chip, guests && styles.chipActive, pressed && styles.pressed]}>
+            <Text style={[styles.chipText, guests && styles.chipTextActive]}>{guests ? 'Guests over' : 'Guests'}</Text>
+          </Pressable>
           {climate ? (
             <Pressable onPress={() => set('app.activeSidebarItem', 'climate')} style={({pressed}) => [styles.chip, pressed && styles.pressed]}>
               <Text style={styles.chipText}>{climateSummary(climate)}</Text>
@@ -261,6 +269,12 @@ const createStyles = () => StyleSheet.create({
     paddingHorizontal: 12,
     borderRadius: 15,
     backgroundColor: useColor('surface-at-2'),
+  },
+  chipActive: {
+    backgroundColor: useColor('on-surface'),
+  },
+  chipTextActive: {
+    color: useColor('surface'),
   },
   chipDot: {
     width: 8,

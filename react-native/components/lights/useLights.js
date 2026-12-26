@@ -37,6 +37,7 @@ export function useLights() {
   const {data, refresh} = useApi('/lights');
   const [overrides, setOverrides] = useState({}); // slug -> {patch, at}
   const [activeScene, setActiveScene] = useState(null);
+  const [guestsOverride, setGuestsOverride] = useState(null); // {on, at}
   const [dragging, setDraggingState] = useState(false);
   const draggingRef = useRef(false);
   const refreshRef = useRef(refresh);
@@ -123,6 +124,13 @@ export function useLights() {
     api.post('/lights/scenes', {name: scene.name});
   };
 
+  // Guest mode: automations stop assuming you're the only one home.
+  const guests = guestsOverride && now - guestsOverride.at < OVERRIDE_MS ? guestsOverride.on : !!data?.guests;
+  const setGuests = on => {
+    setGuestsOverride({on, at: Date.now()});
+    api.post('/lights/guests', {on});
+  };
+
   // patch: {setpoint} or {mode}.
   const changeClimate = patch => {
     if (!climate) return;
@@ -137,6 +145,8 @@ export function useLights() {
     scenes: Array.isArray(data?.scenes) ? data.scenes : [],
     climate,
     atHome: data?.at_home ?? true,
+    guests,
+    setGuests,
     activeScene,
     dragging,
     setDragging,
