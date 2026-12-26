@@ -8,10 +8,8 @@ class TvPlayerController < ApplicationController
     "https://vidsrc.sh/embed/movie/{imdbId}?autoplay=1&start={start}",
     "https://vidsrc.me/embed/movie/{imdbId}?autoplay=1&start={start}",
     "https://vidsrc.xyz/embed/movie/{imdbId}?autoplay=1&start={start}",
-    "https://vidsrc.net/embed/movie/{imdbId}?autoplay=1&start={start}",
-    # vidsrc.to often returns a broken nested iframe — keep last or remove
-    "https://vidsrc.to/embed/movie/{imdbId}?autoplay=1&start={start}",
     "https://vidsrc.mov/embed/movie/{imdbId}?autoplay=1&start={start}"
+    # remove vidsrc.net and vidsrc.to for now
   ].freeze
 
   # Hosts we are allowed to proxy frames for.
@@ -35,7 +33,10 @@ class TvPlayerController < ApplicationController
     /media is unavailable at the moment/i,
     /not available at the moment/i,
     /no sources available/i,
-    /video unavailable/i
+    /video unavailable/i,
+    /router\.parklogic\.com/i,
+    /headlinelogic\.com/i,
+    /parklogic/i
   ].freeze
 
   # /tv/player/:imdb_id
