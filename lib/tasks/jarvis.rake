@@ -3,9 +3,9 @@ require "socket"
 
 
 namespace :jarvis do
-  desc "Send speaker/, voice-server/ and windows/ to the Jarvis PC when they changed, waking it if needed"
+  desc "Send jarvis/ and windows/ to the Jarvis PC when they changed, waking it if needed"
   task deploy: :environment do
-    folders = %w[speaker voice-server windows]
+    folders = %w[jarvis windows]
     files = folders.flat_map { |folder| Dir.glob("#{folder}/**/*", base: Rails.root) }
       .reject { |path| path.include?("__pycache__") || File.directory?(Rails.root.join(path)) }.sort
     digest = Digest::SHA256.hexdigest(files.map { |path| "#{path}:#{Digest::SHA256.file(Rails.root.join(path))}" }.join("\n"))
