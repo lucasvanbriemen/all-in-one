@@ -1,6 +1,6 @@
 // Puts the app's /frame picture on the Samsung Frame TV every 5 minutes: fetch the page,
 // screenshot it at 3840×2160 with headless Chromium, and upload it to the TV's art mode.
-// Off unless FRAME_TV_IP is set (in matter-connector/.env on the Pi).
+// The TV's address is fixed below; FRAME_TV_IP (in matter-connector/.env on the Pi) overrides it.
 //
 //   node frame.js --render   only writes the picture (prints its path), no TV needed
 //   node frame.js            one full update, then exits
@@ -20,6 +20,8 @@ try {
 }
 
 const EVERY = 5 * 60 * 1000;
+// The 55" Frame in the living room. Give it a fixed address in the router so this stays right.
+const TV_IP = process.env.FRAME_TV_IP || "192.168.178.110";
 const PAGE_URL = process.env.FRAME_URL || "https://aio.ltvb.nl/frame";
 const WORK_DIR = path.join(tmpdir(), "frame");
 const CHROMIUM = [
@@ -60,18 +62,12 @@ export async function renderFrame() {
 }
 
 export function startFrame() {
-  const ip = process.env.FRAME_TV_IP;
-  if (!ip) {
-    console.log("Frame: off (set FRAME_TV_IP in matter-connector/.env to turn it on)");
-    return;
-  }
-
   let busy = false;
   const update = async () => {
     if (busy) return;
     busy = true;
     try {
-      await showOnFrame(ip, await renderFrame());
+      await showOnFrame(TV_IP, await renderFrame());
       console.log("Frame: picture updated");
     } catch (error) {
       console.log(`Frame: not updated: ${error.message}`);
@@ -108,7 +104,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (process.argv.includes("--render")) {
       console.log(png);
     } else {
-      await showOnFrame(process.env.FRAME_TV_IP, png);
+      await showOnFrame(TV_IP, png);
       console.log("Frame: picture updated");
     }
   } catch (error) {

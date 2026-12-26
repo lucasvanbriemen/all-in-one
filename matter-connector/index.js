@@ -54,7 +54,7 @@ server.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}/`);
 });
 
-// The Frame TV picture, every 5 minutes (off until configured, see frame.js).
+// The Frame TV picture, every 5 minutes (see frame.js).
 startFrame();
 
 process.on("SIGINT", async () => {
