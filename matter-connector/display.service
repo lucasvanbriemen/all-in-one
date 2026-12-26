@@ -1,0 +1,28 @@
+# The living room screen on the Pi. Install once:
+#   sudo cp ~/lamp-bridge/display.service /etc/systemd/system/aio-display.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now aio-display
+[Unit]
+Description=Living room screen (/display in Chromium)
+Wants=network-online.target
+After=network-online.target systemd-user-sessions.service
+Conflicts=getty@tty1.service
+After=getty@tty1.service
+
+[Service]
+User=lucas
+PAMName=login
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+StandardInput=tty-fail
+StandardOutput=journal
+StandardError=journal
+ExecStart=/usr/bin/cage -s -- /home/lucas/lamp-bridge/display.sh
+Restart=always
+RestartSec=5
+# The lights come first: the screen may never starve the bridge.
+CPUWeight=20
+MemoryMax=1500M
+
+[Install]
+WantedBy=multi-user.target

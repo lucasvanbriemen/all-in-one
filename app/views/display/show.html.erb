@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Display</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
+    p { margin: 0; }
+    [hidden] { display: none !important; }
+    #screen { width: 1024px; height: 600px; position: relative; overflow: hidden; transform-origin: 0 0;
+              font-family: Inter, system-ui, sans-serif; color: #f4efe6; background: #0d1016; font-variant-numeric: tabular-nums; }
+    .glow { position: absolute; border-radius: 50%; }
+    .warm { right: -210px; top: -250px; width: 800px; height: 690px;
+            background: radial-gradient(closest-side, rgba(224,138,98,0.55), rgba(90,70,120,0.25) 60%, rgba(13,16,22,0) 100%); }
+    .cool { left: -240px; bottom: -320px; width: 720px; height: 610px;
+            background: radial-gradient(closest-side, rgba(70,100,170,0.35), rgba(13,16,22,0)); }
+    #day { position: absolute; inset: 0; box-sizing: border-box; padding: 48px 56px; display: flex; flex-direction: column; gap: 36px; }
+    .time { font-size: 128px; font-weight: 300; line-height: 0.9; letter-spacing: -4px; }
+    .line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .label { font-size: 22px; opacity: 0.65; }
+    /* The time and weather: only while the TV next to it doesn't show them. */
+    #header { display: flex; justify-content: space-between; align-items: flex-end; }
+    #weather { text-align: right; }
+    #outside { font-size: 44px; font-weight: 300; }
+    #outside span { font-size: 28px; font-weight: 400; margin-left: 12px; }
+    #feels { margin-top: 4px; }
+    #music, #lists { flex: 1; min-height: 0; }
+    #music { display: flex; align-items: center; gap: 44px; }
+    #music > div:last-child { flex: 1; min-width: 0; }
+    .art { width: 340px; height: 340px; flex: none; border-radius: 24px; background: linear-gradient(140deg, #ff5f8a 0%, #6a3bd6 55%, #121a3c 100%) center / cover; }
+    .title { margin-top: 10px; font-size: 48px; font-weight: 500; line-height: 1.15; overflow: hidden; overflow-wrap: anywhere;
+             display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+    .artist { margin-top: 10px; font-size: 30px; opacity: 0.75; }
+    .bar { margin-top: 30px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.2); overflow: hidden; }
+    .bar div { height: 100%; background: #f4efe6; }
+    #lists { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; }
+    ul { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; font-size: 28px; }
+    li { display: flex; gap: 18px; align-items: baseline; }
+    li time { opacity: 0.65; flex: none; }
+    li .line { flex: 1; min-width: 0; }
+    .dots { flex: none; display: flex; gap: 8px; }
+    .dots i { width: 20px; height: 20px; border-radius: 50%; align-self: center; }
+    .none { opacity: 0.65; }
+    /* With the header gone there's room for everything to be bigger. */
+    .roomy .art { width: 420px; height: 420px; }
+    .roomy .title { font-size: 56px; }
+    .roomy ul { font-size: 36px; gap: 26px; margin-top: 26px; }
+    .roomy .label { font-size: 26px; }
+    .roomy #lists { align-content: center; }
+    .roomy .dots i { width: 26px; height: 26px; }
+    #night { position: absolute; inset: 0; background: #000; color: #8a6f5a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+    #night .time { font-size: 140px; line-height: 1; }
+    #night .alarm { font-size: 24px; }
+  </style>
+</head>
+<body>
+  <div id="screen">
+    <div class="glow warm"></div>
+    <div class="glow cool"></div>
+
+    <div id="day">
+      <div id="header">
+        <p class="time" data-clock></p>
+        <div id="weather" hidden>
+          <p id="outside"></p>
+          <p class="label" id="feels"></p>
+        </div>
+      </div>
+
+      <div id="music" hidden>
+        <div class="art" id="art"></div>
+        <div>
+          <p class="label">Now playing</p>
+          <p class="title" id="title"></p>
+          <p class="artist line" id="artist"></p>
+          <div class="bar"><div id="progress"></div></div>
+        </div>
+      </div>
+
+      <div id="lists" hidden>
+        <div>
+          <p class="label">Coming up</p>
+          <ul id="coming-up"></ul>
+        </div>
+        <div>
+          <p class="label">Lights on</p>
+          <ul id="rooms"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="night" hidden>
+      <p class="time" data-clock></p>
+      <p class="alarm" id="alarm"></p>
+    </div>
+  </div>
+
+  <script>
+  {
+    const POLL_EVERY = 5000;
+    const PAUSED_AFTER = 15000;     // no progress for this long means paused
+    const OUTDATED_AFTER = 120000;  // without news from the server, show only the clock
+    const RELOAD_EVERY = 6 * 3600 * 1000; // picks up a new version of this page
+
+    const $ = (id) => document.getElementById(id);
+    const zone = { timeZone: "Europe/Amsterdam" };
+    const clock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", ...zone });
+    const started = Date.now();
+    let status = null, statusAt = 0;
+    let current = null;   // the play shown now, with movedAt: when it last got further
+    const seen = new Map(); // play id => the second it was at
+
+    const show = (id, value) => { $(id).hidden = !value; };
+    const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? "" });
+
+    // A white lamp's colour: from cool (153 mireds) to warm (454).
+    const lampColor = (lamp) => {
+      if (lamp.currentHex) return lamp.currentHex;
+      const warmth = Math.min(1, Math.max(0, ((lamp.mireds ?? 400) - 153) / 301));
+      const between = (cool, warm) => Math.round(cool + (warm - cool) * warmth);
+      return `rgb(${between(226, 255)}, ${between(236, 184)}, ${between(255, 108)})`;
+    };
+
+    function fillList(id, rows, empty) {
+      $(id).replaceChildren(...(rows.length ? rows : [el("li", "none", empty)]));
+    }
+
+    function drawLists(s) {
+      fillList("coming-up", s.coming_up.map((item) => {
+        const row = el("li");
+        row.append(el("time", "", item.time), el("span", "line", item.title));
+        return row;
+      }), "Nothing planned");
+
+      const most = s.rooms.length > 5 ? 4 : 5;
+      const rows = s.rooms.slice(0, most).map((room) => {
+        const row = el("li"), dots = el("span", "dots");
+        dots.append(...room.lamps.slice(0, 4).map((lamp) => {
+          const dot = el("i");
+          dot.style.background = lampColor(lamp);
+          return dot;
+        }));
+        row.append(el("span", "line", room.name), dots);
+        return row;
+      });
+      if (s.rooms.length > most) rows.push(el("li", "none", `and ${s.rooms.length - most} more`));
+      fillList("rooms", rows, "All off");
+    }
+
+    function followMusic(plays) {
+      const now = Date.now();
+      const moving = plays.find((play) => seen.has(play.id) ? play.seconds > seen.get(play.id) : seen.size === 0 || play.seconds < 10);
+      seen.clear();
+      plays.forEach((play) => seen.set(play.id, play.seconds));
+      if (moving) current = { ...moving, movedAt: now };
+      else if (current && now - current.movedAt > PAUSED_AFTER) current = null;
+    }
+
+    function drawMusic() {
+      show("music", current);
+      show("lists", !current && status);
+      if (!current) return;
+      $("title").textContent = current.title;
+      $("artist").textContent = current.artist;
+      const image = current.image ? `url(${JSON.stringify(current.image)})` : "";
+      if ($("art").dataset.image !== image) { $("art").style.backgroundImage = image; $("art").dataset.image = image; }
+      const at = current.seconds + (Date.now() - current.movedAt) / 1000;
+      $("progress").style.width = `${Math.min(100, current.duration ? (at / current.duration) * 100 : 0)}%`;
+    }
+
+    function draw() {
+      const now = new Date();
+      document.querySelectorAll("[data-clock]").forEach((el) => { el.textContent = clock.format(now); });
+
+      if (Date.now() - statusAt > OUTDATED_AFTER) { status = null; current = null; }
+      const s = status || {};
+      show("night", s.night);
+      $("day").hidden = Boolean(s.night);
+      $("day").classList.toggle("roomy", Boolean(s.frame));
+      show("header", !s.frame);
+      $("alarm").textContent = s.alarm ? `Alarm ${s.alarm}` : "";
+      show("weather", s.weather);
+      if (s.weather) {
+        $("outside").replaceChildren(`${s.weather.temperature}°`, el("span", "", s.weather.label));
+        $("feels").textContent = s.weather.detail;
+      }
+      if (status) drawLists(status);
+      drawMusic();
+    }
+
+    async function poll() {
+      try {
+        const response = await fetch("/display/status", { signal: AbortSignal.timeout(10000), cache: "no-store" });
+        if (!response.ok) throw new Error(`status ${response.status}`);
+        status = await response.json();
+        statusAt = Date.now();
+        followMusic(status.playing);
+        // Only right after a good answer, so a reload never lands on an error page.
+        if (Date.now() - started > RELOAD_EVERY) return location.reload();
+      } catch (error) {
+        console.warn("Display: no status:", error.message);
+      }
+      draw();
+      setTimeout(poll, POLL_EVERY);
+    }
+
+    const fit = () => { $("screen").style.transform = `scale(${Math.min(innerWidth / 1024, innerHeight / 600)})`; };
+    fit();
+    addEventListener("resize", fit);
+    draw();
+    setInterval(draw, 1000);
+    poll();
+  }
+  </script>
+</body>
+</html>

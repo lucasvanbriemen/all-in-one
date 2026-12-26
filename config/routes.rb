@@ -73,6 +73,8 @@ Rails.application.routes.draw do
   post "/seasonal/state", to: "seasonal#update_state", as: :update_seasonal_state
 
   get "/frame", to: "frame#show", as: :frame
+  get "/display", to: "display#show", as: :display
+  get "/display/status", to: "display#status", as: :display_status
 
   get "/tv/player/frame", to: "tv_player#frame", as: :tv_player_frame
   get "/tv/player/:imdb_id", to: "tv_player#show", as: :tv_player, constraints: { imdb_id: /tt\d+/ }

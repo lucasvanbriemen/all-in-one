@@ -10,15 +10,17 @@ import path from "node:path";
 import tls from "node:tls";
 import { fileURLToPath } from "node:url";
 
-const PORT = 8002;
+export const PORT = 8002;
 const CLIENT_NAME = Buffer.from("Frame picture").toString("base64");
 const STORAGE = path.join(path.dirname(fileURLToPath(import.meta.url)), "storage", "frame");
 const TOKEN_FILE = path.join(STORAGE, "token");
 const LAST_FILE = path.join(STORAGE, "last-picture");
 
-export async function showOnFrame(ip, pngPath) {
+// Resolves to false, without uploading, when the TV isn't in art mode. With `at` (ms) the uploaded
+// picture is only switched to at that moment.
+export async function showOnFrame(ip, picturePath, { at = 0 } = {}) {
   if (!ip) throw new Error("FRAME_TV_IP isn't set");
-  const picture = await readFile(pngPath);
+  const picture = await readFile(picturePath);
   const token = await readFile(TOKEN_FILE, "utf8").then(text => text.trim(), () => "");
 
   let tv;
@@ -38,11 +40,15 @@ export async function showOnFrame(ip, pngPath) {
     }
     await tv.waitFor(m => m.event === "ms.channel.ready", 5_000).catch(() => {}); // not every model sends it
 
-    const status = await artRequest(tv, { request: "get_artmode_status" }, "artmode_status").catch(() => null);
+    const status = await artRequest(tv, { request: "get_artmode_status" }, "get_artmode_status");
+    if (status.value !== "on") return false;
+
     const contentId = await upload(tv, picture);
 
-    // Shown right away in art mode; otherwise it's the picture art mode opens with next time.
-    artRequest(tv, { request: "select_image", content_id: contentId, show: status?.value === "on" });
+    if (at > Date.now()) await new Promise(resolve => setTimeout(resolve, at - Date.now()));
+    await artRequest(tv, { request: "select_image", content_id: contentId, show: true }, "image_selected").catch(() => {});
+    // Deleting the old picture while the TV is still changing over makes it flash one of its own.
+    await new Promise(resolve => setTimeout(resolve, 3_000));
 
     const previous = await readFile(LAST_FILE, "utf8").then(text => text.trim(), () => "");
     if (previous && previous !== contentId) {
@@ -52,6 +58,7 @@ export async function showOnFrame(ip, pngPath) {
     await writeFile(LAST_FILE, contentId);
 
     await new Promise(resolve => setTimeout(resolve, 1_500)); // let the last requests go out
+    return true;
   } finally {
     tv.close();
   }
@@ -59,12 +66,13 @@ export async function showOnFrame(ip, pngPath) {
 
 // send_image: the TV answers with a host, port and key to stream the file to, then image_added.
 async function upload(tv, picture) {
-  const type = "png";
+  const type = "jpg";
   const id = crypto.randomUUID();
   const now = new Date();
   const pad = n => String(n).padStart(2, "0");
   const ready = await artRequest(tv, {
     request: "send_image",
+    id, // the TV only stores the picture when this matches conn_info.id
     file_type: type,
     conn_info: { d2d_mode: "socket", connection_id: crypto.randomInt(2 ** 32), id },
     image_date: `${now.getFullYear()}:${pad(now.getMonth() + 1)}:${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`,
@@ -100,7 +108,7 @@ async function upload(tv, picture) {
 
 // Sends an art-app request; with waitEvent, resolves to the TV's answer of that kind.
 function artRequest(tv, data, waitEvent, timeout = 15_000) {
-  const id = crypto.randomUUID();
+  const id = data.id ?? crypto.randomUUID();
   const answer = waitEvent ? waitForArt(tv, waitEvent, id, timeout) : null;
   tv.send({
     method: "ms.channel.emit",
