@@ -43,18 +43,6 @@ module Frame
       }
     end
 
-    private
-
-    def local_hour(time)
-      local = time.in_time_zone(LightsConfig::TIME_ZONE)
-      local.hour + local.min / 60.0
-    end
-
-    # 0 is a new moon, 0.5 a full moon.
-    def moon_phase
-      (((@now - NEW_MOON) / 1.day) % LUNAR_MONTH / LUNAR_MONTH).round(3)
-    end
-
     # Nil when the weather service is down, so the picture still renders (without weather).
     def weather
       today = Rails.cache.fetch("weather:today", expires_in: WeatherController::CACHE_DURATION) do
@@ -71,6 +59,18 @@ module Frame
     rescue StandardError => error
       Rails.logger.warn("Frame: no weather (#{error.class}: #{error.message})")
       nil
+    end
+
+    private
+
+    def local_hour(time)
+      local = time.in_time_zone(LightsConfig::TIME_ZONE)
+      local.hour + local.min / 60.0
+    end
+
+    # 0 is a new moon, 0.5 a full moon.
+    def moon_phase
+      (((@now - NEW_MOON) / 1.day) % LUNAR_MONTH / LUNAR_MONTH).round(3)
     end
 
     # Minutes listened per day, split into GENRES plus the rest, for this month (or the last
