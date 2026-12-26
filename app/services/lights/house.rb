@@ -32,7 +32,11 @@ module Lights
 
     # Whether any light in the room is on right now, so a timed scene only changes a room in use.
     def lit?(room)
-      light_ids(room: room).any? { |id| ActiveModel::Type::Boolean.new.cast(@states.dig(id, "isTurnedOn")) }
+      any_on?(light_ids(room: room))
+    end
+
+    def any_on?(ids)
+      ids.any? { |id| ActiveModel::Type::Boolean.new.cast(@states.dig(id, "isTurnedOn")) }
     end
 
     # What a motion sensor last reported; unknown counts as empty.

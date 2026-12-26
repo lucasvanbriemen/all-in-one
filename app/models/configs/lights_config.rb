@@ -31,12 +31,17 @@ module LightsConfig
     "14-1" => { slug: "bedroom-1", name: "Bedroom light 1", room: "bedroom" },
     "15-1" => { slug: "bedroom-2", name: "Bedroom light 2", room: "bedroom" },
     "16-1" => { slug: "bedroom-3", name: "Bedroom light 3", room: "bedroom" },
+    "27-2" => { slug: "bedroom-motion", name: "Bedroom motion", room: "bedroom" },
     "2-1" => { slug: "living-room", name: "Living room lamp", room: "living-room" },
     "9-1" => { slug: "living-room-2", name: "Living room light", room: "living-room" },
     "22-1" => { slug: "tv-1", name: "TV lamp 1", room: "living-room" },
     "23-1" => { slug: "tv-2", name: "TV lamp 2", room: "living-room" },
+    # Two sensors cover the living room and dining table; the kitchen has its own (30-2).
+    "28-2" => { slug: "living-room-motion-1", name: "Living room motion 1", room: "living-room" },
+    "29-2" => { slug: "living-room-motion-2", name: "Living room motion 2", room: "living-room" },
     "8-1" => { slug: "dining-room", name: "Dining room lamp", room: "dining-room" },
     "24-1" => { slug: "kitchen", name: "Kitchen light", room: "kitchen" },
+    "30-2" => { slug: "kitchen-motion", name: "Kitchen motion", room: "kitchen" },
     "5-1" => { slug: "office-1", name: "Office light 1", room: "office" },
     "6-1" => { slug: "office-2", name: "Office light 2", room: "office" },
     "7-1" => { slug: "office-3", name: "Office light 3", room: "office" },
@@ -44,6 +49,7 @@ module LightsConfig
     "3-1" => { slug: "hallway-1", name: "Hallway light 1", room: "hallway" },
     "4-1" => { slug: "hallway-2", name: "Hallway light 2", room: "hallway" },
     "10-1" => { slug: "hallway-3", name: "Hallway light 3", room: "hallway" },
+    "26-2" => { slug: "hallway-motion", name: "Hallway motion", room: "hallway" },
     "17-1" => { slug: "bathroom-1", name: "Bathroom light 1", room: "bathroom" },
     "18-1" => { slug: "bathroom-2", name: "Bathroom light 2", room: "bathroom" },
     "19-1" => { slug: "bathroom-3", name: "Bathroom light 3", room: "bathroom" },
@@ -236,7 +242,8 @@ module LightsConfig
   # Rules that run by themselves. To pause one, comment it out.
   #
   # when:    the event that sets it off. Phone events come from iOS Shortcuts (POST /phone/events),
-  #          device events from the bridge: { device: "wc-door", attribute: "open", value: true },
+  #          device events from the bridge: { device: "wc-door", attribute: "open", value: true }
+  #          (device may be a list: any of them sets it off),
   #          a time of day: { at: "sunset" } or { at: "21:30" } (checked every minute, LightsClockJob).
   # only_if: everything else that has to be true at that moment.
   #          at_home: the last home_wifi event; between: local time (see MOODS), may run past midnight;
@@ -261,6 +268,10 @@ module LightsConfig
   # off_when_elsewhere: the quick way out, assuming one person at home. Motion in another room or a
   #          door there opening means you left: once this room's sensor is quiet too, its lights go off
   #          this long later. Movement here again cancels it. Off in guest mode (the Lights page).
+  # sensors: the motion sensors that together make up the rule's room for the two options above,
+  #          when that's more than the ones that set it off. Empty means all of them quiet.
+  LIVING_SPACE_SENSORS = %w[living-room-motion-1 living-room-motion-2 kitchen-motion].freeze
+
   AUTOMATIONS = [
     {
       name: "Leaving home",
@@ -343,6 +354,61 @@ module LightsConfig
       then: { scene: "Wind down" },
       off_when_empty: 45.minutes,
       off_when_elsewhere: 1.minute
+    },
+    {
+      # The open-plan living room, dining table and kitchen are one space with three sensors: being in
+      # the kitchen keeps the living room lit. Watching TV is very still, so the backstop is long, and
+      # a quick trip to the WC mid-movie doesn't cost the scene.
+      name: "Living room motion",
+      when: { device: %w[living-room-motion-1 living-room-motion-2], attribute: "occupied", value: true },
+      only_if: { between: [ "sunset", "22:30" ], lights_off: "living-room" },
+      then: { scene: "Golden hour" },
+      sensors: LIVING_SPACE_SENSORS,
+      off_when_empty: 1.hour,
+      off_when_elsewhere: 5.minutes
+    },
+    {
+      name: "Living room motion at night",
+      when: { device: %w[living-room-motion-1 living-room-motion-2], attribute: "occupied", value: true },
+      only_if: { between: [ "22:30", "sunrise" ], lights_off: "living-room" },
+      then: { scene: "Cozy" },
+      sensors: LIVING_SPACE_SENSORS,
+      off_when_empty: 1.hour,
+      off_when_elsewhere: 5.minutes
+    },
+    {
+      # A late snack lights only the kitchen; walking on into the living room brings up its scene.
+      name: "Kitchen motion",
+      when: { device: "kitchen-motion", attribute: "occupied", value: true },
+      only_if: { between: [ "sunset", "sunrise" ], lights_off: "kitchen" },
+      then: { lights: { room: "kitchen" }, on: true, mood: true },
+      sensors: LIVING_SPACE_SENSORS,
+      off_when_empty: 1.hour,
+      off_when_elsewhere: 5.minutes
+    },
+    {
+      # Never at night: rolling over in bed looks like walking in. No quiet timer either, since reading
+      # in bed is as still as sleeping; Bedtime (phone on the charger) turns it off.
+      name: "Bedroom motion",
+      when: { device: "bedroom-motion", attribute: "occupied", value: true },
+      only_if: { between: [ "sunset", "22:30" ], lights_off: "bedroom" },
+      then: { scene: "Unwind" },
+      off_when_elsewhere: 1.minute
+    },
+    {
+      # A hallway is for passing through: lit only when it's dark out, and off soon after it's quiet.
+      name: "Hallway motion",
+      when: { device: "hallway-motion", attribute: "occupied", value: true },
+      only_if: { between: [ "sunset", "22:30" ], lights_off: "hallway" },
+      then: { lights: { room: "hallway" }, on: true, mood: true },
+      off_when_empty: 2.minutes
+    },
+    {
+      name: "Hallway motion at night",
+      when: { device: "hallway-motion", attribute: "occupied", value: true },
+      only_if: { between: [ "22:30", "sunrise" ], lights_off: "hallway" },
+      then: { scene: "Night path" },
+      off_when_empty: 2.minutes
     },
     {
       name: "WC door",

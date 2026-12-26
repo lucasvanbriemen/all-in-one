@@ -185,6 +185,53 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     end
   end
 
+  test "hallway motion lights it in the evening, dims it at night and leaves it alone by day" do
+    %w[3-1 4-1 10-1].each { |id| report id, "white_light", "isTurnedOn", false }
+
+    assert_empty hallway_motion(at: local("12:00"))
+    assert_equal [ "Hallway motion" ], hallway_motion(at: local("19:00"))
+    assert_includes @calls, [ :change_many, [ "3-1", "4-1", "10-1" ], { on: true, brightness: 150, mireds: 420 } ]
+    assert_equal [ "Hallway motion at night" ], hallway_motion(at: local("02:00"))
+    assert_includes @calls, [ :change, "3-1", { on: true, mireds: 454, brightness: 10 } ]
+    assert_equal [ "Hallway motion at night" ], hallway_motion(at: local("08:00"))
+  end
+
+  test "a quiet hallway goes dark after two minutes" do
+    %w[3-1 4-1 10-1].each { |id| report id, "white_light", "isTurnedOn", true }
+
+    before = enqueued_jobs.size
+    freeze_time do
+      Lights::Automations.handle(source: :bridge, device_id: "26-2", attribute: "occupied", value: false, at: local("19:00"))
+      job = enqueued_jobs.drop(before).find { |j| j["arguments"][0] == "Hallway motion" }
+      assert_equal 2, ((Time.zone.parse(job["scheduled_at"]) - Time.current) / 60).round
+    end
+  end
+
+  test "the living space stays lit while any of its three sensors sees you" do
+    %w[9-1 8-1 24-1 22-1 23-1].each { |id| report id, "white_light", "isTurnedOn", true }
+    report "30-2", "motion_sensor", "occupied", true
+    report "28-2", "motion_sensor", "occupied", false
+
+    assert_nil living_off_in { Lights::Automations.handle(source: :bridge, device_id: "28-2", attribute: "occupied", value: false, at: local("20:00")) }
+
+    report "30-2", "motion_sensor", "occupied", false
+    assert_equal 60, living_off_in { Lights::Automations.handle(source: :bridge, device_id: "30-2", attribute: "occupied", value: false, at: local("20:01")) }
+  end
+
+  test "the bedroom lights up in the evening but never at night" do
+    %w[14-1 15-1 16-1].each { |id| report id, "white_light", "isTurnedOn", false }
+
+    assert_equal [ "Bedroom motion" ], Lights::Automations.handle(source: :bridge, device_id: "27-2", attribute: "occupied", value: true, at: local("20:00"))
+    assert_empty Lights::Automations.handle(source: :bridge, device_id: "27-2", attribute: "occupied", value: true, at: local("23:30"))
+  end
+
+  test "a late kitchen visit lights only the kitchen" do
+    report "24-1", "color_light", "isTurnedOn", false
+
+    assert_equal [ "Kitchen motion" ], Lights::Automations.handle(source: :bridge, device_id: "30-2", attribute: "occupied", value: true, at: local("23:30"))
+    assert_includes @calls, [ :change_many, [ "24-1" ], { on: true, brightness: 25, mireds: 454 } ]
+  end
+
   test "only events a rule listens for queue a job" do
     assert Lights::Automations.listens_for?(:phone, "charger")
     assert_not Lights::Automations.listens_for?(:phone, "carplay")
@@ -226,6 +273,15 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     end
   end
 
+  def living_off_in
+    before = enqueued_jobs.size
+    freeze_time do
+      yield
+      job = enqueued_jobs.drop(before).find { |j| j["arguments"][0] == "Living room motion" }
+      job && ((Time.zone.parse(job["scheduled_at"]) - Time.current) / 60).round
+    end
+  end
+
   # The test env caches nothing; "seen elsewhere" needs a real cache.
   def with_memory_cache
     original = Rails.cache
@@ -233,6 +289,10 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     yield
   ensure
     Rails.cache = original
+  end
+
+  def hallway_motion(at:)
+    Lights::Automations.handle(source: :bridge, device_id: "26-2", attribute: "occupied", value: true, at: at)
   end
 
   def motion(occupied, at:)

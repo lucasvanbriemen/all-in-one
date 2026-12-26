@@ -44,7 +44,7 @@ module Lights
     def run
       LightsConfig::AUTOMATIONS.each do |rule|
         track_visit(rule) if rule[:off_when_left]
-        track_motion(rule) if rule[:off_when_empty]
+        track_motion(rule) if rule[:off_when_empty] || rule[:off_when_elsewhere]
         track_elsewhere(rule) if rule[:off_when_elsewhere]
       rescue Bridge::Error => error
         Rails.logger.warn("[automations] #{rule[:name]} failed: #{error.message}")
@@ -68,7 +68,7 @@ module Lights
       elsif trigger[:at]
         @source == :clock && Clock.minute_of_day(@at) == Clock.minutes(trigger[:at], @at)
       elsif trigger[:device]
-        @source == :bridge && @device_id == House.id_for(trigger[:device]) &&
+        @source == :bridge && self.class.ids_for(trigger[:device]).include?(@device_id) &&
           @attribute == trigger[:attribute].to_s && same_value?(trigger[:value], @value)
       else
         false
@@ -160,16 +160,22 @@ module Lights
     # A room with a motion sensor: empty schedules the lights off, movement calls that off again.
     # This runs whether or not the rule's conditions hold, so a room you lit yourself also goes dark
     # once you've left it.
+    # With several sensors (rule[:sensors]), the room only counts as empty once all of them are quiet.
     def track_motion(rule)
-      return unless @source == :bridge && @device_id == House.id_for(rule[:when][:device]) && @attribute == "occupied"
+      sensors = self.class.sensor_ids(rule)
+      return unless @source == :bridge && sensors.include?(@device_id) && @attribute == "occupied"
 
       if same_value?(true, @value)
         cancel_off(rule)
         Rails.cache.delete(self.class.elsewhere_key(rule))
-      elsif (ids = rule_light_ids(rule)).any?
-        left = rule[:off_when_elsewhere] && !@house.guests? && Rails.cache.exist?(self.class.elsewhere_key(rule))
-        schedule_off(rule, ids, wait: left ? rule[:off_when_elsewhere] : rule[:off_when_empty])
+        return
       end
+      return if sensors.any? { |id| @house.occupied?(id) }
+
+      left = rule[:off_when_elsewhere] && !@house.guests? && Rails.cache.exist?(self.class.elsewhere_key(rule))
+      wait = left ? rule[:off_when_elsewhere] : rule[:off_when_empty]
+      ids = rule_light_ids(rule)
+      schedule_off(rule, ids, wait:) if wait && @house.any_on?(ids)
     end
 
     # Motion in another room, or a door there opening, means you've left this one (one person at home,
@@ -180,14 +186,21 @@ module Lights
       return unless @source == :bridge && %w[occupied open].include?(@attribute) && same_value?(true, @value)
       return if @house.guests?
 
-      sensor = House.id_for(rule[:when][:device])
+      sensors = self.class.sensor_ids(rule)
       room = LightsConfig::DEVICES.dig(@device_id, :room)
-      return if room.nil? || room == LightsConfig::DEVICES.dig(sensor, :room)
+      return if room.nil? || sensors.any? { |id| LightsConfig::DEVICES.dig(id, :room) == room }
 
       Rails.cache.write(self.class.elsewhere_key(rule), @at.iso8601, expires_in: ELSEWHERE_WINDOW)
+      # Only rooms that are lit: every sighting reaches every rule, and a dark room needs no commands.
       ids = rule_light_ids(rule)
-      schedule_off(rule, ids, wait: rule[:off_when_elsewhere]) if ids.any? && !@house.occupied?(sensor)
+      schedule_off(rule, ids, wait: rule[:off_when_elsewhere]) if @house.any_on?(ids) && sensors.none? { |id| @house.occupied?(id) }
     end
+
+    # Bridge ids for a slug or a list of slugs.
+    def self.ids_for(slugs) = Array(slugs).filter_map { |slug| House.id_for(slug) }
+
+    # The sensors that make up a rule's room: rule[:sensors], else the ones that set it off.
+    def self.sensor_ids(rule) = ids_for(rule[:sensors] || rule[:when][:device])
 
     # The lights a rule switches: its lights selector, or the lights in its scene.
     def rule_light_ids(rule)
