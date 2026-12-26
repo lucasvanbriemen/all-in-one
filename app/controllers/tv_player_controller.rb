@@ -11,7 +11,7 @@ class TvPlayerController < ApplicationController
 
   # The embed page. {imdbId} is replaced with the film's IMDb id, and {start} (optional) with the
   # resume position in seconds.
-  EMBED_URL = "https://vidsrc.mov/embed/movie/{imdbId}"
+  EMBED_URL = "https://example.com/embed/{imdbId}?autoplay=1&start=0"
 
   # Hosts whose frames are also served from here (subdomains included). The embed's own host is
   # always in; add the host of the frame the player sits in once the real embed is known.
