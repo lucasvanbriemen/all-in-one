@@ -10,15 +10,24 @@ var Omdb = (function () {
     var hit = Store.cached(cacheKey);
     if (hit) return Promise.resolve(hit);
 
+    var t0 = Date.now();
+    Log.info('omdb fetch', query);
     return fetch(BASE + '?apikey=' + encodeURIComponent(CONFIG.OMDB_API_KEY) + '&' + query)
-      .then(function (res) { return res.json(); })
+      .then(function (res) {
+        Log.info('omdb', res.status, query, (Date.now() - t0) + 'ms');
+        return res.json();
+      })
       .then(function (data) {
         if (data.Response === 'False') {
           api.lastError = data.Error || 'OMDb error';
+          Log.warn('omdb error', query, api.lastError);
           throw new Error(api.lastError);
         }
         Store.cache(cacheKey, data);
         return data;
+      }, function (err) {
+        Log.error('omdb failed', query, err);
+        throw err;
       });
   }
 

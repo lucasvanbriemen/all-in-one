@@ -5,6 +5,7 @@ var Store = (function () {
       var raw = localStorage.getItem(key);
       return raw ? JSON.parse(raw) : fallback;
     } catch (e) {
+      Log.warn('store: bad value for', key, e);
       return fallback;
     }
   }
@@ -12,7 +13,7 @@ var Store = (function () {
   function write(key, value) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
-    } catch (e) { /* storage full: not worth crashing over */ }
+    } catch (e) { Log.warn('store: could not write', key, e); } // storage full: not worth crashing over
   }
 
   return {

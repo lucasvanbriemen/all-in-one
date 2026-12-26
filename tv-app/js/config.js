@@ -25,5 +25,8 @@ var CONFIG = {
   ],
 
   // How long OMDb answers are kept on the TV before asking again.
-  CACHE_DAYS: 7
+  CACHE_DAYS: 7,
+
+  // Show the debug log panel on start. The red (A) button toggles it anyway.
+  DEBUG: false
 };

@@ -143,17 +143,23 @@
 
   function showSection(name, focusMain) {
     section = name;
+    Log.info('section', name);
+    var t0 = Date.now();
     var buttons = sidebar.querySelectorAll('[data-section]');
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].classList.toggle('selected', buttons[i].getAttribute('data-section') === name);
     }
     loading();
     sections[name]().then(function (html) {
-      if (section !== name) return; // switched away while loading
+      if (section !== name) { Log.info('section', name, 'loaded after switching away'); return; }
+      Log.info('section', name, 'rendered in', (Date.now() - t0) + 'ms');
       main.innerHTML = html;
       main.scrollTop = 0;
       if (name === 'search') wireSearch();
       if (focusMain) Nav.focusFirst('#main [data-focus]');
+    }).catch(function (err) {
+      Log.error('section', name, 'failed:', err);
+      if (section === name) main.innerHTML = message('Something went wrong: ' + err.message);
     });
   }
 
@@ -164,6 +170,7 @@
       var text = input.value.trim();
       if (!text) return;
       input.blur();
+      Log.info('search', text);
       results.innerHTML = '<div class="loading">Searching…</div>';
       Omdb.search(text).then(function (films) {
         results.innerHTML = films.length
@@ -171,6 +178,7 @@
           : message('No films found for \u201c' + text + '\u201d.');
         Nav.focusFirst('#search-results [data-focus]');
       }).catch(function (err) {
+        Log.error('search failed:', err);
         results.innerHTML = message('Search failed: ' + err.message);
       });
     };
@@ -180,6 +188,7 @@
   // ---------- detail ----------
 
   function openDetail(id) {
+    Log.info('detail open', id);
     stack.push({ type: 'detail', id: id, returnFocus: document.activeElement });
     renderDetail(id);
   }
@@ -219,7 +228,8 @@
           '</div>' +
         '</div>';
       Nav.focusFirst(focusSelector || '#overlay [data-play]');
-    }).catch(function () {
+    }).catch(function (err) {
+      Log.error('detail', id, 'failed:', err);
       overlay.innerHTML = '<div class="detail">' + message('Couldn\u2019t load this film.') + '</div>';
     });
   }
@@ -238,6 +248,7 @@
     var url = CONFIG.PLAYER_URL
       .replace('{imdbId}', encodeURIComponent(id))
       .replace('{start}', String(Math.floor(start || 0)));
+    Log.info('player open', id, 'start', Math.floor(start || 0), url);
     stack.push({ type: 'player', id: id, returnFocus: document.activeElement });
     document.body.classList.add('playing');
 
@@ -247,6 +258,7 @@
     frame.setAttribute('tabindex', '-1');
     frame.setAttribute('allow', 'autoplay; fullscreen; encrypted-media');
     frame.addEventListener('load', function () {
+      Log.info('player frame loaded');
       send({ type: 'init', imdbId: id, start: Math.floor(start || 0) });
       giveRemoteToPlayer();
     });
@@ -257,6 +269,7 @@
 
   function closePlayer() {
     if (!player) return;
+    Log.info('player close', player.id);
     clearTimeout(player.timer);
     player.frame.parentNode.removeChild(player.frame);
     player = null;
@@ -273,6 +286,7 @@
 
   function giveRemoteToPlayer() {
     if (!player) return;
+    Log.info('remote -> player for', HANDOFF_MS + 'ms');
     hint.classList.remove('show');
     player.frame.focus();
     clearTimeout(player.timer);
@@ -281,6 +295,7 @@
 
   function takeRemoteBack() {
     if (!player) return;
+    Log.info('remote -> app');
     focusSink.focus();
     hint.classList.add('show');
     clearTimeout(hintTimer);
@@ -295,6 +310,7 @@
   window.addEventListener('message', function (e) {
     if (!player || e.source !== player.frame.contentWindow) return;
     var msg = e.data || {};
+    if (msg.type !== 'progress') Log.info('from player:', msg);
     if (msg.type === 'progress' && typeof msg.position === 'number') {
       Store.saveProgress(player.id, msg.position, msg.duration || 0);
     }
@@ -305,6 +321,7 @@
 
   function back() {
     var top = stack.pop();
+    Log.info('back', top ? 'from ' + top.type : 'at section ' + section);
     if (!top) {
       if (section !== 'home') { showSection('home', true); return; }
       Nav.exit();
@@ -336,7 +353,7 @@
       var p = Store.progress(id);
       openPlayer(id, t.getAttribute('data-play') === 'resume' && p ? p.position : 0);
     } else if (t.hasAttribute('data-watchlist')) {
-      Store.toggleWatchlist(stack[stack.length - 1].id);
+      Log.info('watchlist', stack[stack.length - 1].id, Store.toggleWatchlist(stack[stack.length - 1].id) ? 'added' : 'removed');
       renderDetail(stack[stack.length - 1].id, '#overlay [data-watchlist]');
     }
   });

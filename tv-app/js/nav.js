@@ -8,7 +8,7 @@ var Nav = (function () {
     10252: 'playpause', 415: 'play', 19: 'pause', 413: 'stop',
     417: 'forward', 412: 'rewind'
   };
-  var MEDIA_KEYS = ['MediaPlayPause', 'MediaPlay', 'MediaPause', 'MediaStop', 'MediaFastForward', 'MediaRewind'];
+  var MEDIA_KEYS = ['MediaPlayPause', 'MediaPlay', 'MediaPause', 'MediaStop', 'MediaFastForward', 'MediaRewind', 'ColorF0Red'];
 
   var handlers = {};   // set by the app: back, media
   var root = document.body;
@@ -21,6 +21,16 @@ var Nav = (function () {
       if (r.width > 0 && r.height > 0) visible.push(all[i]);
     }
     return visible;
+  }
+
+  // A short name for an element, for the log.
+  function describe(el) {
+    if (!el || el === document.body) return 'none';
+    var attrs = ['data-section', 'data-open', 'data-play', 'data-watchlist'];
+    for (var i = 0; i < attrs.length; i++) {
+      if (el.hasAttribute && el.hasAttribute(attrs[i])) return attrs[i] + '=' + (el.getAttribute(attrs[i]) || 'on');
+    }
+    return el.tagName.toLowerCase() + (el.id ? '#' + el.id : el.className ? '.' + String(el.className).split(' ')[0] : '');
   }
 
   function current() {
@@ -77,11 +87,13 @@ var Nav = (function () {
     });
 
     if (best) focus(best);
+    else Log.info('nothing', dir, 'of', describe(from));
   }
 
   function onKey(e) {
     var action = KEYS[e.keyCode];
     if (!action) return;
+    Log.info('key', action, '(' + e.keyCode + ')', 'focus:', describe(document.activeElement));
 
     var typing = document.activeElement && document.activeElement.tagName === 'INPUT';
     if (typing && (action === 'left' || action === 'right')) return; // move the text cursor
@@ -117,7 +129,7 @@ var Nav = (function () {
   function registerKeys() {
     if (window.tizen && tizen.tvinputdevice) {
       MEDIA_KEYS.forEach(function (k) {
-        try { tizen.tvinputdevice.registerKey(k); } catch (e) { /* not on this model */ }
+        try { tizen.tvinputdevice.registerKey(k); } catch (e) { Log.warn('key not registered:', k); }
       });
     }
   }
@@ -129,9 +141,11 @@ var Nav = (function () {
       document.addEventListener('keydown', onKey);
     },
     setRoot: function (el) { root = el; },
+    describe: describe,
     focus: focus,
     focusFirst: function (selector) {
       var el = selector ? root.querySelector(selector) : null;
+      if (selector && !el) Log.warn('focusFirst: no match for', selector);
       focus(el || focusables()[0]);
     },
     exit: function () {

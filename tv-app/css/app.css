@@ -260,3 +260,26 @@ body.playing #overlay { display: none; }
 body:not(.playing) #player-hint { display: none; }
 
 #focus-sink { position: fixed; top: -100px; left: 0; width: 1px; height: 1px; }
+
+/* ---------- debug log (js/log.js) ---------- */
+#debug-log {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  width: 860px;
+  max-height: 1032px;
+  overflow: hidden;
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.82);
+  color: var(--on-surface-variant);
+  font: 18px/1.4 Menlo, "DejaVu Sans Mono", monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+  pointer-events: none;
+}
+#debug-log span { color: var(--outline); }
+#debug-log .log-warn { color: #f5d37a; }
+#debug-log .log-error { color: #ff9a8f; }
