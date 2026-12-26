@@ -74,6 +74,9 @@ Rails.application.routes.draw do
 
   get "/frame", to: "frame#show", as: :frame
 
+  get "/tv/player/frame", to: "tv_player#frame", as: :tv_player_frame
+  get "/tv/player/:imdb_id", to: "tv_player#show", as: :tv_player, constraints: { imdb_id: /tt\d+/ }
+
   get "/privacy", to: "account#privacy", as: :privacy
 
   get "meta_data", to: "account#show"

@@ -1,0 +1,7 @@
+*.wgt
+.buildResult/
+.sign/
+author-signature.xml
+signature1.xml
+.project
+.tproject
