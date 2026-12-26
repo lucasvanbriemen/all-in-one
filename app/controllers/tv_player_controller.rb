@@ -78,9 +78,28 @@ class TvPlayerController < ApplicationController
     uri = URI(params.require(:url))
     return head :forbidden unless uri.is_a?(URI::HTTP) && proxy_host?(uri.host)
 
+    # Reject broken / empty movie paths (e.g. /embed/movie//)
+    if uri.path.match?(%r{/embed/movie/*$}i) || uri.path.match?(%r{/embed/movie/+/?$}i)
+      return render plain: "Invalid player frame", status: :bad_request
+    end
+
     serve_single(uri)
   rescue URI::InvalidURIError
     head :bad_request
+  end
+
+  def inject(html, uri)
+    # IMPORTANT: base must be origin only, not the full movie URL
+    base = "#{uri.scheme}://#{uri.host}/"
+    tags = %(<base href="#{ERB::Util.html_escape(base)}"><script>#{press_script}</script>).b
+
+    if html.match?(/<head[^>]*>/i)
+      html.sub(/<head[^>]*>/i) { |head| head + tags }
+    elsif html.match?(/<html[^>]*>/i)
+      html.sub(/<html[^>]*>/i) { |tag| tag + "<head>".b + tags + "</head>".b }
+    else
+      tags + html
+    end
   end
 
   private
