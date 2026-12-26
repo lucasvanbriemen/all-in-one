@@ -40,6 +40,7 @@ module LightsConfig
     "5-1" => { slug: "office-1", name: "Office light 1", room: "office" },
     "6-1" => { slug: "office-2", name: "Office light 2", room: "office" },
     "7-1" => { slug: "office-3", name: "Office light 3", room: "office" },
+    "25-1" => { slug: "office-motion", name: "Office motion", room: "office" },
     "3-1" => { slug: "hallway-1", name: "Hallway light 1", room: "hallway" },
     "4-1" => { slug: "hallway-2", name: "Hallway light 2", room: "hallway" },
     "10-1" => { slug: "hallway-3", name: "Hallway light 3", room: "hallway" },
@@ -239,7 +240,8 @@ module LightsConfig
   #          a time of day: { at: "sunset" } or { at: "21:30" } (checked every minute, LightsClockJob).
   # only_if: everything else that has to be true at that moment.
   #          at_home: the last home_wifi event; between: local time (see MOODS), may run past midnight;
-  #          lights_on: a room where at least one light is on, so timed scenes leave empty rooms dark.
+  #          lights_on: a room where at least one light is on, so timed scenes leave empty rooms dark;
+  #          lights_off: a room that's completely dark, so motion never overrides a scene you picked.
   # then:    scene: a SCENES name;
   #          lights: :all, a room ({ room: "bedroom" }) or a list of slugs, plus on/brightness/hex/mireds,
   #          or mood: true for the time of day's brightness and warmth (MOODS);
@@ -251,6 +253,9 @@ module LightsConfig
   #          at least shortest_visit after the one that started the visit means they left, and the
   #          lights go off `after` later. A door left open for left_open means nobody's inside:
   #          lights off, and the next close starts a new visit. off_after stays as the backstop.
+  # off_when_empty: for a rule set off by a motion sensor (attribute "occupied"). Once the sensor
+  #          reports the room empty, its lights (or its scene's) go off this long later; new motion
+  #          before then keeps them on, even when the rule itself doesn't run (lights_off).
   AUTOMATIONS = [
     {
       name: "Leaving home",
@@ -315,6 +320,21 @@ module LightsConfig
       when: { phone: "charger", value: false },
       only_if: { at_home: true, between: [ "05:00", "12:00" ] },
       then: { pc: :wake }
+    },
+    {
+      # Walking into a dark office lights it for the time of day; empty for 10 minutes, it goes dark.
+      name: "Office motion",
+      when: { device: "office-motion", attribute: "occupied", value: true },
+      only_if: { between: [ "07:00", "19:00" ], lights_off: "office" },
+      then: { scene: "Focus" },
+      off_when_empty: 10.minutes
+    },
+    {
+      name: "Office motion in the evening",
+      when: { device: "office-motion", attribute: "occupied", value: true },
+      only_if: { between: [ "19:00", "07:00" ], lights_off: "office" },
+      then: { scene: "Wind down" },
+      off_when_empty: 10.minutes
     },
     {
       name: "WC door",

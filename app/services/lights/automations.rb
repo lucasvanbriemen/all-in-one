@@ -39,6 +39,7 @@ module Lights
     def run
       LightsConfig::AUTOMATIONS.each do |rule|
         track_visit(rule) if rule[:off_when_left]
+        track_motion(rule) if rule[:off_when_empty]
       rescue Bridge::Error => error
         Rails.logger.warn("[automations] #{rule[:name]} failed: #{error.message}")
       end
@@ -72,6 +73,7 @@ module Lights
       return false if conditions.key?(:at_home) && @house.at_home? != conditions[:at_home]
       return false if conditions[:between] && !Clock.within?(*conditions[:between], @at)
       return false if conditions[:lights_on] && !@house.lit?(conditions[:lights_on])
+      return false if conditions[:lights_off] && @house.lit?(conditions[:lights_off])
 
       true
     end
@@ -148,14 +150,40 @@ module Lights
       end
     end
 
+    # A room with a motion sensor: empty schedules the lights off, movement calls that off again.
+    # This runs whether or not the rule's conditions hold, so a room you lit yourself also goes dark
+    # once you've left it.
+    def track_motion(rule)
+      return unless @source == :bridge && @device_id == House.id_for(rule[:when][:device]) && @attribute == "occupied"
+
+      if same_value?(true, @value)
+        cancel_off(rule)
+      elsif (ids = rule_light_ids(rule)).any?
+        schedule_off(rule, ids, wait: rule[:off_when_empty])
+      end
+    end
+
+    # The lights a rule switches: its lights selector, or the lights in its scene.
+    def rule_light_ids(rule)
+      action = rule[:then]
+      return @house.light_ids(action[:lights]) if action[:lights]
+
+      scene = action[:scene] && Scenes.find(action[:scene])
+      scene ? @house.light_ids(scene[:devices].keys) : []
+    end
+
     def self.visit_key(rule) = "automations/#{rule[:name]}/visit_started"
     def self.door_open_key(rule) = "automations/#{rule[:name]}/door_opened"
 
     # Every run bumps a counter. The job only switches off if no later run bumped it
     # again, so a door that keeps moving keeps the lights on.
     def schedule_off(rule, ids, wait: rule[:off_after])
-      version = Rails.cache.increment("automations/#{rule[:name]}", 1, expires_in: 1.day)
-      LightsAutomationOffJob.set(wait:).perform_later(rule[:name], version, ids)
+      LightsAutomationOffJob.set(wait:).perform_later(rule[:name], cancel_off(rule), ids)
+    end
+
+    # Makes any switch-off that's still waiting for this rule do nothing. Returns the new version.
+    def cancel_off(rule)
+      Rails.cache.increment("automations/#{rule[:name]}", 1, expires_in: 1.day)
     end
   end
 end

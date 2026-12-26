@@ -1,4 +1,4 @@
-import { OnOff, LevelControl, ColorControl, BooleanState, Thermostat } from "@matter/main/clusters";
+import { OnOff, LevelControl, ColorControl, BooleanState, OccupancySensing, Thermostat } from "@matter/main/clusters";
 import { colorUtils } from "./colors.js";
 
 // Fades send many in-between values, so these are only reported once they've been stable for a moment.
@@ -25,6 +25,7 @@ export class Device {
     this.level = endpoint.getClusterClient(LevelControl.Complete);
     this.color = endpoint.getClusterClient(ColorControl.Complete);
     this.contact = endpoint.getClusterClient(BooleanState.Complete);
+    this.motion = endpoint.getClusterClient(OccupancySensing.Complete);
     this.thermostat = endpoint.getClusterClient(Thermostat.Complete);
     this.type = this.detectType();
     this.state = {};
@@ -33,7 +34,7 @@ export class Device {
   }
 
   async trackState() {
-    const { onOff, level, color, contact, thermostat, state } = this;
+    const { onOff, level, color, contact, motion, thermostat, state } = this;
 
     if (this.type === "thermostat") {
       // Matter sends temperatures in hundredths of a degree.
@@ -76,6 +77,12 @@ export class Device {
     if (contact) {
       state.open = !(await contact.getStateValueAttribute());
       contact.addStateValueAttributeListener(closed => this.update("open", !closed));
+    }
+
+    // The sensor stays "occupied" while it keeps seeing movement, then flips back after its own hold time.
+    if (motion) {
+      state.occupied = (await motion.getOccupancyAttribute()).occupied;
+      motion.addOccupancyAttributeListener(occupancy => this.update("occupied", occupancy.occupied));
     }
   }
 
@@ -162,6 +169,7 @@ export class Device {
     if (this.color?.supportedFeatures.colorTemperature) return "white_light";
     if (this.level) return "dimmable_light";
     if (this.contact) return "contact_sensor";
+    if (this.motion) return "motion_sensor";
     if (this.onOff) return "plug";
   }
 }

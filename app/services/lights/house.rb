@@ -83,7 +83,8 @@ module Lights
           brightness: state["brightness"],
           hex: state["currentHex"],
           mireds: state["mireds"],
-          open: state["open"]
+          open: state["open"],
+          occupied: state["occupied"]
         }.compact
       }
     end
