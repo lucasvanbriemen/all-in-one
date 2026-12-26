@@ -39,6 +39,13 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     assert_includes @calls, [ :change, THERMOSTAT_ID, { setpoint: LightsConfig::HEATING[:away], mode: "heat" } ]
   end
 
+  test "leaving home switches guest mode off" do
+    report "house", "house", "guests", true
+
+    phone_event("home_wifi", false, at: local("12:00"))
+    assert_not Lights::House.new.guests?
+  end
+
   test "coming home in daylight turns the heating back up and leaves the lights alone" do
     assert_equal [ "Coming home" ], phone_event("home_wifi", true, at: local("15:00"))
     assert_equal [ [ :change, THERMOSTAT_ID, { setpoint: LightsConfig::HEATING[:home], mode: "heat" } ] ], @calls

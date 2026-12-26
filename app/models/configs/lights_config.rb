@@ -245,6 +245,7 @@ module LightsConfig
   # then:    scene: a SCENES name;
   #          lights: :all, a room ({ room: "bedroom" }) or a list of slugs, plus on/brightness/hex/mireds,
   #          or mood: true for the time of day's brightness and warmth (MOODS);
+  #          guests: false switches guest mode off (true would switch it on);
   #          heating: a HEATING preset; greet: true has Jarvis welcome you home with a summary (AiConfig);
   #          pc: the Jarvis PC (Assistant::Pc): :sleep, :night (stays asleep until morning), :welcome
   #          (wake, unless it's night) or :wake.
@@ -264,7 +265,7 @@ module LightsConfig
     {
       name: "Leaving home",
       when: { phone: "home_wifi", value: false },
-      then: { lights: :all, on: false, heating: :away, pc: :sleep }
+      then: { lights: :all, on: false, heating: :away, pc: :sleep, guests: false }
     },
     {
       name: "Coming home",

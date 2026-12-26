@@ -99,6 +99,7 @@ module Lights
       Assistant::Announcer.greet_later if action[:greet]
       Assistant::Pc.automate(action[:pc]) if action[:pc]
       Scenes.apply(action[:scene]) if action[:scene]
+      House.set_guests(action[:guests]) if action.key?(:guests) && @house.guests? != action[:guests]
 
       if action[:lights]
         ids = @house.light_ids(action[:lights])
@@ -113,7 +114,7 @@ module Lights
 
     # mood: true takes brightness and colour from the time of day (LightsConfig::MOODS).
     def light_change(action)
-      change = action.except(:lights, :heating, :greet, :pc, :scene, :mood)
+      change = action.except(:lights, :heating, :greet, :pc, :scene, :mood, :guests)
       change = Clock.mood(@at).slice(:brightness, :mireds).merge(change) if action[:mood]
       change
     end
