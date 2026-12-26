@@ -40,7 +40,7 @@ module LightsConfig
     "5-1" => { slug: "office-1", name: "Office light 1", room: "office" },
     "6-1" => { slug: "office-2", name: "Office light 2", room: "office" },
     "7-1" => { slug: "office-3", name: "Office light 3", room: "office" },
-    "25-1" => { slug: "office-motion", name: "Office motion", room: "office" },
+    "25-2" => { slug: "office-motion", name: "Office motion", room: "office" },
     "3-1" => { slug: "hallway-1", name: "Hallway light 1", room: "hallway" },
     "4-1" => { slug: "hallway-2", name: "Hallway light 2", room: "hallway" },
     "10-1" => { slug: "hallway-3", name: "Hallway light 3", room: "hallway" },

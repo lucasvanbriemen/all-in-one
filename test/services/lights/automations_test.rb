@@ -171,7 +171,7 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
   end
 
   def motion(occupied, at:)
-    Lights::Automations.handle(source: :bridge, device_id: "25-1", attribute: "occupied", value: occupied, at: at)
+    Lights::Automations.handle(source: :bridge, device_id: "25-2", attribute: "occupied", value: occupied, at: at)
   end
 
   def phone_event(attribute, value, at:)
