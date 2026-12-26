@@ -98,7 +98,7 @@ module Lights
       # First, so a bridge that's down doesn't cost the greeting.
       Assistant::Announcer.greet_later if action[:greet]
       Assistant::Pc.automate(action[:pc]) if action[:pc]
-      Scenes.apply(action[:scene]) if action[:scene]
+      Scenes.apply(action[:scene], except: action[:except]) if action[:scene]
       House.set_guests(action[:guests]) if action.key?(:guests) && @house.guests? != action[:guests]
 
       if action[:lights]
@@ -114,7 +114,7 @@ module Lights
 
     # mood: true takes brightness and colour from the time of day (LightsConfig::MOODS).
     def light_change(action)
-      change = action.except(:lights, :heating, :greet, :pc, :scene, :mood, :guests)
+      change = action.except(:lights, :heating, :greet, :pc, :scene, :except, :mood, :guests)
       change = Clock.mood(@at).slice(:brightness, :mireds).merge(change) if action[:mood]
       change
     end
@@ -208,7 +208,7 @@ module Lights
       return @house.light_ids(action[:lights]) if action[:lights]
 
       scene = action[:scene] && Scenes.find(action[:scene])
-      scene ? @house.light_ids(scene[:devices].keys) : []
+      scene ? @house.light_ids(scene[:devices].keys - Array(action[:except])) : []
     end
 
     def self.visit_key(rule) = "automations/#{rule[:name]}/visit_started"

@@ -207,15 +207,37 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     end
   end
 
-  test "the living space stays lit while any of its three sensors sees you" do
-    %w[9-1 8-1 24-1 22-1 23-1].each { |id| report id, "white_light", "isTurnedOn", true }
-    report "30-2", "motion_sensor", "occupied", true
+  test "the living room stays lit while either of its sensors sees you, and leaves the kitchen alone" do
+    %w[9-1 8-1 22-1 23-1].each { |id| report id, "white_light", "isTurnedOn", true }
+    report "29-2", "motion_sensor", "occupied", true
     report "28-2", "motion_sensor", "occupied", false
 
     assert_nil living_off_in { Lights::Automations.handle(source: :bridge, device_id: "28-2", attribute: "occupied", value: false, at: local("20:00")) }
 
-    report "30-2", "motion_sensor", "occupied", false
-    assert_equal 60, living_off_in { Lights::Automations.handle(source: :bridge, device_id: "30-2", attribute: "occupied", value: false, at: local("20:01")) }
+    report "29-2", "motion_sensor", "occupied", false
+    assert_equal 60, living_off_in { Lights::Automations.handle(source: :bridge, device_id: "29-2", attribute: "occupied", value: false, at: local("20:01")) }
+  end
+
+  test "walking into the dark living room sets golden hour without the kitchen" do
+    %w[9-1 22-1 23-1 8-1 24-1].each { |id| report id, "white_light", "isTurnedOn", false }
+
+    assert_equal [ "Living room motion" ], Lights::Automations.handle(source: :bridge, device_id: "28-2", attribute: "occupied", value: true, at: local("18:00"))
+    assert_includes @calls, [ :change, "8-1", { on: true, hex: "#FFB067", brightness: 170 } ]
+    assert_not @calls.any? { |call| call[1] == "24-1" }
+  end
+
+  test "being in the living room turns the kitchen off a minute after it's quiet" do
+    with_memory_cache do
+      report "24-1", "color_light", "isTurnedOn", true
+      report "30-2", "motion_sensor", "occupied", false
+
+      before = enqueued_jobs.size
+      freeze_time do
+        Lights::Automations.handle(source: :bridge, device_id: "28-2", attribute: "occupied", value: true, at: local("20:00"))
+        job = enqueued_jobs.drop(before).find { |j| j["arguments"][0] == "Kitchen motion" }
+        assert_equal 1, ((Time.zone.parse(job["scheduled_at"]) - Time.current) / 60).round
+      end
+    end
   end
 
   test "the bedroom lights up in the evening but never at night" do

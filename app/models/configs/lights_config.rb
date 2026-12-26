@@ -249,7 +249,7 @@ module LightsConfig
   #          at_home: the last home_wifi event; between: local time (see MOODS), may run past midnight;
   #          lights_on: a room where at least one light is on, so timed scenes leave empty rooms dark;
   #          lights_off: a room that's completely dark, so motion never overrides a scene you picked.
-  # then:    scene: a SCENES name;
+  # then:    scene: a SCENES name (except: slugs it leaves alone);
   #          lights: :all, a room ({ room: "bedroom" }) or a list of slugs, plus on/brightness/hex/mireds,
   #          or mood: true for the time of day's brightness and warmth (MOODS);
   #          guests: false switches guest mode off (true would switch it on);
@@ -270,8 +270,6 @@ module LightsConfig
   #          this long later. Movement here again cancels it. Off in guest mode (the Lights page).
   # sensors: the motion sensors that together make up the rule's room for the two options above,
   #          when that's more than the ones that set it off. Empty means all of them quiet.
-  LIVING_SPACE_SENSORS = %w[living-room-motion-1 living-room-motion-2 kitchen-motion].freeze
-
   AUTOMATIONS = [
     {
       name: "Leaving home",
@@ -356,14 +354,13 @@ module LightsConfig
       off_when_elsewhere: 1.minute
     },
     {
-      # The open-plan living room, dining table and kitchen are one space with three sensors: being in
-      # the kitchen keeps the living room lit. Watching TV is very still, so the backstop is long, and
-      # a quick trip to the WC mid-movie doesn't cost the scene.
+      # Two sensors cover the living room and dining table; it's empty once both are quiet. The kitchen
+      # is its own room, so its light is left to the kitchen rule. Watching TV is very still, so the
+      # backstop is long, and a quick trip to the WC mid-movie doesn't cost the scene.
       name: "Living room motion",
       when: { device: %w[living-room-motion-1 living-room-motion-2], attribute: "occupied", value: true },
       only_if: { between: [ "sunset", "22:30" ], lights_off: "living-room" },
-      then: { scene: "Golden hour" },
-      sensors: LIVING_SPACE_SENSORS,
+      then: { scene: "Golden hour", except: %w[kitchen] },
       off_when_empty: 1.hour,
       off_when_elsewhere: 5.minutes
     },
@@ -371,20 +368,19 @@ module LightsConfig
       name: "Living room motion at night",
       when: { device: %w[living-room-motion-1 living-room-motion-2], attribute: "occupied", value: true },
       only_if: { between: [ "22:30", "sunrise" ], lights_off: "living-room" },
-      then: { scene: "Cozy" },
-      sensors: LIVING_SPACE_SENSORS,
+      then: { scene: "Cozy", except: %w[kitchen] },
       off_when_empty: 1.hour,
       off_when_elsewhere: 5.minutes
     },
     {
-      # A late snack lights only the kitchen; walking on into the living room brings up its scene.
+      # Its own room: on when you walk in after dark, off a minute after you show up anywhere else
+      # (the living room too), also when a living room scene picked in the app lit it.
       name: "Kitchen motion",
       when: { device: "kitchen-motion", attribute: "occupied", value: true },
       only_if: { between: [ "sunset", "sunrise" ], lights_off: "kitchen" },
       then: { lights: { room: "kitchen" }, on: true, mood: true },
-      sensors: LIVING_SPACE_SENSORS,
-      off_when_empty: 1.hour,
-      off_when_elsewhere: 5.minutes
+      off_when_empty: 15.minutes,
+      off_when_elsewhere: 1.minute
     },
     {
       # Never at night: rolling over in bed looks like walking in. No quiet timer either, since reading

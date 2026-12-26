@@ -6,11 +6,11 @@ module Lights
 
     def find(name) = LightsConfig::SCENES.find { |scene| scene[:name] == name.to_s }
 
-    # False for an unknown name.
-    def apply(name)
+    # False for an unknown name. except: slugs to leave alone (a rule that only covers part of the scene).
+    def apply(name, except: [])
       scene = find(name) or return false
 
-      scene[:devices].each do |slug, change|
+      scene[:devices].except(*Array(except)).each do |slug, change|
         id = House.id_for(slug)
         Bridge.change(id, { on: true }.merge(change)) if id
       end
