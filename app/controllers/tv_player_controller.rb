@@ -1,6 +1,3 @@
-require "net/http"
-require "json"
-
 class TvPlayerController < ApplicationController
   skip_before_action :require_login
 
