@@ -1,6 +1,6 @@
-// Puts the app's /frame picture on the Samsung Frame TV every 5 minutes: fetch the page with the
-// frame secret, screenshot it at 3840×2160 with headless Chromium, and upload it to the TV's art mode.
-// Off unless FRAME_TV_IP and FRAME_SECRET are set (in matter-connector/.env on the Pi).
+// Puts the app's /frame picture on the Samsung Frame TV every 5 minutes: fetch the page,
+// screenshot it at 3840×2160 with headless Chromium, and upload it to the TV's art mode.
+// Off unless FRAME_TV_IP is set (in matter-connector/.env on the Pi).
 //
 //   node frame.js --render   only writes the picture (prints its path), no TV needed
 //   node frame.js            one full update, then exits
@@ -32,13 +32,11 @@ const CHROMIUM = [
 // Fetches the page and screenshots it; resolves to the PNG's path.
 export async function renderFrame() {
   const response = await fetch(PAGE_URL, {
-    headers: { "X-Frame-Secret": process.env.FRAME_SECRET ?? "" },
     redirect: "manual",
     signal: AbortSignal.timeout(30_000),
   });
   if (response.status !== 200) {
-    const hint = response.status === 302 ? " (the app sent it to the login page: is FRAME_SECRET the same on both sides?)" : "";
-    throw new Error(`${PAGE_URL} answered ${response.status}${hint}`);
+    throw new Error(`${PAGE_URL} answered ${response.status}`);
   }
 
   await mkdir(WORK_DIR, { recursive: true });
@@ -63,8 +61,8 @@ export async function renderFrame() {
 
 export function startFrame() {
   const ip = process.env.FRAME_TV_IP;
-  if (!ip || !process.env.FRAME_SECRET) {
-    console.log("Frame: off (set FRAME_TV_IP and FRAME_SECRET in matter-connector/.env to turn it on)");
+  if (!ip) {
+    console.log("Frame: off (set FRAME_TV_IP in matter-connector/.env to turn it on)");
     return;
   }
 
