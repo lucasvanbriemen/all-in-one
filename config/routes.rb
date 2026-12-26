@@ -72,6 +72,8 @@ Rails.application.routes.draw do
   get "/seasonal/state", to: "seasonal#state", as: :seasonal_state
   post "/seasonal/state", to: "seasonal#update_state", as: :update_seasonal_state
 
+  get "/frame", to: "frame#show", as: :frame
+
   get "/privacy", to: "account#privacy", as: :privacy
 
   get "meta_data", to: "account#show"

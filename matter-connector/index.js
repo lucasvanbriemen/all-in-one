@@ -3,6 +3,7 @@ import http from "node:http";
 import { devices, disconnect, nodeStates, pair } from "./devices.js"
 import { UnsupportedChange } from "./device.js"
 import { isMac, wake } from "./wake.js"
+import { startFrame } from "./frame.js"
 
 const PORT = 4003;
 
@@ -52,6 +53,9 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}/`);
 });
+
+// The Frame TV picture, every 5 minutes (off until configured, see frame.js).
+startFrame();
 
 process.on("SIGINT", async () => {
   await disconnect();

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    #frame { width: 1920px; height: 1080px; position: relative; overflow: hidden; transform-origin: 0 0;
+             font-family: Inter, system-ui, sans-serif; color: #fff; }
+    #frame > * { position: absolute; }
+    .layer { inset: 0; }
+    .round { border-radius: 50%; transform: translate(-50%, -50%); }
+    .clock { left: 104px; top: 92px; }
+    .clock p { margin: 0; }
+    .time { font-size: 168px; font-weight: 300; line-height: 1; letter-spacing: -4px; }
+    .date { margin-top: 14px !important; font-size: 34px; opacity: 0.85; }
+    .caption { right: 104px; top: 104px; margin: 0; width: 460px; text-align: right; font-size: 22px; line-height: 1.5; opacity: 0.75; }
+    .cards { left: 104px; right: 104px; bottom: 96px; display: grid; grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .card { padding: 34px 36px; border-radius: 32px; border: 1.5px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(30px) saturate(140%); -webkit-backdrop-filter: blur(30px) saturate(140%);
+            display: flex; flex-direction: column; }
+    .card p { margin: 0; }
+    .label, .note { font-size: 24px; opacity: 0.8; }
+    .note { margin-top: auto !important; padding-top: 14px; }
+    .big { font-size: 76px; font-weight: 300; line-height: 1; margin-top: 14px; }
+    .outside { flex-direction: row; align-items: baseline; gap: 22px; margin-top: 6px; display: flex; }
+    .outside .big { font-size: 112px; margin: 0; }
+    .outside span:last-child { font-size: 34px; }
+    .bar { height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.22); margin-top: auto; }
+    .bar div { height: 100%; border-radius: 5px; background: #fff; }
+    .card .small { font-size: 22px; opacity: 0.8; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div id="frame"></div>
+  <script type="application/json" id="scene"><%= raw json_escape(@scene.to_json) %></script>
+  <script>
+  {
+    const S = JSON.parse(document.getElementById("scene").textContent);
+    const hour = S.hour, doy = S.day_of_year, phase = S.moon;
+    const weather = S.weather ? S.weather.kind : "clear";
+
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const mix = (a, b, t) => {
+      const A = hex(a), B = hex(b);
+      return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * clamp(t, 0, 1)).toString(16).padStart(2, "0")).join("");
+    };
+    const hash = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
+    const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const fmt = (t) => { const m = Math.round(t * 60); return String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+
+    // The sun: sunrise and sunset from the server (Lights::Sun), its height from the date and time.
+    const rad = Math.PI / 180, lat = S.latitude;
+    const rise = S.sunrise, set = S.sunset, noon = (rise + set) / 2;
+    const decl = -23.44 * Math.cos((2 * Math.PI / 365) * (doy + 10));
+    const peak = 90 - lat + decl;
+    const elev = Math.asin(Math.sin(lat * rad) * Math.sin(decl * rad) + Math.cos(lat * rad) * Math.cos(decl * rad) * Math.cos(15 * (hour - noon) * rad)) / rad;
+    const summer = clamp((peak - 14.6) / (61.3 - 14.6), 0, 1);
+
+    // Sky colours by the sun's height, greyed by cloud.
+    const keys = [
+      [-18, "#060a17", "#10182f"], [-8, "#121a3c", "#36386a"], [-3, "#27397a", "#cf7c6c"],
+      [1, "#4a6dad", "#f0a676"], [6, "#5a8ecf", "#f0d0ad"],
+      [15, mix("#5b8fcc", "#2f7ee6", summer), mix("#cfe0ef", "#bfe0fa", summer)],
+      [40, mix("#5b8fcc", "#1f6fe0", summer), mix("#cfe0ef", "#b6dcfb", summer)]
+    ];
+    let top = keys[0][1], hor = keys[0][2];
+    for (let i = 0; i < keys.length - 1; i++) {
+      const [e1, t1, h1] = keys[i], [e2, t2, h2] = keys[i + 1];
+      if (elev >= e1) { const t = (elev - e1) / (e2 - e1); top = mix(t1, t2, t); hor = mix(h1, h2, t); }
+    }
+    const dark = clamp((2 - elev) / 14, 0, 1);
+    if (weather !== "clear") {
+      const grey = mix("#8a939e", "#1a1e27", dark);
+      const amt = weather === "rain" ? 0.72 : 0.55;
+      top = mix(top, mix(grey, "#000000", weather === "rain" ? 0.25 : 0), amt);
+      hor = mix(hor, grey, amt);
+    }
+    const bright = elev > 4 && weather === "clear";
+    const ink = bright ? "#122033" : "#ffffff";
+    const night = (c, extra = 0) => mix(c, "#0a0e16", clamp(dark * 0.82 + extra, 0, 1));
+
+    const sunT = clamp((hour - rise) / (set - rise), -0.08, 1.08);
+    const sunX = 140 + sunT * 1640, sunY = 700 - elev * 9.5;
+    const showSun = elev > 0 && weather !== "rain" && weather !== "snow";
+    const glowAmt = clamp(1 - Math.abs(elev) / 10, 0, 1) * (weather === "clear" ? 0.55 : 0.2);
+
+    const nightLen = 24 - (set - rise);
+    const nightT = ((hour - set + 24) % 24) / nightLen;
+    const showMoon = elev < -4 && (weather === "clear" || weather === "cloudy");
+    const moonVisible = showMoon && phase > 0.06 && phase < 0.94;
+    const moonX = 200 + nightT * 1520, moonY = 700 - Math.sin(Math.PI * clamp(nightT, 0, 1)) * 480;
+    const lit = 1 - Math.abs(phase - 0.5) * 2;
+
+    const starVis = (weather === "clear" ? 1 : weather === "cloudy" ? 0.25 : 0) * clamp((dark - 0.5) * 2, 0, 1);
+
+    let html = `<div class="layer" style="background: linear-gradient(180deg, ${top} 0%, ${mix(top, hor, 0.5)} 55%, ${hor} 100%)"></div>`;
+    if (starVis > 0) for (let i = 0; i < 90; i++) {
+      const r = 1.5 + hash(i, 3) * 2.5;
+      html += `<div style="left:${(hash(i, 1) * 1920).toFixed(0)}px;top:${(hash(i, 2) * 700).toFixed(0)}px;width:${r}px;height:${r}px;border-radius:50%;background:#fff;opacity:${((0.3 + hash(i, 4) * 0.7) * starVis).toFixed(2)}"></div>`;
+    }
+    html += `<div class="round" style="left:${sunX.toFixed(0)}px;top:760px;width:1400px;height:700px;background:radial-gradient(closest-side, rgba(255,170,110,${glowAmt.toFixed(2)}), rgba(255,170,110,0))"></div>`;
+    if (showSun) {
+      html += `<div class="round" style="left:${sunX.toFixed(0)}px;top:${sunY.toFixed(0)}px;width:420px;height:420px;background:radial-gradient(circle, rgba(255,240,205,0.55) 0%, rgba(255,214,150,0.18) 35%, rgba(255,214,150,0) 70%)"></div>`;
+      html += `<div class="round" style="left:${sunX.toFixed(0)}px;top:${sunY.toFixed(0)}px;width:92px;height:92px;background:${mix("#ff9a5a", "#fff6e0", clamp(elev / 10, 0, 1))}"></div>`;
+    }
+    if (moonVisible) {
+      html += `<div class="round" style="left:${moonX.toFixed(0)}px;top:${moonY.toFixed(0)}px;width:260px;height:260px;background:radial-gradient(circle, rgba(220,228,255,0.22) 0%, rgba(220,228,255,0) 65%)"></div>`;
+      html += `<div class="round" style="left:${moonX.toFixed(0)}px;top:${moonY.toFixed(0)}px;width:76px;height:76px;overflow:hidden;background:#efeadb"><div style="position:absolute;inset:-2px;border-radius:50%;background:${top};transform:translateX(${((phase < 0.5 ? -1 : 1) * (lit * 84 + 2)).toFixed(0)}px)"></div></div>`;
+    }
+
+    // Clouds.
+    const cloudSpots = [[1500, 140, 640, 150], [120, 260, 720, 170], [880, 90, 560, 120], [1180, 360, 820, 190], [340, 470, 760, 160], [1560, 520, 620, 150], [-120, 640, 700, 160], [760, 610, 900, 170], [1300, 700, 760, 140]];
+    const lightCloud = mix(mix("#ffffff", hor, 0.35), "#272c3d", dark);
+    const cloudColor = weather === "rain" ? mix(lightCloud, "#3c4350", 0.5) : lightCloud;
+    cloudSpots.slice(0, weather === "clear" ? 2 : weather === "rain" ? 9 : 8).forEach(([x, y, w, h], i) => {
+      html += `<div style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:50%;background:${cloudColor};opacity:${weather === "clear" ? 0.3 : (0.6 + hash(i, 9) * 0.2).toFixed(2)};filter:blur(${weather === "clear" ? 40 : 28}px)"></div>`;
+    });
+
+    // The aurora: a ribbon per genre, as wide as the minutes listened each day of the month.
+    const M = S.music, segs = [
+      ["Metal", "#c58cff", 3], ["Rock", "#ff6b4a", 0], ["", "#cfd8e6", 4], ["Pop", "#ff8fc7", 1], ["Alternative", "#7fb2ff", 2]
+    ];
+    const filled = M.days.length, slots = M.slots, N = slots * 4;
+    const ease = (f) => (1 - Math.cos(Math.PI * f)) / 2;
+    const dayVal = (c, d) => {
+      if (!filled) return 0;
+      if (d < 1) return M.days[0][c] * ease(clamp((d - 0.5) * 2, 0, 1));
+      if (d > filled) return M.days[filled - 1][c] * ease(clamp(1 - (d - filled) / 0.8, 0, 1));
+      const k = Math.floor(d), f = d - k, a = M.days[k - 1][c], b = M.days[Math.min(k, filled - 1)][c];
+      return a + (b - a) * ease(f);
+    };
+    const X = (i) => 60 + (i * 1800) / N;
+    const vals = segs.map((g) => Array.from({ length: N + 1 }, (_, i) => dayVal(g[2], 0.5 + (i * slots) / N)));
+    const totals = vals[0].map((_, i) => vals.reduce((s, v) => s + v[i], 0));
+    const scale = 330 / Math.max(...totals, 1);
+    const mid = (i) => 520 + 34 * Math.sin((i / N) * Math.PI * 2.2 + 0.8);
+    const smooth = (p) => {
+      let d = "";
+      for (let i = 0; i < p.length - 1; i++) {
+        const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+        d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+      }
+      return d;
+    };
+    // Stop just after today: the rest of the month is still empty sky.
+    const last = Math.min(N, Math.ceil(((filled + 0.5) * N) / slots));
+    const cum = totals.map(() => 0), labels = [];
+    let ribbons = "", glows = "";
+    segs.forEach(([name, c], k) => {
+      const topP = [], botP = [];
+      for (let i = 0; i <= last; i++) {
+        const y0 = mid(i) - (totals[i] * scale) / 2 + cum[i] * scale;
+        topP.push([X(i), y0]);
+        botP.push([X(i), y0 + vals[k][i] * scale]);
+        cum[i] += vals[k][i];
+      }
+      let pk = 0;
+      vals[k].forEach((v, i) => { if (v > vals[k][pk]) pk = i; });
+      if (name && vals[k][pk] > 0 && X(pk) > 260 && X(pk) < 1700) labels.push({ name, v: vals[k][pk], x: X(pk), y: (topP[pk][1] + botP[pk][1]) / 2 + 8 });
+      if (!(vals[k][pk] > 0)) return; // a genre with nothing played that month draws nothing
+      const back = botP.slice().reverse();
+      const start = (p) => `M${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+      const d = start(topP[0]) + smooth(topP) + ` L${back[0][0].toFixed(1)} ${back[0][1].toFixed(1)}` + smooth(back) + " Z";
+      glows += `<path d="${d}" fill="${c}"/>`;
+      ribbons += `<path d="${d}" fill="${c}" opacity="${dark > 0.35 ? 0.62 : 0.78}"/><path d="${start(topP[0]) + smooth(topP)}" fill="none" stroke="${mix(c, "#ffffff", 0.6)}" stroke-width="1.5" opacity="0.6"/>`;
+    });
+    html += `<svg class="layer" width="1920" height="1080" viewBox="0 0 1920 1080" style="mix-blend-mode:${dark > 0.35 ? "screen" : "normal"}">
+      <defs>
+        <filter id="glow" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="26"/></filter>
+        <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.03" stop-color="#fff"/><stop offset="0.99" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0.4"/></linearGradient>
+        <mask id="fadeMask"><rect width="1920" height="1080" fill="url(#fade)"/></mask>
+      </defs>
+      <g mask="url(#fadeMask)"><g filter="url(#glow)" opacity="${dark > 0.35 ? 0.95 : 0.6}">${glows}</g>${ribbons}</g>
+    </svg>`;
+    const shown = labels.sort((a, b) => b.v - a.v).reduce((out, l) => {
+      if (out.length < 5 && !out.some((o) => Math.abs(o.x - l.x) < 240 && Math.abs(o.y - l.y) < 48)) out.push(l);
+      return out;
+    }, []);
+    html += `<svg class="layer" width="1920" height="1080" viewBox="0 0 1920 1080">${shown.map((l) =>
+      `<text x="${l.x.toFixed(0)}" y="${l.y.toFixed(0)}" text-anchor="middle" font-size="24" font-weight="500" font-family="Inter, sans-serif" fill="#fff" stroke="rgba(10,14,24,0.45)" stroke-width="5" paint-order="stroke">${esc(l.name)}</text>`).join("")}</svg>`;
+
+    // Trees that follow the season: bare in winter, blossom then fresh green in spring,
+    // full in summer, turning and dropping leaves in autumn.
+    const leafAmt = doy < 95 ? 0 : doy < 135 ? (doy - 95) / 40 : doy < 285 ? 1 : doy < 332 ? 1 - (doy - 285) / 47 : 0;
+    const blossom = doy >= 92 && doy < 132 ? Math.sin(Math.PI * (doy - 92) / 40) : 0;
+    const turn = clamp((doy - 255) / 70, 0, 1);
+    const springPal = ["#a6d46e", "#8bc45a", "#c2e28c"], summerPal = ["#4c8a3a", "#3c7631", "#67a048"], autumnPal = ["#e6b63e", "#dc8a2c", "#c64b2a", "#a33b23"];
+    const leafColor = (seed) => {
+      const i = Math.floor(hash(seed, 31) * 3);
+      let c = doy < 150 ? mix(springPal[i], summerPal[i], clamp((doy - 120) / 30, 0, 1)) : summerPal[i];
+      if (hash(seed, 32) < turn * 1.5) c = autumnPal[Math.floor(hash(seed, 33) * 4)];
+      return c;
+    };
+    const snowy = weather === "snow";
+    const treeSpots = [[140, 978, 0.55, 6, 0.45], [985, 972, 0.42, 6, 0.55], [1460, 974, 0.62, 6, 0.4], [340, 992, 0.95, 7, 0], [1705, 996, 1.12, 7, 0]];
+    let trees = "";
+    for (let i = 0; i < 26; i++) {
+      const c = night(mix(snowy ? "#dfe6ef" : mix("#6b6a5a", mix(summerPal[1], autumnPal[1], turn * 0.8), leafAmt), hor, 0.55));
+      trees += `<circle cx="${(i * 80 + hash(i, 61) * 50 - 20).toFixed(0)}" cy="${(990 + hash(i, 62) * 20).toFixed(0)}" r="${(40 + hash(i, 63) * 38).toFixed(0)}" fill="${c}"/>`;
+    }
+    const groundKeys = [[0, "#6c7356"], [60, "#6c7356"], [110, "#6f9c4c"], [160, "#58893f"], [255, "#58893f"], [300, "#7d7a45"], [340, "#6c7356"], [367, "#6c7356"]];
+    let ground = groundKeys[0][1];
+    for (let i = 0; i < groundKeys.length - 1; i++) {
+      const [d1, c1] = groundKeys[i], [d2, c2] = groundKeys[i + 1];
+      if (doy >= d1 && doy < d2) ground = mix(c1, c2, (doy - d1) / (d2 - d1));
+    }
+    if (snowy) ground = "#e8edf4";
+    trees += `<path d="M0 1000 C 420 978 980 990 1380 976 C 1620 968 1800 972 1920 966 L1920 1080 L0 1080 Z" fill="${night(ground)}"/>`;
+    const tips = [];
+    treeSpots.forEach(([tx, ty, sc, depth, pale], t) => {
+      const byDepth = Array.from({ length: depth + 1 }, () => "");
+      const grow = (x, y, ang, len, d, seed) => {
+        const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
+        const mx = (x + x2) / 2 + (hash(seed, 3) - 0.5) * len * 0.18, my = (y + y2) / 2;
+        byDepth[d] += `M${x.toFixed(1)} ${y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)} `;
+        if (d === depth) { tips.push([x2, y2, seed, pale]); return; }
+        const kids = hash(seed, 4) > 0.72 && d > 1 ? 3 : 2;
+        for (let k = 0; k < kids; k++) {
+          const spread = (0.32 + hash(seed, 5 + k) * 0.32) * (k === 0 ? -1 : k === 1 ? 1 : (hash(seed, 9) - 0.5) * 0.6);
+          grow(x2, y2, ang + spread + (hash(seed, 11 + k) - 0.5) * 0.15, len * (0.7 + hash(seed, 14 + k) * 0.12), d + 1, seed * 3 + k + 1);
+        }
+      };
+      grow(tx, ty, -Math.PI / 2 + (hash(t, 1) - 0.5) * 0.12, 150 * sc, 0, t * 97 + 5);
+      const bark = night(mix("#4a3a2e", hor, pale), pale * 0.1);
+      byDepth.forEach((d, k) => {
+        const w = Math.max(1.2, 24 * sc * 0.64 ** k);
+        trees += `<path d="${d}" fill="none" stroke="${bark}" stroke-width="${w.toFixed(1)}" stroke-linecap="round"/>`;
+        if (snowy && k < depth) trees += `<path d="${d}" fill="none" stroke="${night("#f4f7fb", 0.05)}" stroke-width="${(w * 0.35).toFixed(1)}" stroke-linecap="round"/>`;
+      });
+    });
+    tips.forEach(([x, y, seed, pale]) => {
+      if (leafAmt > 0 && hash(seed, 41) < leafAmt) {
+        const r = 13 + hash(seed, 42) * 15;
+        trees += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${night(mix(leafColor(seed), hor, pale))}" opacity="0.95"/>`;
+        trees += `<circle cx="${(x - r * 0.3).toFixed(1)}" cy="${(y - r * 0.35).toFixed(1)}" r="${(r * 0.55).toFixed(1)}" fill="${night(mix(mix(leafColor(seed + 1), "#ffffff", 0.18), hor, pale))}" opacity="0.9"/>`;
+      }
+      if (blossom > 0 && hash(seed, 43) < blossom * 0.8)
+        trees += `<circle cx="${(x + (hash(seed, 44) - 0.5) * 24).toFixed(1)}" cy="${(y + (hash(seed, 45) - 0.5) * 24).toFixed(1)}" r="${(5 + hash(seed, 46) * 5).toFixed(1)}" fill="${night(mix(hash(seed, 47) > 0.5 ? "#ffd3e4" : "#fff4f8", hor, pale))}"/>`;
+      if (snowy && hash(seed, 48) < 0.5)
+        trees += `<circle cx="${x.toFixed(1)}" cy="${(y - 2).toFixed(1)}" r="${(3 + hash(seed, 49) * 3).toFixed(1)}" fill="${night("#ffffff", 0.05)}" opacity="0.9"/>`;
+    });
+    const fallAmt = doy >= 272 && doy < 345 ? Math.sin(Math.PI * (doy - 272) / 73) : 0;
+    for (let i = 0; i < 120 && fallAmt > 0; i++) {
+      if (hash(i, 51) > fallAmt) continue;
+      const air = i % 4 === 0, base = treeSpots[3 + (i % 2)];
+      const x = base[0] + (hash(i, 52) - 0.5) * (air ? 520 : 760), y = air ? 560 + hash(i, 53) * 380 : 988 + hash(i, 54) * 80;
+      trees += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(5 + hash(i, 55) * 4).toFixed(1)}" ry="${(2.5 + hash(i, 56) * 2).toFixed(1)}" fill="${night(autumnPal[Math.floor(hash(i, 58) * 4)])}" transform="rotate(${(hash(i, 57) * 180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+    }
+    html += `<svg class="layer" width="1920" height="1080" viewBox="0 0 1920 1080">${trees}</svg>`;
+
+    if (weather === "rain")
+      html += `<div class="layer" style="background:repeating-linear-gradient(104deg, rgba(255,255,255,0) 0px, rgba(255,255,255,0) 22px, rgba(220,230,245,0.10) 22px, rgba(220,230,245,0.10) 23px)"></div>`;
+    if (snowy) for (let i = 0; i < 160; i++) {
+      const r = 3 + hash(i, 23) * 6;
+      html += `<div style="left:${(hash(i, 21) * 1920).toFixed(0)}px;top:${(hash(i, 22) * 1080).toFixed(0)}px;width:${r.toFixed(1)}px;height:${r.toFixed(1)}px;border-radius:50%;background:#fff;opacity:${(0.45 + hash(i, 24) * 0.5).toFixed(2)};filter:blur(${hash(i, 25) > 0.7 ? 2 : 0}px)"></div>`;
+    }
+
+    // Words: the clock, the caption and the glass cards.
+    const glass = bright ? "rgba(18,32,51,0.30)" : `rgba(12,16,26,${(0.22 + dark * 0.12).toFixed(2)})`;
+    const W = S.weather, I = S.inside;
+    const daytime = hour >= rise && hour < set;
+    const daylight = set - rise;
+    const heating = !I ? "No reading" : I.mode === "off" ? "Heating off" : `Heating to ${Math.round(I.setpoint * 10) / 10}°`;
+    html += `<div class="clock" style="color:${ink}"><p class="time">${esc(S.clock)}</p><p class="date">${esc(S.date)}</p></div>`;
+    html += `<p class="caption" style="color:${ink}">${esc(M.caption)} Every ribbon is a kind of music, as wide as how much you listened that day.</p>`;
+    html += `<div class="cards">
+      <div class="card" style="background:${glass};padding:34px 40px;display:block">
+        <p class="label">Outside</p>
+        <div class="outside"><span class="big">${W ? esc(W.temperature) + "°" : "–"}</span><span>${W ? esc(W.label) : ""}</span></div>
+        <p class="label" style="margin-top:10px">${W ? esc(W.detail) : "No weather right now"}</p>
+      </div>
+      <div class="card" style="background:${glass}">
+        <p class="label">Inside</p>
+        <span class="big">${I && I.temperature != null ? esc(Math.round(I.temperature * 10) / 10) + "°" : "–"}</span>
+        <p class="note">${esc(heating)}</p>
+      </div>
+      <div class="card" style="background:${glass}">
+        <p class="label">${daytime ? "Sunset" : "Sunrise"}</p>
+        <span class="big">${fmt(daytime ? set : rise)}</span>
+        <div class="bar"><div style="width:${(clamp((hour - rise) / daylight, 0, 1) * 100).toFixed(0)}%"></div></div>
+        <p class="small">${Math.floor(daylight)} h ${Math.round((daylight % 1) * 60)} min of daylight</p>
+      </div>
+      <div class="card" style="background:${glass}">
+        <p class="label">${esc(M.title)}</p>
+        <span class="big">${esc(M.hours)} h</span>
+        <p class="note">${M.top ? "Mostly " + esc(M.top) : "Nothing played yet"}</p>
+      </div>
+    </div>`;
+
+    const frame = document.getElementById("frame");
+    frame.innerHTML = html;
+
+    // In a browser window, shrink the 1920×1080 picture to fit; the Pi renders it at exactly that size.
+    const fit = () => { frame.style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; };
+    fit();
+    addEventListener("resize", fit);
+  }
+  </script>
+</body>
+</html>
