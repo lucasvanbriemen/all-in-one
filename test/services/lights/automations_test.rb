@@ -80,6 +80,35 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     assert_empty Lights::Automations.tick(sunset + 5.minutes)
   end
 
+  test "golden hour at sunset leaves the kitchen alone" do
+    report "24-1", "color_light", "isTurnedOn", false
+
+    assert_equal [ "Sunset" ], Lights::Automations.tick(Lights::Sun.sunset(Date.new(2026, 12, 12)))
+    assert_not @calls.any? { |call| call[1] == "24-1" }
+  end
+
+  test "at sunset a lit living room keeps its scene while you're in another room" do
+    report "25-2", "motion_sensor", "occupied", true
+
+    assert_empty Lights::Automations.tick(Lights::Sun.sunset(Date.new(2026, 12, 12)))
+  end
+
+  test "at sunset the living room changes when it's where you were seen last" do
+    report "25-2", "motion_sensor", "occupied", true
+    report "25-2", "motion_sensor", "occupied", false
+    report "28-2", "motion_sensor", "occupied", true
+    report "28-2", "motion_sensor", "occupied", false
+
+    assert_equal [ "Sunset" ], Lights::Automations.tick(Lights::Sun.sunset(Date.new(2026, 12, 12)))
+  end
+
+  test "in guest mode a timed scene changes every lit room" do
+    report "25-2", "motion_sensor", "occupied", true
+    Lights::House.set_guests(true)
+
+    assert_equal [ "Sunset" ], Lights::Automations.tick(Lights::Sun.sunset(Date.new(2026, 12, 12)))
+  end
+
   test "half an hour after sunrise the living space goes off" do
     sunrise = Lights::Sun.sunrise(Date.new(2026, 12, 12))
 

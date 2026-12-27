@@ -80,6 +80,7 @@ module Lights
       return false if conditions[:between] && !Clock.within?(*conditions[:between], @at)
       return false if conditions[:lights_on] && !@house.lit?(conditions[:lights_on])
       return false if conditions[:lights_off] && @house.lit?(conditions[:lights_off])
+      return false if conditions[:here] && !@house.here?(conditions[:here])
 
       true
     end

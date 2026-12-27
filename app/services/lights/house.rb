@@ -51,6 +51,25 @@ module Lights
       ActiveModel::Type::Boolean.new.cast(@states.dig(id, "occupied")) || false
     end
 
+    # Whether you're in this room: the last motion sensor that saw anyone is in it. One person at home,
+    # so in guest mode every room counts, and so does any room before a sensor has seen you.
+    def here?(room)
+      return true if guests?
+
+      seen = last_seen_room
+      seen.nil? || seen == room.to_s
+    end
+
+    # The room of the newest "occupied" report from a motion sensor.
+    def last_seen_room
+      return @last_seen_room if defined?(@last_seen_room)
+
+      sensors = @states.select { |_id, state| state["type"] == "motion_sensor" }.keys
+      event = DeviceEvent.where(device_id: sensors, attribute_name: "occupied").order(id: :desc).limit(20)
+        .find { |e| ActiveModel::Type::Boolean.new.cast(e.value) }
+      @last_seen_room = event && LightsConfig::DEVICES.dig(event.device_id, :room)
+    end
+
     # Nil until the thermostat is in DEVICES and has reported in through the bridge.
     def thermostat_id
       id = self.class.id_for(LightsConfig::THERMOSTAT)

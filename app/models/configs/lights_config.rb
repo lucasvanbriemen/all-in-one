@@ -72,7 +72,8 @@ module LightsConfig
 
   # brightness is the lamp's own scale: 1-254. mireds sets a white light: 153 cool to 454 warm.
   # hex is for colour lights only. on: false switches a light off as part of the scene.
-  # Living room scenes set the whole open-plan space: living room, dining table and kitchen.
+  # Living room scenes cover the living room and the dining table. The kitchen is its own room,
+  # so no living room scene touches it.
   SCENES = [
     {
       # The warm glow for when it gets dark; automations switch to it at sunset.
@@ -83,8 +84,7 @@ module LightsConfig
         "living-room-2" => { mireds: 454, brightness: 110 },
         "tv-1" => { hex: "#FFA235", brightness: 160 },
         "tv-2" => { mireds: 454, brightness: 130 },
-        "dining-room" => { hex: "#FFB067", brightness: 170 },
-        "kitchen" => { hex: "#FFC27A", brightness: 150 }
+        "dining-room" => { hex: "#FFB067", brightness: 170 }
       }
     },
     {
@@ -96,8 +96,7 @@ module LightsConfig
         "living-room-2" => { on: false },
         "tv-1" => { hex: "#FFA347", brightness: 90 },
         "tv-2" => { mireds: 454, brightness: 50 },
-        "dining-room" => { hex: "#FFB060", brightness: 60 },
-        "kitchen" => { hex: "#FFB060", brightness: 40 }
+        "dining-room" => { hex: "#FFB060", brightness: 60 }
       }
     },
     {
@@ -109,8 +108,7 @@ module LightsConfig
         "living-room" => { hex: "#FFAA55", brightness: 70 },
         "living-room-2" => { on: false },
         "tv-1" => { hex: "#FFA347", brightness: 50 },
-        "tv-2" => { on: false },
-        "kitchen" => { hex: "#FFD2A0", brightness: 110 }
+        "tv-2" => { on: false }
       }
     },
     {
@@ -122,8 +120,7 @@ module LightsConfig
         "living-room" => { hex: "#4A3BFF", brightness: 25 },
         "living-room-2" => { on: false },
         "tv-2" => { on: false },
-        "dining-room" => { on: false },
-        "kitchen" => { hex: "#FFAA55", brightness: 12 }
+        "dining-room" => { on: false }
       }
     },
     {
@@ -135,8 +132,7 @@ module LightsConfig
         "living-room-2" => { on: false },
         "tv-1" => { hex: "#3A6BFF", brightness: 140 },
         "tv-2" => { on: false },
-        "dining-room" => { hex: "#6A5BFF", brightness: 110 },
-        "kitchen" => { hex: "#24C8FF", brightness: 90 }
+        "dining-room" => { hex: "#6A5BFF", brightness: 110 }
       }
     },
     {
@@ -148,8 +144,7 @@ module LightsConfig
         "living-room-2" => { mireds: 250, brightness: 254 },
         "tv-1" => { hex: "#FFFFFF", brightness: 254 },
         "tv-2" => { mireds: 250, brightness: 254 },
-        "dining-room" => { hex: "#FFFFFF", brightness: 254 },
-        "kitchen" => { hex: "#FFFFFF", brightness: 254 }
+        "dining-room" => { hex: "#FFFFFF", brightness: 254 }
       }
     },
     {
@@ -248,7 +243,9 @@ module LightsConfig
   # only_if: everything else that has to be true at that moment.
   #          at_home: the last home_wifi event; between: local time (see MOODS), may run past midnight;
   #          lights_on: a room where at least one light is on, so timed scenes leave empty rooms dark;
-  #          lights_off: a room that's completely dark, so motion never overrides a scene you picked.
+  #          lights_off: a room that's completely dark, so motion never overrides a scene you picked;
+  #          here: the room a motion sensor saw you in last, so a timed scene only changes the room
+  #          you're in (always true in guest mode, or before any sensor has seen you).
   # then:    scene: a SCENES name (except: slugs it leaves alone);
   #          lights: :all, a room ({ room: "bedroom" }) or a list of slugs, plus on/brightness/hex/mireds,
   #          or mood: true for the time of day's brightness and warmth (MOODS);
@@ -307,19 +304,19 @@ module LightsConfig
     {
       name: "Sunset",
       when: { at: "sunset" },
-      only_if: { at_home: true, lights_on: "living-room" },
+      only_if: { at_home: true, lights_on: "living-room", here: "living-room" },
       then: { scene: "Golden hour" }
     },
     {
       name: "Late evening",
       when: { at: "21:30" },
-      only_if: { at_home: true, lights_on: "living-room" },
+      only_if: { at_home: true, lights_on: "living-room", here: "living-room" },
       then: { scene: "Cozy" }
     },
     {
       name: "Office evening",
       when: { at: "19:00" },
-      only_if: { at_home: true, lights_on: "office" },
+      only_if: { at_home: true, lights_on: "office", here: "office" },
       then: { scene: "Wind down" }
     },
     {
@@ -355,12 +352,12 @@ module LightsConfig
     },
     {
       # Two sensors cover the living room and dining table; it's empty once both are quiet. The kitchen
-      # is its own room, so its light is left to the kitchen rule. Watching TV is very still, so the
+      # is its own room (no living room scene touches it). Watching TV is very still, so the
       # backstop is long, and a quick trip to the WC mid-movie doesn't cost the scene.
       name: "Living room motion",
       when: { device: %w[living-room-motion-1 living-room-motion-2], attribute: "occupied", value: true },
       only_if: { between: [ "sunset", "22:30" ], lights_off: "living-room" },
-      then: { scene: "Golden hour", except: %w[kitchen] },
+      then: { scene: "Golden hour" },
       off_when_empty: 1.hour,
       off_when_elsewhere: 5.minutes
     },
@@ -368,13 +365,13 @@ module LightsConfig
       name: "Living room motion at night",
       when: { device: %w[living-room-motion-1 living-room-motion-2], attribute: "occupied", value: true },
       only_if: { between: [ "22:30", "sunrise" ], lights_off: "living-room" },
-      then: { scene: "Cozy", except: %w[kitchen] },
+      then: { scene: "Cozy" },
       off_when_empty: 1.hour,
       off_when_elsewhere: 5.minutes
     },
     {
       # Its own room: on when you walk in after dark, off a minute after you show up anywhere else
-      # (the living room too), also when a living room scene picked in the app lit it.
+      # (the living room too).
       name: "Kitchen motion",
       when: { device: "kitchen-motion", attribute: "occupied", value: true },
       only_if: { between: [ "sunset", "sunrise" ], lights_off: "kitchen" },
