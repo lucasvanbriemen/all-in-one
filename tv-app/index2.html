@@ -1,1 +1,17 @@
-<iframe src="https://vidsrc.mov/embed/movie/tt1160419" width="1920" height="1080" frameborder="0" allowfullscreen autoplay></iframe>
+<iframe id="vidsrc-iframe" src="https://vidsrc.mov/embed/movie/tt1160419" width="1920" height="1080" frameborder="0" allowfullscreen></iframe>
+<script>
+  setTimeout(() => {
+    const iframe = document.getElementById('vidsrc-iframe');
+    const rect = iframe.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const event = new MouseEvent('click', {
+      view: window,
+      bubbles: true,
+      cancelable: true,
+      clientX: centerX,
+      clientY: centerY
+    });
+    iframe.contentWindow.dispatchEvent(event);
+  }, 1000);
+</script>
