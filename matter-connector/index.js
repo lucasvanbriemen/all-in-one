@@ -4,8 +4,10 @@ import { devices, disconnect, nodeStates, pair } from "./devices.js"
 import { UnsupportedChange } from "./device.js"
 import { isMac, wake } from "./wake.js"
 import { startFrame } from "./frame.js"
+import { isWav, play } from "./speaker.js"
 
 const PORT = 4003;
+const MAX_SOUND = 20 * 1024 * 1024; // about seven minutes of speech
 
 // The keys a change may contain; anything else in a request body is ignored.
 const CHANGE_KEYS = ["on", "brightness", "hex", "mireds", "setpoint", "mode"];
@@ -25,6 +27,8 @@ const ROUTES = [
   { method: "POST", path: /^\/devices$/, handler: (req, res) => changeDevices(req, res, null) },
   // POST /wake { mac }: Wake-on-LAN for the Jarvis PC (Assistant::Pc in Rails).
   { method: "POST", path: /^\/wake$/, handler: (req, res) => wakeComputer(req, res) },
+  // POST /play, a WAV file: what Jarvis says (Assistant::Speaker in Rails).
+  { method: "POST", path: /^\/play$/, handler: (req, res) => playSound(req, res) },
   // GET /logs: the bridge's last printed lines, newest last (failed commands show up here).
   { method: "GET", path: /^\/logs$/, handler: (req, res) => jsonResponse(res, 200, { lines: logLines }) },
   // GET /nodes: each paired node's connection state (Connected, Reconnecting, ...).
@@ -130,6 +134,22 @@ async function wakeComputer(req, res) {
     console.error("Wake-up failed:", error.message);
     jsonResponse(res, 500, { error: `Wake-up failed: ${error.message}` });
   }
+}
+
+async function playSound(req, res) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size <= MAX_SOUND) chunks.push(chunk);
+  }
+  if (size > MAX_SOUND) return jsonResponse(res, 413, { error: "That sound is too long" });
+
+  const audio = Buffer.concat(chunks);
+  if (!isWav(audio)) return jsonResponse(res, 422, { error: "Send a WAV file" });
+
+  play(audio);
+  jsonResponse(res, 202, { status: "queued" });
 }
 
 async function pairDevice(req, res) {

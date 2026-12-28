@@ -1,5 +1,8 @@
 # Jarvis: the home assistant
 
+> **Jarvis now talks through the Pi, without this PC** (see [voice-connector](../voice-connector/README.md)). Rails no
+> longer uses this program's `/say`. "Hey Jarvis" on the PC still works if you run it.
+
 Say "hey Jarvis" and ask anything the app's AI can do: lights, heating, weather, email, chats,
 notifications and alarms. Jarvis also talks by itself:
 

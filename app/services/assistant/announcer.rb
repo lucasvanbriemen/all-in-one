@@ -12,15 +12,16 @@ module Assistant
       # Wi-Fi that drops and reconnects shouldn't greet you twice.
       return unless Rails.cache.write("assistant/greeted", true, expires_in: AiConfig::GREETING_COOLDOWN, unless_exist: true)
 
-      AssistantAnnounceJob.set(wait: AiConfig::GREETING_DELAY).perform_later("greet")
+      # Making the sound takes about as long as getting inside, so start now.
+      AssistantAnnounceJob.perform_later("greet", AiConfig::GREETING_DELAY.from_now)
     end
 
-    def greet
+    def greet(not_before: nil)
       house = Lights::House.new
       return unless house.at_home? && !quiet?
 
       left_at = last_left_home
-      speak(<<~FACTS)
+      speak(<<~FACTS, not_before: not_before)
         The user just came home#{left_at ? " (they left #{left_at.in_time_zone(zone).strftime('%A %H:%M')})" : ''}.
         Welcome them home in one sentence, then give a short summary of what's worth knowing: what happened while they
         were away, and anything useful about the house or the weather. Two to four short sentences in total.
@@ -71,32 +72,53 @@ module Assistant
 
     # --- Waking up --------------------------------------------------------------------------
 
+    # The alarm itself. It has to make a sound whatever else is broken, and otherwise say so on your phone.
     def good_morning(alarm)
-      house = Lights::House.new
-      upcoming = Alarm.upcoming.where(wake_at: Time.current..1.day.from_now).where.not(id: alarm&.id).order(:wake_at).first
+      return unless Speaker.configured?
 
-      speak(<<~FACTS, chime: "alarm")
-        It's time for the user to wake up (their alarm). Wake them gently with good morning and a short briefing:
+      Speaker.play(MorningSound.for(alarm))
+    rescue Speaker::Error => error
+      Rails.logger.warn("[assistant] the alarm made no sound: #{error.message}")
+      Notification.create!(title: "⏰ Time to wake up", source: "home.jarvis", body: "Jarvis's speaker didn't work: #{error.message}.")
+    end
+
+    # A few minutes before the alarm (AiConfig::MORNING_PREPARE), because making the sound takes a while.
+    def prepare_morning(alarm)
+      house = Lights::House.new
+      upcoming = Alarm.upcoming.where(wake_at: Time.current..1.day.from_now).where.not(id: alarm.id).order(:wake_at).first
+
+      text = write(<<~FACTS)
+        It's #{alarm.wake_at.in_time_zone(zone).strftime('%H:%M')} and time for the user to wake up (their alarm). Wake them gently with good morning and a short briefing:
         the weather today and the most important things from overnight. Three to five short sentences.
-        #{"They can say \"hey #{AiConfig::NAME}, snooze\" for a few more minutes." if alarm&.sunrise}
+        #{"They can say \"hey #{AiConfig::NAME}, snooze\" for a few more minutes." if alarm.sunrise}
 
         #{weather_facts}
         #{heating_facts(house)}
         #{notification_facts(since: 10.hours.ago, label: 'Unread notifications from overnight')}
         #{"Next alarm: #{upcoming.wake_at.in_time_zone(zone).strftime('%A %H:%M')}." if upcoming}
       FACTS
+      MorningSound.keep(alarm, Speaker.make(text, chime: "alarm"))
     end
 
     private
 
+    # Making the sound takes a while: check again that there's someone to hear it.
+    def speak(facts, not_before: nil)
+      text = write(facts)
+      audio = Speaker.make(text)
+      sleep([ not_before - Time.current, 0 ].max) if not_before
+      return if quiet? || !Lights::House.new.at_home?
+
+      Speaker.play(audio)
+      Rails.logger.info("[assistant] said: #{text}")
+      text
+    end
+
     # A fresh conversation each time, so Jarvis only says what's in these facts and never
     # repeats something from an earlier read-out.
-    def speak(facts, chime: "notice")
+    def write(facts)
       conversation = "announce-#{SecureRandom.hex(6)}"
-      reply = Ai::Connector.chat(conversation: conversation, message: facts.squeeze("\n").strip, mode: "announce")["reply"]
-      Speaker.say(reply, chime: chime)
-      Rails.logger.info("[assistant] said: #{reply}")
-      reply
+      Ai::Connector.chat(conversation: conversation, message: facts.squeeze("\n").strip, mode: "announce")["reply"]
     ensure
       Ai::Connector.reset(conversation: conversation) rescue nil
     end

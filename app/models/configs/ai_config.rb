@@ -8,8 +8,8 @@ module AiConfig
 
   ALLOWED_PLATFORMS = [ "web", "macOS", "iOS" ].freeze
 
-  # Jarvis (jarvis/ in this repo) runs on the Windows PC at home. Rails reaches it over
-  # ZeroTier at ASSISTANT_PC_URL; without that, the assistant stays quiet.
+  # Jarvis talks through the speakers on the Pi, with sound made by voice-connector.
+  # Without VOICE_CONNECTOR_URL he stays quiet (see Assistant::Speaker).
   NAME = "Jarvis".freeze
 
   # Said out loud a little after the phone joins the home Wi-Fi: long enough to get inside.
@@ -37,6 +37,9 @@ module AiConfig
     sat: "07:00",
     sun: "07:00"
   }.freeze
+
+  # The good-morning briefing is made this long before the alarm: about three minutes of work, and some to spare.
+  MORNING_PREPARE = 6.minutes
 
   # The bedroom lights go from off to the "Wake" scene over this long before the alarm.
   SUNRISE = 20.minutes

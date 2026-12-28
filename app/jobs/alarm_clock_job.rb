@@ -19,6 +19,7 @@ class AlarmClockJob < ApplicationJob
     end
 
     wake_pc(now) if house.at_home?
+    prepare_morning(now) if house.at_home?
 
     # Once you're woken, a second alarm soon after doesn't dim the room again for its sunrise.
     return if !house.at_home? || Alarm.where(fired_at: (now - AiConfig::SUNRISE)..).exists?
@@ -37,6 +38,16 @@ class AlarmClockJob < ApplicationJob
     return unless alarm && Rails.cache.write("assistant/pc_woken/#{alarm.id}", true, expires_in: 1.hour, unless_exist: true)
 
     Assistant::Pc.wake_later(alarm: true)
+  end
+
+  # Once per alarm: the briefing is written and turned into sound before it's needed.
+  def prepare_morning(now)
+    return unless Assistant::Speaker.configured?
+
+    alarm = Alarm.upcoming.where(wake_at: ..(now + AiConfig::MORNING_PREPARE)).order(:wake_at).first
+    return unless alarm && Rails.cache.write("assistant/morning/#{alarm.id}", true, expires_in: 1.hour, unless_exist: true)
+
+    AssistantAnnounceJob.perform_later("prepare_morning", alarm.id)
   end
 
   def wake_scene = LightsConfig::SCENES.find { |scene| scene[:name] == "Wake" }
