@@ -1,6 +1,6 @@
 class Notification < ApplicationRecord
   scope :unread, -> { where(read: false) }
-  # Silent ones (from muted chats) stay off the home screen, but do send a push and are read out.
+  # Silent ones (from muted chats) send no push and stay off the home screen, but are read out.
   scope :audible, -> { where(silent: false) }
 
   # Set on chat messages, so the push can show who wrote it (see #communication).
