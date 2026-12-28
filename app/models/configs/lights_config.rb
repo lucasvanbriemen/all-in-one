@@ -290,12 +290,12 @@ module LightsConfig
       then: { scene: "Golden hour" }
     },
     {
-      # Daylight's up: nothing left on from the night before in the living space and hallway.
+      # Daylight's up: nothing left on from the night before in the living room and hallway.
       name: "Morning",
       when: { at: "sunrise+30" },
       only_if: { at_home: true },
       then: {
-        lights: %w[living-room living-room-2 tv-1 tv-2 dining-room kitchen hallway-1 hallway-2 hallway-3],
+        lights: %w[living-room living-room-2 tv-1 tv-2 dining-room hallway-1 hallway-2 hallway-3],
         on: false
       }
     },
@@ -361,12 +361,12 @@ module LightsConfig
       off_when_elsewhere: 5.minutes
     },
     {
-      # Its own room: on when you walk in after dark, off a minute after you show up anywhere else
-      # (the living room too).
+      # Its own room, the same light at any time of day: on when you walk in, off a minute after you
+      # show up anywhere else (the living room too).
       name: "Kitchen motion",
       when: { device: "kitchen-motion", attribute: "occupied", value: true },
-      only_if: { between: [ "sunset", "sunrise" ], lights_off: "kitchen" },
-      then: { lights: { room: "kitchen" }, on: true, mood: true },
+      only_if: { lights_off: "kitchen" },
+      then: { lights: { room: "kitchen" }, on: true, brightness: 230, mireds: 350 },
       off_when_empty: 15.minutes,
       off_when_elsewhere: 1.minute
     },

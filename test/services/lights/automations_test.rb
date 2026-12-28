@@ -283,11 +283,14 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     assert_equal [ "Bedroom motion" ], Lights::Automations.handle(source: :bridge, device_id: "27-2", attribute: "occupied", value: true, at: local("20:00"))
   end
 
-  test "a late kitchen visit lights only the kitchen" do
+  test "walking into the kitchen lights only the kitchen, the same at any time" do
     report "24-1", "color_light", "isTurnedOn", false
 
-    assert_equal [ "Kitchen motion" ], Lights::Automations.handle(source: :bridge, device_id: "30-2", attribute: "occupied", value: true, at: local("23:30"))
-    assert_includes @calls, [ :change_many, [ "24-1" ], { on: true, brightness: 25, mireds: 454 } ]
+    %w[12:00 19:00 23:30].each do |time|
+      @calls.clear
+      assert_equal [ "Kitchen motion" ], Lights::Automations.handle(source: :bridge, device_id: "30-2", attribute: "occupied", value: true, at: local(time))
+      assert_equal [ [ :change_many, [ "24-1" ], { on: true, brightness: 230, mireds: 350 } ] ], @calls
+    end
   end
 
   test "only events a rule listens for queue a job" do
