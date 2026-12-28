@@ -26,7 +26,7 @@ module AiConfig
   # No read-outs (or greetings) at night.
   QUIET_HOURS = [ "22:30", "07:30" ].freeze
 
-  # Wake-up alarms. Set them by asking ("hey Jarvis, wake me at 7"), or every week here:
+  # Wake-up alarms. Set them by asking ("wake me at 7"), or every week here:
   # { mon: "07:00", tue: "07:00", ... }. Days that aren't listed have no alarm.
   DAILY_ALARMS = {
     mon: "07:00",
@@ -44,12 +44,4 @@ module AiConfig
   # The bedroom lights go from off to the "Wake" scene over this long before the alarm.
   SUNRISE = 20.minutes
   SUNRISE_ROOM = "bedroom".freeze
-
-  # The Windows PC that runs Jarvis (Assistant::Pc, at ASSISTANT_PC_URL) hibernates while you're out or
-  # in bed. Without that setting it's left alone.
-  PC_MAC = "7C:57:58:FA:E7:6F".freeze
-  # After leaving or bedtime: time to change your mind, or to ask for one last thing.
-  PC_SLEEP_AFTER = 10.minutes
-  # Awake this long before an alarm. Waking and loading the voice takes a minute or two.
-  PC_WAKE_BEFORE = 20.minutes
 end

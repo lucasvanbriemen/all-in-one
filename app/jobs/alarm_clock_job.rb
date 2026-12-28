@@ -18,7 +18,6 @@ class AlarmClockJob < ApplicationJob
       ring(alarm, house) if house.at_home? && alarm.wake_at > now - TOO_LATE
     end
 
-    wake_pc(now) if house.at_home?
     prepare_morning(now) if house.at_home?
 
     # Once you're woken, a second alarm soon after doesn't dim the room again for its sunrise.
@@ -29,16 +28,6 @@ class AlarmClockJob < ApplicationJob
   end
 
   private
-
-  # Once per alarm; the job itself keeps trying until the PC is up.
-  def wake_pc(now)
-    return unless Assistant::Pc.configured?
-
-    alarm = Alarm.upcoming.where(wake_at: ..(now + AiConfig::PC_WAKE_BEFORE)).order(:wake_at).first
-    return unless alarm && Rails.cache.write("assistant/pc_woken/#{alarm.id}", true, expires_in: 1.hour, unless_exist: true)
-
-    Assistant::Pc.wake_later(alarm: true)
-  end
 
   # Once per alarm: the briefing is written and turned into sound before it's needed.
   def prepare_morning(now)

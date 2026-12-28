@@ -1,5 +1,5 @@
-# Jarvis on the PC at home (jarvis/ in this repo) asks its questions here. It has no login,
-# so it shows ASSISTANT_SECRET, the same secret Rails uses to make it talk.
+# Questions for Jarvis through Siri: an Apple Shortcut sends what you said and Siri reads out the reply.
+# A shortcut has no login, so it shows ASSISTANT_SECRET instead.
 class AssistantController < ActionController::API
   CONVERSATION = "speaker".freeze
 
@@ -16,7 +16,7 @@ class AssistantController < ActionController::API
     render json: { reply: reply["reply"], tools: reply["tools"] }
   end
 
-  # POST /assistant/reset: "hey Jarvis, forget that" or a long pause; the next question starts fresh.
+  # POST /assistant/reset: the next question starts a fresh conversation.
   def reset
     Ai::Connector.reset(conversation: CONVERSATION)
     head :ok

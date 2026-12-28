@@ -250,9 +250,7 @@ module LightsConfig
   #          lights: :all, a room ({ room: "bedroom" }) or a list of slugs, plus on/brightness/hex/mireds,
   #          or mood: true for the time of day's brightness and warmth (MOODS);
   #          guests: false switches guest mode off (true would switch it on);
-  #          heating: a HEATING preset; greet: true has Jarvis welcome you home with a summary (AiConfig);
-  #          pc: the Jarvis PC (Assistant::Pc): :sleep, :night (stays asleep until morning), :welcome
-  #          (wake, unless it's night) or :wake.
+  #          heating: a HEATING preset; greet: true has Jarvis welcome you home with a summary (AiConfig).
   # off_after: turns those lights off again after this long, counted from the last time the rule ran.
   # off_when_left: for a room with one door. Each close is someone going in or coming out; a close
   #          at least shortest_visit after the one that started the visit means they left, and the
@@ -271,12 +269,12 @@ module LightsConfig
     {
       name: "Leaving home",
       when: { phone: "home_wifi", value: false },
-      then: { lights: :all, on: false, heating: :away, pc: :sleep, guests: false }
+      then: { lights: :all, on: false, heating: :away, guests: false }
     },
     {
       name: "Coming home",
       when: { phone: "home_wifi", value: true },
-      then: { heating: :home, greet: true, pc: :welcome }
+      then: { heating: :home, greet: true }
     },
     {
       # Walking into a dark house: the hallway on, in the time of day's mood.
@@ -323,14 +321,7 @@ module LightsConfig
       name: "Bedtime",
       when: { phone: "charger", value: true },
       only_if: { at_home: true, between: [ "22:30", "04:00" ] },
-      then: { lights: :all, on: false, heating: :night, pc: :night }
-    },
-    {
-      # For mornings without an alarm; with one, the PC is already awake.
-      name: "Getting up",
-      when: { phone: "charger", value: false },
-      only_if: { at_home: true, between: [ "05:00", "12:00" ] },
-      then: { pc: :wake }
+      then: { lights: :all, on: false, heating: :night }
     },
     {
       # Walking into a dark office lights it for the time of day. It goes dark a minute after you show

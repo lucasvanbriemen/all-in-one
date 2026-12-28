@@ -2,7 +2,6 @@ import { logLines } from "./log.js"
 import http from "node:http";
 import { devices, disconnect, nodeStates, pair } from "./devices.js"
 import { UnsupportedChange } from "./device.js"
-import { isMac, wake } from "./wake.js"
 import { startFrame } from "./frame.js"
 import { isWav, play } from "./speaker.js"
 
@@ -25,8 +24,6 @@ const ROUTES = [
   { method: "POST", path: /^\/devices\/([^/]+)$/, handler: (req, res, id) => changeDevices(req, res, [decodeURIComponent(id)]) },
   // POST /devices { ids: [...], ...change }: rooms, scenes and automations.
   { method: "POST", path: /^\/devices$/, handler: (req, res) => changeDevices(req, res, null) },
-  // POST /wake { mac }: Wake-on-LAN for the Jarvis PC (Assistant::Pc in Rails).
-  { method: "POST", path: /^\/wake$/, handler: (req, res) => wakeComputer(req, res) },
   // POST /play, a WAV file: what Jarvis says (Assistant::Speaker in Rails).
   { method: "POST", path: /^\/play$/, handler: (req, res) => playSound(req, res) },
   // GET /logs: the bridge's last printed lines, newest last (failed commands show up here).
@@ -116,23 +113,6 @@ async function applyPending(deviceId) {
     console.error(`Failed to update device ${deviceId}:`, error.message);
   } finally {
     queue.isBusy = false;
-  }
-}
-
-async function wakeComputer(req, res) {
-  let mac;
-  try {
-    ({ mac } = await readJson(req));
-  } catch {
-    return jsonResponse(res, 400, { error: "Body isn't valid JSON" });
-  }
-  if (!isMac(mac)) return jsonResponse(res, 422, { error: "mac must look like 00:11:22:33:44:55" });
-
-  try {
-    jsonResponse(res, 202, { status: "sent", networks: await wake(mac) });
-  } catch (error) {
-    console.error("Wake-up failed:", error.message);
-    jsonResponse(res, 500, { error: `Wake-up failed: ${error.message}` });
   }
 }
 

@@ -90,7 +90,7 @@ module Assistant
       text = write(<<~FACTS)
         It's #{alarm.wake_at.in_time_zone(zone).strftime('%H:%M')} and time for the user to wake up (their alarm). Wake them gently with good morning and a short briefing:
         the weather today and the most important things from overnight. Three to five short sentences.
-        #{"They can say \"hey #{AiConfig::NAME}, snooze\" for a few more minutes." if alarm.sunrise}
+        #{"They can ask Siri for #{AiConfig::NAME} and say \"snooze\" for a few more minutes." if alarm.sunrise}
 
         #{weather_facts}
         #{heating_facts(house)}
