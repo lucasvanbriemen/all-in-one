@@ -290,12 +290,12 @@ module LightsConfig
       then: { scene: "Golden hour" }
     },
     {
-      # Daylight's up: nothing left on from the night before in the living room and hallway.
+      # Daylight's up: nothing left on from the night before in the living room, office and hallway.
       name: "Morning",
       when: { at: "sunrise+30" },
       only_if: { at_home: true },
       then: {
-        lights: %w[living-room living-room-2 tv-1 tv-2 dining-room hallway-1 hallway-2 hallway-3],
+        lights: %w[living-room living-room-2 tv-1 tv-2 dining-room office-1 office-2 office-3 hallway-1 hallway-2 hallway-3],
         on: false
       }
     },
@@ -312,8 +312,9 @@ module LightsConfig
       then: { scene: "Cozy" }
     },
     {
-      name: "Office evening",
-      when: { at: "19:00" },
+      # Still on something bright from the day: down to the evening light.
+      name: "Office after dark",
+      when: { at: "sunset" },
       only_if: { at_home: true, lights_on: "office", here: "office" },
       then: { scene: "Wind down" }
     },
@@ -324,19 +325,12 @@ module LightsConfig
       then: { lights: :all, on: false, heating: :night }
     },
     {
-      # Walking into a dark office lights it for the time of day. It goes dark a minute after you show
-      # up in another room, or after 45 quiet minutes, so working without moving keeps it lit.
+      # Only after dark, and dim; by day there's enough light, and Focus or Video call is one tap away.
+      # It goes dark a minute after you show up in another room, or after 45 quiet minutes, so working
+      # without moving keeps it lit. That also goes for lights you switched on yourself.
       name: "Office motion",
       when: { device: "office-motion", attribute: "occupied", value: true },
-      only_if: { between: [ "07:00", "19:00" ], lights_off: "office" },
-      then: { scene: "Focus" },
-      off_when_empty: 45.minutes,
-      off_when_elsewhere: 1.minute
-    },
-    {
-      name: "Office motion in the evening",
-      when: { device: "office-motion", attribute: "occupied", value: true },
-      only_if: { between: [ "19:00", "07:00" ], lights_off: "office" },
+      only_if: { between: [ "sunset", "sunrise" ], lights_off: "office" },
       then: { scene: "Wind down" },
       off_when_empty: 45.minutes,
       off_when_elsewhere: 1.minute

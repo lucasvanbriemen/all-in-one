@@ -3,8 +3,7 @@ require "test_helper"
 class Lights::AutomationsTest < ActiveSupport::TestCase
   include ActiveJob::TestHelper
 
-  THERMOSTAT_ID = "3-1".freeze
-  DEVICES = LightsConfig::DEVICES.merge(THERMOSTAT_ID => { slug: "thermostat", name: "Thermostat" }).freeze
+  THERMOSTAT_ID = Lights::House.id_for("thermostat")
 
   setup do
     DeviceEvent.delete_all
@@ -15,10 +14,6 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     Lights::Bridge.define_singleton_method(:change) { |id, changes| calls << [ :change, id, changes ] }
     Lights::Bridge.define_singleton_method(:change_many) { |ids, changes| calls << [ :change_many, ids, changes ] }
 
-    # A paired thermostat, without changing the real config.
-    LightsConfig.send(:remove_const, :DEVICES)
-    LightsConfig.const_set(:DEVICES, DEVICES)
-
     report "1-1", "color_light", "isTurnedOn", true
     report "2-1", "color_light", "isTurnedOn", true
     report THERMOSTAT_ID, "thermostat", "setpoint", 20.5
@@ -27,8 +22,6 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
   teardown do
     Lights::Bridge.define_singleton_method(:change, @change)
     Lights::Bridge.define_singleton_method(:change_many, @change_many)
-    LightsConfig.send(:remove_const, :DEVICES)
-    LightsConfig.const_set(:DEVICES, DEVICES.except(THERMOSTAT_ID).freeze)
   end
 
   test "leaving home turns every light off and the heating down" do
@@ -150,20 +143,20 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     assert_empty phone_event("charger", false, at: local("23:30"))
   end
 
-  test "motion in a dark office turns on the scene for the time of day" do
+  test "motion lights a dark office dimly after sunset, and not at all by day" do
     %w[5-1 6-1 7-1].each { |id| report id, "white_light", "isTurnedOn", false }
 
-    assert_equal [ "Office motion" ], motion(true, at: local("10:00"))
-    assert_includes @calls, [ :change, "5-1", { on: true, mireds: 230, brightness: 254 } ]
+    assert_empty motion(true, at: local("10:00"))
+    assert_empty @calls
 
-    assert_equal [ "Office motion in the evening" ], motion(true, at: local("20:00"))
+    assert_equal [ "Office motion" ], motion(true, at: local("17:30"))
     assert_includes @calls, [ :change, "5-1", { on: true, mireds: 454, brightness: 90 } ]
   end
 
   test "motion leaves a lit office alone" do
     report "5-1", "white_light", "isTurnedOn", true
 
-    assert_empty motion(true, at: local("10:00"))
+    assert_empty motion(true, at: local("20:00"))
     assert_empty @calls
   end
 
@@ -179,6 +172,7 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
       report "25-2", "motion_sensor", "occupied", true
 
       assert_nil office_off_in { door "11-1", true, at: local("10:00") }
+      report "25-2", "motion_sensor", "occupied", false # the bridge's report is stored before the rules run
       assert_equal 1, office_off_in { motion(false, at: local("10:00:50")) }
     end
   end
@@ -210,6 +204,7 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
 
       door "11-1", true, at: local("10:00")
       motion(true, at: local("10:00:30"))
+      report "25-2", "motion_sensor", "occupied", false
       assert_equal 45, office_off_in { motion(false, at: local("10:00:50")) }
     end
   end
@@ -248,7 +243,7 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
   end
 
   test "walking into the dark living room sets golden hour without the kitchen" do
-    %w[9-1 22-1 23-1 8-1 24-1].each { |id| report id, "white_light", "isTurnedOn", false }
+    %w[2-1 9-1 22-1 23-1 8-1 24-1].each { |id| report id, "white_light", "isTurnedOn", false }
 
     assert_equal [ "Living room motion" ], Lights::Automations.handle(source: :bridge, device_id: "28-2", attribute: "occupied", value: true, at: local("18:00"))
     assert_includes @calls, [ :change, "8-1", { on: true, hex: "#FFB067", brightness: 170 } ]
@@ -270,7 +265,7 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
   end
 
   test "the bedroom lights up in the evening but never at night" do
-    %w[14-1 15-1 16-1].each { |id| report id, "white_light", "isTurnedOn", false }
+    %w[1-1 14-1 15-1 16-1].each { |id| report id, "white_light", "isTurnedOn", false }
 
     assert_equal [ "Bedroom motion" ], Lights::Automations.handle(source: :bridge, device_id: "27-2", attribute: "occupied", value: true, at: local("20:00"))
     assert_empty Lights::Automations.handle(source: :bridge, device_id: "27-2", attribute: "occupied", value: true, at: local("23:30"))
