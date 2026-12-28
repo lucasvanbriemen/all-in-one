@@ -17,12 +17,9 @@ module AiConfig
   # Wi-Fi drops and comes back; don't greet twice within this.
   GREETING_COOLDOWN = 30.minutes
 
-  # New notifications are read out while you're home, a short summary per source.
+  # Every new notification is read out while you're home, a short summary per source.
   # They're gathered for a moment first, so a burst of messages becomes one read-out.
   ANNOUNCE_AFTER = 20.seconds
-  ANNOUNCE_AT_MOST_EVERY = 2.minutes
-  # Only these sources are read out (the start of Notification#source).
-  ANNOUNCE_SOURCES = %w[messages.whatsapp email.home email.pathe].freeze
   # No read-outs (or greetings) at night.
   QUIET_HOURS = [ "22:30", "07:30" ].freeze
 

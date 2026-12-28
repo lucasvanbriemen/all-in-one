@@ -44,6 +44,33 @@ class Assistant::AnnouncerTest < ActiveSupport::TestCase
     assert_equal [ "sound" ], @played
   end
 
+  test "every notification is read out once, whatever it's from, but only at home and not at night" do
+    store = ActiveSupport::Cache::MemoryStore.new
+    fake(Rails, :cache) { store }
+    announce = -> { Assistant::Announcer.new.announce_notifications(nil) }
+
+    at("18:00") do
+      Notification.create!(title: "Build failed", source: "github.repo")
+      2.times { announce.call }
+      assert_equal 1, @played.size
+
+      Notification.create!(title: "Dinner?", source: "messages.slack.1", silent: true)
+      announce.call
+      assert_equal 2, @played.size
+
+      phone_home(false)
+      Notification.create!(title: "While you're out", source: "email.work")
+      announce.call
+    end
+
+    at("23:00") do
+      phone_home(true)
+      Notification.create!(title: "Late", source: "email.work")
+      announce.call
+    end
+    assert_equal 2, @played.size
+  end
+
   test "the alarm plays the briefing that was made for it" do
     alarm = Alarm.create!(wake_at: ZONE.parse("2026-12-29 07:00"))
     Assistant::Announcer.new.prepare_morning(alarm)

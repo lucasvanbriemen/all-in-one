@@ -1,6 +1,7 @@
 # Voice connector: Jarvis's voice
 
-What the house says out loud, when you're home: a welcome, new messages and good morning.
+What the house says out loud, when you're home: a welcome, every new notification and good morning.
+Nothing but the alarm between 22:30 and 07:30 (`AiConfig::QUIET_HOURS`).
 
 ```
 Rails (Assistant::Announcer)

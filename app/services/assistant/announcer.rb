@@ -1,6 +1,6 @@
 module Assistant
-  # Things Jarvis says without being asked: a greeting when you come home, a summary of new
-  # notifications while you're home, and good morning when an alarm goes off.
+  # Things Jarvis says without being asked: a greeting when you come home, every new
+  # notification while you're home, and good morning when an alarm goes off.
   #
   # Rails gathers the facts and Claude (ai-connector, "announce" mode: no tools, since it reads
   # other people's messages) turns them into a sentence or two, which the speaker says.
@@ -37,15 +37,10 @@ module Assistant
     # Called for every new notification. Cheap checks first; the read-out itself waits a moment,
     # so a burst of messages becomes one summary.
     def self.notification_arrived(notification)
-      return unless Speaker.configured? && announced_source?(notification.source)
-      return if notification.silent
+      return unless Speaker.configured?
 
       version = Rails.cache.increment("assistant/announce", 1, expires_in: 1.hour)
       AssistantAnnounceJob.set(wait: AiConfig::ANNOUNCE_AFTER).perform_later("notifications", version)
-    end
-
-    def self.announced_source?(source)
-      AiConfig::ANNOUNCE_SOURCES.any? { |prefix| source.to_s == prefix || source.to_s.start_with?("#{prefix}.") }
     end
 
     # version: only the newest pending read-out runs; earlier ones in the same burst step aside.
@@ -53,18 +48,16 @@ module Assistant
       return if version && Rails.cache.read("assistant/announce", raw: true).to_i != version.to_i
       return if quiet? || !Lights::House.new.at_home?
 
-      last = Rails.cache.read("assistant/announced_until") || 10.minutes.ago
-      # Not more often than this: the next notification after the pause picks these up too.
-      return if Rails.cache.exist?("assistant/announce_pause")
-
-      rows = unread_since(last).select { |notification| self.class.announced_source?(notification.source) }
+      # Everything since the last read-out, also what came in while that one was being made.
+      last = Rails.cache.read("assistant/announced_id").to_i
+      rows = unread_since(10.minutes.ago).select { |notification| notification.id > last }
       return if rows.empty?
 
-      Rails.cache.write("assistant/announced_until", rows.map(&:created_at).max, expires_in: 1.day)
-      Rails.cache.write("assistant/announce_pause", true, expires_in: AiConfig::ANNOUNCE_AT_MOST_EVERY)
+      Rails.cache.write("assistant/announced_id", rows.map(&:id).max, expires_in: 1.day)
       speak(<<~FACTS)
         New notifications just came in. Tell the user in one or two short sentences who they're from and what they're
-        about, summarised per source. If it's nothing that matters, a few words are enough ("Just a newsletter.").
+        about, summarised per source. The user wants to hear about every one of them, so don't leave any out; for one that
+        doesn't matter, a few words are enough ("Just a newsletter from Coolblue.").
 
         #{describe(rows)}
       FACTS
@@ -150,7 +143,7 @@ module Assistant
     end
 
     def unread_since(time)
-      Notification.unread.audible.where(created_at: time..).order(:created_at).limit(60).to_a
+      Notification.unread.where(created_at: time..).order(:created_at).limit(60).to_a
     end
 
     def notification_facts(since:, label:)

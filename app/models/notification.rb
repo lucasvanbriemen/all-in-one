@@ -1,12 +1,12 @@
 class Notification < ApplicationRecord
   scope :unread, -> { where(read: false) }
-  # Silent ones (from muted chats) still mark the chat unread, but send no push and stay off the home screen.
+  # Silent ones (from muted chats) stay off the home screen, but do send a push and are read out.
   scope :audible, -> { where(silent: false) }
 
   # Set on chat messages, so the push can show who wrote it (see #communication).
   belongs_to :sender, class_name: "Contact", optional: true
 
-  after_create_commit -> { PushNotificationJob.perform_later(id) unless silent }
+  after_create_commit -> { PushNotificationJob.perform_later(id) }
   # Read out loud at home by the speaker (see Assistant::Announcer).
   after_create_commit -> { Assistant::Announcer.notification_arrived(self) }
 
