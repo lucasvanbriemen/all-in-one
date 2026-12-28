@@ -1,12 +1,14 @@
 # Questions for Jarvis through Siri: an Apple Shortcut sends what you said and Siri reads out the reply.
-# A shortcut has no login, so it shows ASSISTANT_SECRET instead.
+# A shortcut has no login, so it shows SIRI_SECRET instead.
+# That one is only for this, so changing it never affects the rest.
 class AssistantController < ActionController::API
   CONVERSATION = "speaker".freeze
 
   before_action :verify_secret
 
   rescue_from Ai::Connector::Error do |error|
-    render json: { error: error.message }, status: error.status
+    # Siri reads out the reply, also when there's no answer.
+    render json: { error: error.message, reply: "Sorry, I can't think right now." }, status: error.status
   end
 
   # POST /assistant/ask { text } -> { reply }
@@ -25,8 +27,8 @@ class AssistantController < ActionController::API
   private
 
   def verify_secret
-    secret = ENV["ASSISTANT_SECRET"]
-    return if secret.present? && ActiveSupport::SecurityUtils.secure_compare(request.headers["X-Assistant-Secret"].to_s, secret)
+    secret = ENV["SIRI_SECRET"]
+    return if secret.present? && ActiveSupport::SecurityUtils.secure_compare(request.headers["X-Siri-Secret"].to_s, secret)
 
     head :unauthorized
   end
