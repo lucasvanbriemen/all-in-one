@@ -16,11 +16,8 @@
 #        --apple-id <your Apple ID> --team-id DGTBJZL464 \
 #        --password <an app-specific password from appleid.apple.com>
 #
-# Xcode's exportArchive is deliberately not used. It re-signs the app bundle but
-# not the Mach-O files staged under Contents/Resources, which would leave the
-# bundled Node signed with one identity inside an app signed with another —
-# notarisation rejects that. Signing every binary here, inside out, keeps the
-# whole bundle consistent.
+# Xcode's own signing is turned off for the build; every binary is signed here,
+# inside out, with the same identity.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -83,19 +80,6 @@ sign() {
   [ -n "$entitlements" ] && args+=(--entitlements "$entitlements")
   codesign "${args[@]}" "$@"
 }
-
-SERVER="$APP/Contents/Resources/server"
-
-# spawn-helper is exec'd by pty.node to set up the terminal's controlling tty;
-# pty.node is dlopen'd by Node. Both are Mach-O and both must carry a signature
-# for the Hardened Runtime to load them.
-while IFS= read -r binary; do
-  echo "  $(basename "$binary")"
-  sign "" "$binary"
-done < <(find "$SERVER/node_modules" -name 'pty.node' -o -name 'spawn-helper')
-
-echo "  node"
-sign macos/AllInOne-macOS/Sidecar.entitlements "$SERVER/bin/node"
 
 # React Native ships its engine and modules as frameworks.
 if [ -d "$APP/Contents/Frameworks" ]; then

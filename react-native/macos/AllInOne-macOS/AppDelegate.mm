@@ -1,5 +1,4 @@
 #import "AppDelegate.h"
-#import "SidecarServer.h"
 #import "AllInOne-Swift.h"
 
 #import <React/RCTBundleURLProvider.h>
@@ -27,9 +26,6 @@ static const int WindowBlurRadius = 30;
   // They will be passed down to the ViewController used by React Native.
   self.initialProps = @{};
   self.dependencyProvider = [RCTAppDependencyProvider new];
-
-  // Before the bridge, so the Code page's first request has somewhere to land.
-  [SidecarServer start];
 
   // Before the bridge so the first notification tap is not lost.
   [PushNotifications configure];
@@ -69,11 +65,6 @@ static const int WindowBlurRadius = 30;
     [self.window makeKeyAndOrderFront:nil];
   }
   return YES;
-}
-
-- (void)applicationWillTerminate:(NSNotification *)notification
-{
-  [SidecarServer stop];
 }
 
 #pragma mark - Remote notifications (forwarded to the PushNotifications module)
