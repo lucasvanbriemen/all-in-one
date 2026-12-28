@@ -27,12 +27,10 @@ module LightsConfig
   # The kind (colour light, sensor, ...) comes from the bridge, so it isn't repeated here.
   # Devices without a room (the thermostat) belong to the whole house.
   DEVICES = {
-    "1-1" => { slug: "bed", name: "Bed lamp", room: "bedroom" },
     "14-1" => { slug: "bedroom-1", name: "Bedroom light 1", room: "bedroom" },
     "15-1" => { slug: "bedroom-2", name: "Bedroom light 2", room: "bedroom" },
     "16-1" => { slug: "bedroom-3", name: "Bedroom light 3", room: "bedroom" },
     "27-2" => { slug: "bedroom-motion", name: "Bedroom motion", room: "bedroom" },
-    "2-1" => { slug: "living-room", name: "Living room lamp", room: "living-room" },
     "9-1" => { slug: "living-room-2", name: "Living room light", room: "living-room" },
     "22-1" => { slug: "tv-1", name: "TV lamp 1", room: "living-room" },
     "23-1" => { slug: "tv-2", name: "TV lamp 2", room: "living-room" },
@@ -80,7 +78,6 @@ module LightsConfig
       name: "Golden hour",
       room: "living-room",
       devices: {
-        "living-room" => { hex: "#FFA640", brightness: 200 },
         "living-room-2" => { mireds: 454, brightness: 110 },
         "tv-1" => { hex: "#FFA235", brightness: 160 },
         "tv-2" => { mireds: 454, brightness: 130 },
@@ -92,7 +89,6 @@ module LightsConfig
       name: "Cozy",
       room: "living-room",
       devices: {
-        "living-room" => { hex: "#FFA54F", brightness: 120 },
         "living-room-2" => { on: false },
         "tv-1" => { hex: "#FFA347", brightness: 90 },
         "tv-2" => { mireds: 454, brightness: 50 },
@@ -105,7 +101,6 @@ module LightsConfig
       room: "living-room",
       devices: {
         "dining-room" => { hex: "#FFB46B", brightness: 230 },
-        "living-room" => { hex: "#FFAA55", brightness: 70 },
         "living-room-2" => { on: false },
         "tv-1" => { hex: "#FFA347", brightness: 50 },
         "tv-2" => { on: false }
@@ -117,7 +112,6 @@ module LightsConfig
       room: "living-room",
       devices: {
         "tv-1" => { hex: "#3B2BFF", brightness: 70 },
-        "living-room" => { hex: "#4A3BFF", brightness: 25 },
         "living-room-2" => { on: false },
         "tv-2" => { on: false },
         "dining-room" => { on: false }
@@ -128,7 +122,6 @@ module LightsConfig
       name: "Aurora",
       room: "living-room",
       devices: {
-        "living-room" => { hex: "#2BD9A8", brightness: 140 },
         "living-room-2" => { on: false },
         "tv-1" => { hex: "#3A6BFF", brightness: 140 },
         "tv-2" => { on: false },
@@ -140,7 +133,6 @@ module LightsConfig
       name: "Bright",
       room: "living-room",
       devices: {
-        "living-room" => { hex: "#FFFFFF", brightness: 254 },
         "living-room-2" => { mireds: 250, brightness: 254 },
         "tv-1" => { hex: "#FFFFFF", brightness: 254 },
         "tv-2" => { mireds: 250, brightness: 254 },
@@ -180,34 +172,36 @@ module LightsConfig
       name: "Read",
       room: "bedroom",
       devices: {
-        "bed" => { hex: "#FFC58A", brightness: 210 },
-        "bedroom-1" => { on: false },
-        "bedroom-2" => { on: false },
-        "bedroom-3" => { on: false }
+        "bedroom-1" => { mireds: 400, brightness: 180 },
+        "bedroom-2" => { mireds: 400, brightness: 180 },
+        "bedroom-3" => { mireds: 400, brightness: 180 }
       }
     },
     {
       name: "Unwind",
       room: "bedroom",
       devices: {
-        "bed" => { hex: "#FFAA55", brightness: 90 },
-        "bedroom-1" => { mireds: 454, brightness: 20 },
-        "bedroom-2" => { mireds: 454, brightness: 20 },
-        "bedroom-3" => { mireds: 454, brightness: 20 }
+        "bedroom-1" => { mireds: 454, brightness: 50 },
+        "bedroom-2" => { mireds: 454, brightness: 50 },
+        "bedroom-3" => { mireds: 454, brightness: 50 }
       }
     },
     {
       name: "Sleep",
       room: "bedroom",
       devices: {
-        "bed" => { hex: "#FFD700", brightness: 80 }
+        "bedroom-1" => { mireds: 454, brightness: 10 },
+        "bedroom-2" => { mireds: 454, brightness: 10 },
+        "bedroom-3" => { mireds: 454, brightness: 10 }
       }
     },
     {
       name: "Wake",
       room: "bedroom",
       devices: {
-        "bed" => { hex: "#FFFFFF", brightness: 254 }
+        "bedroom-1" => { mireds: 250, brightness: 254 },
+        "bedroom-2" => { mireds: 250, brightness: 254 },
+        "bedroom-3" => { mireds: 250, brightness: 254 }
       }
     },
     {
@@ -295,7 +289,7 @@ module LightsConfig
       when: { at: "sunrise+30" },
       only_if: { at_home: true },
       then: {
-        lights: %w[living-room living-room-2 tv-1 tv-2 dining-room office-1 office-2 office-3 hallway-1 hallway-2 hallway-3],
+        lights: %w[living-room-2 tv-1 tv-2 dining-room office-1 office-2 office-3 hallway-1 hallway-2 hallway-3],
         on: false
       }
     },

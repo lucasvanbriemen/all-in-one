@@ -21,15 +21,15 @@ class Display::StatusTest < ActiveSupport::TestCase
     assert_not status("21:00")[:night]
     assert status("23:30")[:night]
 
-    report "2-1", "isTurnedOn", true
+    report "22-1", "isTurnedOn", true
     assert_not status("23:30")[:night]
   end
 
   test "rooms with a light on, with their lamps' colours" do
     assert_empty status("21:00")[:rooms]
 
-    report "2-1", "isTurnedOn", true
-    report "2-1", "currentHex", "#FFA640"
+    report "22-1", "isTurnedOn", true
+    report "22-1", "currentHex", "#FFA640"
     report "24-1", "isTurnedOn", false
     assert_equal [ { name: "Living room", lamps: [ { "currentHex" => "#FFA640" } ] } ], status("21:00")[:rooms]
   end

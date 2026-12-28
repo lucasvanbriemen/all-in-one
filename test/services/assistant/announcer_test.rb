@@ -95,6 +95,16 @@ class Assistant::AnnouncerTest < ActiveSupport::TestCase
     assert_equal [ "⏰ Time to wake up" ], Notification.pluck(:title)
   end
 
+  test "the bedroom lights come up slowly before the alarm" do
+    changes = []
+    fake(Alarm, :plan_daily!) { |*| nil }
+    fake(Lights::Bridge, :change) { |id, change| changes << [ id, change ] }
+    Alarm.create!(wake_at: ZONE.parse("2026-12-29 07:00"))
+
+    AlarmClockJob.perform_now(ZONE.parse("2026-12-29 06:50"))
+    assert_equal %w[14-1 15-1 16-1].map { |id| [ id, { on: true, brightness: 127, mireds: 454 } ] }, changes
+  end
+
   test "the alarm clock prepares the briefing a few minutes ahead" do
     fake(Alarm, :plan_daily!) { |*| nil }
     fake(Lights::Bridge, :change) { |*, **| nil }

@@ -4,8 +4,9 @@
 class AlarmClockJob < ApplicationJob
   queue_as :default
 
-  # A warm start for colour lights; the Wake scene takes over at the end.
+  # A warm start; the Wake scene takes over at the end.
   SUNRISE_HEX = "#FFAA55".freeze
+  SUNRISE_MIREDS = 454
   # An alarm the server slept through isn't rung at lunchtime.
   TOO_LATE = 15.minutes
 
@@ -50,6 +51,7 @@ class AlarmClockJob < ApplicationJob
       brightness = [ (target.fetch(:brightness, 254) * progress).round, 1 ].max
       change = { on: true, brightness: brightness }
       change[:hex] = SUNRISE_HEX if target[:hex]
+      change[:mireds] = SUNRISE_MIREDS if target[:mireds]
       Lights::Bridge.change(id, change)
     end
   rescue Lights::Bridge::Error => error

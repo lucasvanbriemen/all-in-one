@@ -14,8 +14,8 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     Lights::Bridge.define_singleton_method(:change) { |id, changes| calls << [ :change, id, changes ] }
     Lights::Bridge.define_singleton_method(:change_many) { |ids, changes| calls << [ :change_many, ids, changes ] }
 
-    report "1-1", "color_light", "isTurnedOn", true
-    report "2-1", "color_light", "isTurnedOn", true
+    report "14-1", "white_light", "isTurnedOn", true
+    report "22-1", "color_light", "isTurnedOn", true
     report THERMOSTAT_ID, "thermostat", "setpoint", 20.5
   end
 
@@ -28,7 +28,7 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     phone "home_wifi", false, at: local("12:00")
 
     assert_equal [ "Leaving home" ], phone_event("home_wifi", "false", at: local("12:00"))
-    assert_includes @calls, [ :change_many, [ "1-1", "2-1" ], { on: false } ]
+    assert_includes @calls, [ :change_many, [ "14-1", "22-1" ], { on: false } ]
     assert_includes @calls, [ :change, THERMOSTAT_ID, { setpoint: LightsConfig::HEATING[:away], mode: "heat" } ]
   end
 
@@ -47,7 +47,7 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
   test "coming home after sunset lights the hallway and sets the living room to golden hour" do
     assert_equal [ "Coming home", "Coming home after dark", "Coming home in the evening" ],
       phone_event("home_wifi", true, at: local("18:00"))
-    assert_includes @calls, [ :change, "2-1", { on: true, hex: "#FFA640", brightness: 200 } ]
+    assert_includes @calls, [ :change, "22-1", { on: true, hex: "#FFA235", brightness: 160 } ]
   end
 
   test "coming home in the middle of the night lights only the hallway" do
@@ -106,11 +106,11 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     sunrise = Lights::Sun.sunrise(Date.new(2026, 12, 12))
 
     assert_equal [ "Morning" ], Lights::Automations.tick(sunrise + 30.minutes)
-    assert_includes @calls, [ :change_many, [ "2-1" ], { on: false } ]
+    assert_includes @calls, [ :change_many, [ "22-1" ], { on: false } ]
   end
 
   test "at sunset a dark living room stays dark" do
-    report "2-1", "color_light", "isTurnedOn", false
+    report "22-1", "color_light", "isTurnedOn", false
 
     assert_empty Lights::Automations.tick(Lights::Sun.sunset(Date.new(2026, 12, 12)))
     assert_empty @calls
@@ -243,7 +243,7 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
   end
 
   test "walking into the dark living room sets golden hour without the kitchen" do
-    %w[2-1 9-1 22-1 23-1 8-1 24-1].each { |id| report id, "white_light", "isTurnedOn", false }
+    %w[9-1 22-1 23-1 8-1 24-1].each { |id| report id, "white_light", "isTurnedOn", false }
 
     assert_equal [ "Living room motion" ], Lights::Automations.handle(source: :bridge, device_id: "28-2", attribute: "occupied", value: true, at: local("18:00"))
     assert_includes @calls, [ :change, "8-1", { on: true, hex: "#FFB067", brightness: 170 } ]
@@ -265,15 +265,15 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
   end
 
   test "the bedroom lights up in the evening but never at night" do
-    %w[1-1 14-1 15-1 16-1].each { |id| report id, "white_light", "isTurnedOn", false }
+    %w[14-1 15-1 16-1].each { |id| report id, "white_light", "isTurnedOn", false }
 
     assert_equal [ "Bedroom motion" ], Lights::Automations.handle(source: :bridge, device_id: "27-2", attribute: "occupied", value: true, at: local("20:00"))
     assert_empty Lights::Automations.handle(source: :bridge, device_id: "27-2", attribute: "occupied", value: true, at: local("23:30"))
   end
 
   test "an unplugged lamp that was last on doesn't keep the bedroom from lighting up" do
-    report "1-1", "color_light", "reachable", false
-    %w[14-1 15-1 16-1].each { |id| report id, "white_light", "isTurnedOn", false }
+    report "14-1", "white_light", "reachable", false
+    %w[15-1 16-1].each { |id| report id, "white_light", "isTurnedOn", false }
 
     assert_equal [ "Bedroom motion" ], Lights::Automations.handle(source: :bridge, device_id: "27-2", attribute: "occupied", value: true, at: local("20:00"))
   end
@@ -298,7 +298,7 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     DeviceEvent.where(device_id: THERMOSTAT_ID).delete_all
 
     phone_event("home_wifi", false, at: local("12:00"))
-    assert_equal [ [ :change_many, [ "1-1", "2-1" ], { on: false } ] ], @calls
+    assert_equal [ [ :change_many, [ "14-1", "22-1" ], { on: false } ] ], @calls
   end
 
   private
