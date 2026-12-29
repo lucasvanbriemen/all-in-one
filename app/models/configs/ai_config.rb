@@ -56,7 +56,9 @@ module AiConfig
   # The good-morning briefing is made this long before the alarm: about three minutes of work, and some to spare.
   MORNING_PREPARE = 6.minutes
 
-  # The bedroom lights go from off to the "Wake" scene over this long before the alarm.
-  SUNRISE = 20.minutes
-  SUNRISE_ROOM = "bedroom".freeze
+  # At the alarm the bedroom lights go on and off for this long, switching this often. Keep it at
+  # half a second or more: faster flashing can set off seizures, and the lamps can't keep up.
+  WAKE_ROOM = "bedroom".freeze
+  FLASH_FOR = 1.minute
+  FLASH_EVERY = 1.second
 end

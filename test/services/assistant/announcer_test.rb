@@ -109,14 +109,25 @@ class Assistant::AnnouncerTest < ActiveSupport::TestCase
     assert_equal [ "⏰ Time to wake up" ], Notification.pluck(:title)
   end
 
-  test "the bedroom lights come up slowly before the alarm" do
-    changes = []
+  test "at the alarm the bedroom lights flash for a minute and stay on" do
+    changes, flashes = [], []
     fake(Alarm, :plan_daily!) { |*| nil }
-    fake(Lights::Bridge, :change) { |id, change| changes << [ id, change ] }
+    fake(Lights::Bridge, :change) { |id, change| changes << id }
+    fake(Lights::Bridge, :change_many) { |ids, change| flashes << [ ids, change[:on] ] }
+    %w[14-1 15-1 16-1].each { |id| DeviceEvent.create!(device_id: id, device_type: "white_light", attribute_name: "isTurnedOn", value: false, occurred_at: Time.current, created_at: Time.current) }
     Alarm.create!(wake_at: ZONE.parse("2026-12-29 07:00"))
 
-    AlarmClockJob.perform_now(ZONE.parse("2026-12-29 06:50"))
-    assert_equal %w[14-1 15-1 16-1].map { |id| [ id, { on: true, brightness: 127, mireds: 454 } ] }, changes
+    assert_no_enqueued_jobs(only: AlarmFlashJob) { AlarmClockJob.perform_now(ZONE.parse("2026-12-29 06:50")) }
+    assert_empty changes
+    assert_enqueued_with(job: AlarmFlashJob) { AlarmClockJob.perform_now(ZONE.parse("2026-12-29 07:00")) }
+    assert_equal %w[14-1 15-1 16-1], changes
+
+    job, slept = AlarmFlashJob.new, 0
+    job.define_singleton_method(:pause) { slept += AiConfig::FLASH_EVERY }
+    job.perform
+    assert_equal 1.minute, slept
+    assert_equal [ false, true ] * 30 + [ true ], flashes.map(&:last)
+    assert_equal [ %w[14-1 15-1 16-1] ], flashes.map(&:first).uniq
   end
 
   test "the alarm clock prepares the briefing a few minutes ahead" do

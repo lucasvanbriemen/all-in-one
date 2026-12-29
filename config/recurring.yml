@@ -32,7 +32,7 @@ production:
     queue: default
     schedule: every <%= ENV.fetch("IMAP_FETCH_INTERVAL_SECONDS", 15) %> seconds
   
-  # Wake-up alarms: the sunrise in the bedroom, then good morning (see AlarmClockJob).
+  # Wake-up alarms: flashing lights in the bedroom and good morning (see AlarmClockJob).
   alarm_clock:
     class: AlarmClockJob
     queue: default

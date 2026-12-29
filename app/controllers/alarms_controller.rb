@@ -24,7 +24,7 @@ class AlarmsController < ApplicationController
     render json: upcoming
   end
 
-  # POST /alarms/snooze { minutes }: rings again soon, without another sunrise.
+  # POST /alarms/snooze { minutes }: rings again soon (sunrise: false marks it as a snooze).
   def snooze
     minutes = params.fetch(:minutes, 9).to_i.clamp(1, 60)
     Alarm.create!(wake_at: minutes.minutes.from_now, sunrise: false)
