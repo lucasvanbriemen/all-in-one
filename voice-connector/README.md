@@ -7,7 +7,7 @@ Nothing but the alarm between 22:30 and 07:30 (`AiConfig::QUIET_HOURS`).
 Rails (Assistant::Announcer)
   1. facts  -> ai-connector (Claude)       -> a few sentences
   2. words  -> voice-connector (this)      -> a WAV file, chime included
-  3. sound  -> matter-connector on the Pi  -> the speakers in its headphone jack
+  3. sound  -> matter-connector on the Pi  -> the Bluetooth speakers; the alarm: the ones in its headphone jack
 ```
 
 Making speech takes about 7 seconds per second of speech on the server, which has no graphics card. So a greeting
@@ -15,7 +15,11 @@ starts being made when your phone joins the Wi-Fi, and the good-morning briefing
 (`AiConfig::MORNING_PREPARE`). If that briefing isn't there, the alarm plays `voices/wake-up.wav`; if the Pi can't
 play it, you get a push.
 
-**Volume:** `LOUDNESS` in `voice.py`. `voices/wake-up.wav` is a recording, so make it again after changing that.
+**Volume:** per room and softer in the evening: `AiConfig::VOLUMES`. The alarm always plays at full volume. The speech
+itself is `LOUDNESS` in `voice.py`. `voices/wake-up.wav` is a recording, so make it again after changing that.
+
+**Bluetooth speakers:** `SPEAKER_BLUETOOTH=<address>` in the Pi's `~/lamp-bridge/.env`, after pairing them once with
+`bluetoothctl` (needs `bluez-alsa-utils` and `libasound2-plugin-bluez`). If they can't be reached, Jarvis uses the headphone jack.
 
 ## On the server
 

@@ -226,7 +226,7 @@ module LightsConfig
   ].freeze
 
   # Roughly where the house is, for sunrise and sunset (Lights::Sun).
-  HOME = { lat: 51.99, lng: 5.86 }.freeze
+  HOME = { lat: 51.0, lng: 5.87 }.freeze
 
   # Rules that run by themselves. To pause one, comment it out.
   #

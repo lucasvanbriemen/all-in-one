@@ -8,13 +8,13 @@ class Assistant::AnnouncerTest < ActiveSupport::TestCase
   # Nothing here may reach Claude, the voice connector or the real speakers.
   setup do
     [ DeviceEvent, Alarm, Notification ].each(&:delete_all)
-    @played, @made, @broken, @originals = [], [], [], []
-    played, made, broken = @played, @made, @broken
+    @played, @made, @broken, @volumes, @originals = [], [], [], [], []
+    played, made, broken, volumes = @played, @made, @broken, @volumes
     fake(Ai::Connector, :chat) { |**| broken.include?(:claude) ? raise(Ai::Connector::Error.new(503, "down")) : { "reply" => "Hello there." } }
     fake(Ai::Connector, :reset) { |**| nil }
     fake(Assistant::Speaker, :configured?) { true }
     fake(Assistant::Speaker, :make) { |text, chime: "notice"| made << [ text, chime ]; "sound" }
-    fake(Assistant::Speaker, :play) { |audio| broken.include?(:pi) ? raise(Assistant::Speaker::Error, "the Pi isn't reachable") : played << audio }
+    fake(Assistant::Speaker, :play) { |audio, volume: nil| volumes << volume; broken.include?(:pi) ? raise(Assistant::Speaker::Error, "the Pi isn't reachable") : played << audio }
     fake(Weather::Forecast, :weather_for_today) { raise "no weather in tests" }
   end
 
@@ -42,6 +42,20 @@ class Assistant::AnnouncerTest < ActiveSupport::TestCase
     fake(Assistant::Speaker, :make) { |*, **| DeviceEvent.create!(device_id: "iphone", device_type: "phone", attribute_name: "home_wifi", value: false, occurred_at: Time.current, created_at: Time.current); "late" }
     at("18:30") { Assistant::Announcer.new.greet }
     assert_equal [ "sound" ], @played
+  end
+
+  test "he talks as loud as the room you're in needs, softer in the evening, and the alarm ignores that" do
+    seen_in = ->(id) { DeviceEvent.create!(device_id: id, device_type: "motion_sensor", attribute_name: "occupied", value: true, occurred_at: Time.current, created_at: Time.current) }
+    at("18:00") do
+      assert_equal(-10, Assistant::Volume.now)
+      seen_in.call("27-2")
+      Assistant::Announcer.new.greet
+      seen_in.call("28-2")
+      Assistant::Announcer.new.greet
+    end
+    at("21:00") { Assistant::Announcer.new.greet }
+    Assistant::Announcer.new.good_morning(Alarm.create!(wake_at: ZONE.parse("2026-12-29 07:00")))
+    assert_equal [ -2, -18, -21, nil ], @volumes
   end
 
   test "every notification is read out once, whatever it's from, but only at home and not at night" do

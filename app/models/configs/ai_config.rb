@@ -23,12 +23,30 @@ module AiConfig
   # No read-outs (or greetings) at night.
   QUIET_HOURS = [ "22:30", "07:30" ].freeze
 
+  # How loud he talks in the room you're in, in decibels: 0 is his maximum, every -6 sounds clearly softer.
+  # The speakers are in the living room, so further away is louder. Tested with the doors open, 2026-12-29.
+  VOLUMES = {
+    "living-room" => -18,
+    "dining-room" => -18,
+    "kitchen" => -14,
+    "hallway" => -10,
+    "bathroom" => -6,
+    "wc" => -6,
+    "office" => -6,
+    "bedroom" => -2
+  }.freeze
+  # With guests, or before a sensor has seen you.
+  VOLUME_ELSEWHERE = -10
+  # Softer everywhere in the evening, for the neighbours.
+  VOLUME_EVENING = [ "20:00", "07:30" ].freeze
+  VOLUME_EVENING_CHANGE = -3
+
   # Wake-up alarms. Set them by asking ("wake me at 7"), or every week here:
   # { mon: "07:00", tue: "07:00", ... }. Days that aren't listed have no alarm.
   DAILY_ALARMS = {
     mon: "07:00",
     tue: "07:00",
-    wed: "07:00",
+    wed: "05:45",
     thu: "07:00",
     fri: "07:00",
     sat: "07:00",

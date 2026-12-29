@@ -24,7 +24,8 @@ const ROUTES = [
   { method: "POST", path: /^\/devices\/([^/]+)$/, handler: (req, res, id) => changeDevices(req, res, [decodeURIComponent(id)]) },
   // POST /devices { ids: [...], ...change }: rooms, scenes and automations.
   { method: "POST", path: /^\/devices$/, handler: (req, res) => changeDevices(req, res, null) },
-  // POST /play, a WAV file: what Jarvis says (Assistant::Speaker in Rails).
+  // POST /play, a WAV file: what Jarvis says (Assistant::Speaker in Rails). With ?volume=-16 (decibels) it
+  // plays on the Bluetooth speakers, without it on the ones in the headphone jack.
   { method: "POST", path: /^\/play$/, handler: (req, res) => playSound(req, res) },
   // GET /logs: the bridge's last printed lines, newest last (failed commands show up here).
   { method: "GET", path: /^\/logs$/, handler: (req, res) => jsonResponse(res, 200, { lines: logLines }) },
@@ -128,7 +129,8 @@ async function playSound(req, res) {
   const audio = Buffer.concat(chunks);
   if (!isWav(audio)) return jsonResponse(res, 422, { error: "Send a WAV file" });
 
-  play(audio);
+  const volume = parseFloat(new URL(req.url, "http://localhost").searchParams.get("volume"));
+  play(audio, Number.isFinite(volume) ? volume : null);
   jsonResponse(res, 202, { status: "queued" });
 }
 

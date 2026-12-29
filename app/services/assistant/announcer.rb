@@ -102,7 +102,7 @@ module Assistant
       sleep([ not_before - Time.current, 0 ].max) if not_before
       return if quiet? || !Lights::House.new.at_home?
 
-      Speaker.play(audio)
+      Speaker.play(audio, volume: Volume.now)
       Rails.logger.info("[assistant] said: #{text}")
       text
     end

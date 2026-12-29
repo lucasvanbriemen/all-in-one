@@ -18,7 +18,7 @@ module Assistant
       def say(text, chime: "notice")
         return false unless configured? && text.present?
 
-        play(make(text, chime: chime))
+        play(make(text, chime: chime), volume: Volume.now)
       end
 
       # The words as a WAV file.
@@ -27,8 +27,11 @@ module Assistant
                 { "Content-Type" => "application/json", "X-Assistant-Secret" => SECRET }, MAKING_TIMEOUT).body
       end
 
-      def play(audio)
-        send_to("the Pi", URI.join(Lights::Bridge::BASE_URL, "/play"), audio, { "Content-Type" => "audio/wav" }, 20)
+      # volume: decibels (Assistant::Volume), on the Bluetooth speakers. Without it the sound goes to the
+      # ones in the Pi's headphone jack, which are always connected: that's what the alarm uses.
+      def play(audio, volume: nil)
+        path = volume ? "/play?volume=#{volume}" : "/play"
+        send_to("the Pi", URI.join(Lights::Bridge::BASE_URL, path), audio, { "Content-Type" => "audio/wav" }, 20)
         true
       end
 
