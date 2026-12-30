@@ -3,7 +3,6 @@ import {AppState, Platform, StyleSheet, View} from 'react-native';
 import React, { useEffect, useState } from 'react';
 import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import {AiPage} from './components/ai/AiPage';
-import {CodePage} from './components/code/CodePage';
 import {EmailPage} from './components/email/EmailPage';
 import {HomePage} from './components/home/HomePage';
 import {MessagesPage} from './components/messages/MessagesPage';
@@ -23,7 +22,6 @@ import {colorWithTransparency, useColor} from './components/theme';
 const APPLICATIONS = {
   email: EmailPage,
   home: HomePage,
-  code: CodePage,
   music: MusicPage,
   money: MoneyPage,
   messages: MessagesPage,

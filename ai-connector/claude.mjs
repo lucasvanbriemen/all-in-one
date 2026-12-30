@@ -1,7 +1,6 @@
 // Claude Code running in the background as the brain: one `claude -p` process per
 // conversation, kept alive and fed in stream-json, so it uses the Claude Code login on
 // this machine (no API key) and remembers the conversation itself.
-// Same approach as the voice prototype's brain.py.
 import { spawn } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";

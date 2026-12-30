@@ -15,8 +15,8 @@ class LightsControllerTest < ActionDispatch::IntegrationTest
     Lights::Bridge.define_singleton_method(:change_many) { |ids, changes| calls << [ :change_many, ids, changes ] }
 
     DeviceEvent.delete_all
-    report "1-1", "color_light", "isTurnedOn", true
-    report "1-1", "color_light", "currentHex", "#ff8800"
+    report "14-1", "color_light", "isTurnedOn", true
+    report "14-1", "color_light", "currentHex", "#ff8800"
   end
 
   teardown do
@@ -42,9 +42,9 @@ class LightsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "a device is changed by slug, passing on only what the bridge understands" do
-    post "/lights/devices/bed", params: { brightness: 120, hex: "#00ff00", sneaky: 1 }, headers: headers, as: :json
+    post "/lights/devices/bedroom-1", params: { brightness: 120, hex: "#00ff00", sneaky: 1 }, headers: headers, as: :json
     assert_response :accepted
-    assert_equal [ [ :change, "1-1", { brightness: 120, hex: "#00ff00" } ] ], @calls
+    assert_equal [ [ :change, "14-1", { brightness: 120, hex: "#00ff00" } ] ], @calls
   end
 
   test "an unknown device or room is a 404" do
@@ -57,19 +57,19 @@ class LightsControllerTest < ActionDispatch::IntegrationTest
   test "a room only changes its lights" do
     post "/lights/rooms/bedroom", params: { on: false }, headers: headers, as: :json
     assert_response :accepted
-    assert_equal [ [ :change_many, [ "1-1" ], { on: false } ] ], @calls
+    assert_equal [ [ :change_many, [ "14-1" ], { on: false } ] ], @calls
   end
 
   test "a scene turns each of its lights on with its settings" do
     post "/lights/scenes", params: { name: "Sleep" }, headers: headers, as: :json
     assert_response :accepted
-    assert_equal [ [ :change, "1-1", { on: true, hex: "#FFD700", brightness: 80 } ] ], @calls
+    assert_equal %w[14-1 15-1 16-1].map { |id| [ :change, id, { on: true, mireds: 454, brightness: 10 } ] }, @calls
   end
 
   test "an unreachable bridge is a 502" do
     Lights::Bridge.define_singleton_method(:change) { |*| raise Lights::Bridge::Error, "bridge unreachable" }
 
-    post "/lights/devices/bed", params: { on: true }, headers: headers, as: :json
+    post "/lights/devices/bedroom-1", params: { on: true }, headers: headers, as: :json
     assert_response :bad_gateway
   end
 

@@ -4,21 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Frame</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
+    @font-face { font-family: Inter; font-weight: 100 900; src: url("<%= asset_url('frame/inter-latin.woff2') %>") format("woff2"); }
+    .clock, .caption { text-shadow: 0 1px 5px #10203580; }
     html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
     #frame { width: 1920px; height: 1080px; position: relative; overflow: hidden; transform-origin: 0 0;
              font-family: Inter, system-ui, sans-serif; color: #fff; }
     #frame > * { position: absolute; }
     .layer { inset: 0; }
-    .round { border-radius: 50%; transform: translate(-50%, -50%); }
     .clock { left: 104px; top: 92px; }
     .clock p { margin: 0; }
     .time { font-size: 168px; font-weight: 300; line-height: 1; letter-spacing: -4px; }
     .date { margin-top: 14px !important; font-size: 34px; opacity: 0.85; }
-    .caption { right: 104px; top: 104px; margin: 0; width: 460px; text-align: right; font-size: 22px; line-height: 1.5; opacity: 0.75; }
+    .caption { right: 104px; top: 104px; margin: 0; width: 460px; text-align: right; font-size: 22px; line-height: 1.5; opacity: 0.96; }
     .cards { left: 104px; right: 104px; bottom: 96px; display: grid; grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr)); gap: 28px; }
     .card { padding: 34px 36px; border-radius: 32px; border: 1.5px solid rgba(255, 255, 255, 0.22);
             backdrop-filter: blur(30px) saturate(140%); -webkit-backdrop-filter: blur(30px) saturate(140%);
@@ -59,15 +57,16 @@
     const rise = S.sunrise, set = S.sunset, noon = (rise + set) / 2;
     const decl = -23.44 * Math.cos((2 * Math.PI / 365) * (doy + 10));
     const peak = 90 - lat + decl;
-    const elev = Math.asin(Math.sin(lat * rad) * Math.sin(decl * rad) + Math.cos(lat * rad) * Math.cos(decl * rad) * Math.cos(15 * (hour - noon) * rad)) / rad;
+    const altitude = t => Math.asin(Math.sin(lat * rad) * Math.sin(decl * rad) + Math.cos(lat * rad) * Math.cos(decl * rad) * Math.cos(15 * (t - noon) * rad)) / rad;
+    const elev = altitude(hour);
     const summer = clamp((peak - 14.6) / (61.3 - 14.6), 0, 1);
 
     // Sky colours by the sun's height, greyed by cloud.
     const keys = [
-      [-18, "#060a17", "#10182f"], [-8, "#121a3c", "#36386a"], [-3, "#27397a", "#cf7c6c"],
-      [1, "#4a6dad", "#f0a676"], [6, "#5a8ecf", "#f0d0ad"],
+      [-18, "#030919", "#324f72"], [-8, "#121a3c", "#36386a"], [-3, "#27397a", "#cf7c6c"],
+      [1, "#20203e", "#ff8447"], [6, "#2b5377", "#ffd7a3"],
       [15, mix("#5b8fcc", "#2f7ee6", summer), mix("#cfe0ef", "#bfe0fa", summer)],
-      [40, mix("#5b8fcc", "#1f6fe0", summer), mix("#cfe0ef", "#b6dcfb", summer)]
+      [40, mix("#5b8fcc", "#07467e", summer), mix("#cfe0ef", "#d5ecfa", summer)]
     ];
     let top = keys[0][1], hor = keys[0][2];
     for (let i = 0; i < keys.length - 1; i++) {
@@ -81,48 +80,232 @@
       top = mix(top, mix(grey, "#000000", weather === "rain" ? 0.25 : 0), amt);
       hor = mix(hor, grey, amt);
     }
-    const bright = elev > 4 && weather === "clear";
-    const ink = bright ? "#122033" : "#ffffff";
     const night = (c, extra = 0) => mix(c, "#0a0e16", clamp(dark * 0.82 + extra, 0, 1));
 
     const sunT = clamp((hour - rise) / (set - rise), -0.08, 1.08);
     const sunX = 140 + sunT * 1640, sunY = 700 - elev * 9.5;
     const showSun = elev > 0 && weather !== "rain" && weather !== "snow";
-    const glowAmt = clamp(1 - Math.abs(elev) / 10, 0, 1) * (weather === "clear" ? 0.55 : 0.2);
-
     const nightLen = 24 - (set - rise);
     const nightT = ((hour - set + 24) % 24) / nightLen;
     const showMoon = elev < -4 && (weather === "clear" || weather === "cloudy");
-    const moonVisible = showMoon && phase > 0.06 && phase < 0.94;
     const moonX = 200 + nightT * 1520, moonY = 700 - Math.sin(Math.PI * clamp(nightT, 0, 1)) * 480;
-    const lit = 1 - Math.abs(phase - 0.5) * 2;
-
     const starVis = (weather === "clear" ? 1 : weather === "cloudy" ? 0.25 : 0) * clamp((dark - 0.5) * 2, 0, 1);
 
-    let html = `<div class="layer" style="background: linear-gradient(180deg, ${top} 0%, ${mix(top, hor, 0.5)} 55%, ${hor} 100%)"></div>`;
-    if (starVis > 0) for (let i = 0; i < 90; i++) {
-      const r = 1.5 + hash(i, 3) * 2.5;
-      html += `<div style="left:${(hash(i, 1) * 1920).toFixed(0)}px;top:${(hash(i, 2) * 700).toFixed(0)}px;width:${r}px;height:${r}px;border-radius:50%;background:#fff;opacity:${((0.3 + hash(i, 4) * 0.7) * starVis).toFixed(2)}"></div>`;
+    const canvas = document.createElement("canvas");
+    canvas.width = 1920;
+    canvas.height = 1080;
+    const ctx = canvas.getContext("2d", { alpha: false });
+    const unit = v => clamp(v, 0, 1);
+    const clear = weather === "clear", rain = weather === "rain", snowy = weather === "snow";
+    const twilight = unit(1 - Math.abs(elev) / 14);
+    const lunar = unit((-elev - 4) / 5);
+    const lit = (1 - Math.cos(phase * 2 * Math.PI)) / 2;
+    const lx = sunX + (moonX - sunX) * lunar, ly = sunY + (moonY - sunY) * lunar;
+    const power = (clear ? 1 : rain ? 0.1 : 0.25) * (unit((elev + 5) / 6) + lunar * lit * 0.38);
+    const light = mix(mix("#fff5d5", "#ffae67", twilight), "#bddaff", lunar);
+    const gradient = (g, stops) => {
+      stops.forEach(([p, c]) => g.addColorStop(p, c));
+      return g;
+    };
+    function halo(x, y, w, h, color, strength) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(w, h);
+      ctx.globalAlpha = strength;
+      ctx.fillStyle = gradient(ctx.createRadialGradient(0, 0, 0, 0, 0, 1),
+        [[0, color], [0.35, color + "76"], [1, color + "00"]]);
+      ctx.fillRect(-1, -1, 2, 2);
+      ctx.restore();
     }
-    html += `<div class="round" style="left:${sunX.toFixed(0)}px;top:760px;width:1400px;height:700px;background:radial-gradient(closest-side, rgba(255,170,110,${glowAmt.toFixed(2)}), rgba(255,170,110,0))"></div>`;
+
+    // Smooth value noise. Cache lattice corners to keep the octave loop cheap on ARM.
+    const lattice = Float32Array.from({ length: 65536 }, (_, i) => hash(i, 76));
+    function noise(x, y) {
+      const i = Math.floor(x), j = Math.floor(y), p = i + j * 379;
+      const a = (x - i) ** 2 * (3 - 2 * (x - i)), b = (y - j) ** 2 * (3 - 2 * (y - j));
+      return (1 - b) * (lattice[p & 65535] * (1 - a) + lattice[(p + 1) & 65535] * a)
+        + b * (lattice[(p + 379) & 65535] * (1 - a) + lattice[(p + 380) & 65535] * a);
+    }
+    function cloudNoise(x, y) {
+      let sum = 0, amp = 0.46;
+      for (let k = 0; k < 7; k++) {
+        sum += amp * noise(x, y);
+        [x, y] = [1.73 * x + 1.07 * y + 71, 1.73 * y - 1.07 * x];
+        amp *= 0.55;
+      }
+      return sum;
+    }
+
+    ctx.fillStyle = gradient(ctx.createLinearGradient(0, 0, 0, 735), [
+      [0, top], [0.45, mix(top, hor, 0.18)], [0.8, mix(top, hor, 0.72)], [1, hor]
+    ]);
+    ctx.fillRect(0, 0, 1920, 1080);
+    halo(lx, ly, 920, 740, light, power * 0.45);
+    halo(sunX, 680, 1250, 460, "#ff9452", twilight * power * (1 - lunar) * 0.73);
+    // A broad, oblique star field with broken lanes of interstellar dust.
+    if (starVis) {
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      for (let i = 0; i < 5900; i++) {
+        const y = hash(i, 116) * 680;
+        const offset = (hash(i, 117) + hash(i, 118) - 1) * 420;
+        const x = 1190 + offset - y * 1.17;
+        const dust = noise(x / 88, y / 70) + noise(x / 32, y / 21) * 0.45;
+        const strength = starVis * unit(dust - 0.3) * (1 - y / 745);
+        if (i < 560) halo(x, y, 81, 55, i % 3 ? "#91bbef" : "#ffd5c1", strength * 0.065);
+        ctx.globalAlpha = strength * hash(i, 119);
+        ctx.fillStyle = "#dce9ff";
+        ctx.fillRect(x, y, 1, 1);
+      }
+      ctx.restore();
+    }
+    for (let i = 0; i < 1150 && starVis; i++) {
+      const x = hash(i, 1) * 1920, y = hash(i, 2) * 700;
+      const f = hash(i, 3) ** 6, size = 0.65 + f * 1.65;
+      ctx.globalAlpha = starVis * (0.32 + f * 0.68) * (1 - y / 850);
+      ctx.fillStyle = ["#ffdeb4", "#cadfff", "#fffdfa"][i % 3];
+      ctx.fillRect(x, y, size, size);
+      if (f > 0.84) halo(x + 1, y + 1, 5, 5, "#bedaef", ctx.globalAlpha * 0.38);
+    }
+    ctx.globalAlpha = 1;
     if (showSun) {
-      html += `<div class="round" style="left:${sunX.toFixed(0)}px;top:${sunY.toFixed(0)}px;width:420px;height:420px;background:radial-gradient(circle, rgba(255,240,205,0.55) 0%, rgba(255,214,150,0.18) 35%, rgba(255,214,150,0) 70%)"></div>`;
-      html += `<div class="round" style="left:${sunX.toFixed(0)}px;top:${sunY.toFixed(0)}px;width:92px;height:92px;background:${mix("#ff9a5a", "#fff6e0", clamp(elev / 10, 0, 1))}"></div>`;
+      ctx.save();
+      halo(sunX, sunY, 350, 350, light, power * 0.8 * unit(elev / 2));
+      halo(sunX, sunY, 105, 105, "#fffad9", power * unit(elev / 2));
+      ctx.globalAlpha = unit(elev / 1.4);
+      ctx.fillStyle = "#fffef3";
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 31, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
-    if (moonVisible) {
-      html += `<div class="round" style="left:${moonX.toFixed(0)}px;top:${moonY.toFixed(0)}px;width:260px;height:260px;background:radial-gradient(circle, rgba(220,228,255,0.22) 0%, rgba(220,228,255,0) 65%)"></div>`;
-      html += `<div class="round" style="left:${moonX.toFixed(0)}px;top:${moonY.toFixed(0)}px;width:76px;height:76px;overflow:hidden;background:#efeadb"><div style="position:absolute;inset:-2px;border-radius:50%;background:${top};transform:translateX(${((phase < 0.5 ? -1 : 1) * (lit * 84 + 2)).toFixed(0)}px)"></div></div>`;
+    if (showMoon) {
+      halo(moonX, moonY, 168, 168, "#dce7ff", lunar * lit * 0.32);
+      // Dot the hemisphere normal with the incoming solar direction.
+      const angle = phase * Math.PI * 2;
+      ctx.globalAlpha = lunar;
+      for (let y = -38; y <= 38; y++) for (let x = -38; x <= 38; x++) {
+        const z = Math.sqrt(38 ** 2 - x * x - y * y);
+        if (!Number.isFinite(z)) continue;
+        const incidence = (x * Math.sin(angle) - z * Math.cos(angle)) / 38;
+        const maria = unit((cloudNoise(x / 14 + 5, y / 17) - 0.42) * 5);
+        ctx.fillStyle = mix("#283445", "#fff9e6", (1 - 0.22 * maria) * unit(incidence * 9) ** 0.5);
+        ctx.fillRect(Math.round(moonX) + x, Math.round(moonY) + y, 1, 1);
+      }
+      ctx.globalAlpha = 1;
     }
 
-    // Clouds.
-    const cloudSpots = [[1500, 140, 640, 150], [120, 260, 720, 170], [880, 90, 560, 120], [1180, 360, 820, 190], [340, 470, 760, 160], [1560, 520, 620, 150], [-120, 640, 700, 160], [760, 610, 900, 170], [1300, 700, 760, 140]];
-    const lightCloud = mix(mix("#ffffff", hor, 0.35), "#272c3d", dark);
-    const cloudColor = weather === "rain" ? mix(lightCloud, "#3c4350", 0.5) : lightCloud;
-    cloudSpots.slice(0, weather === "clear" ? 2 : weather === "rain" ? 9 : 8).forEach(([x, y, w, h], i) => {
-      html += `<div style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:50%;background:${cloudColor};opacity:${weather === "clear" ? 0.3 : (0.6 + hash(i, 9) * 0.2).toFixed(2)};filter:blur(${weather === "clear" ? 40 : 28}px)"></div>`;
-    });
-
+    // Perspective compresses the cloud deck towards the horizon. Sample optical
+    // depth a second time towards the light to distinguish lit rims from bases.
+    const deck = document.createElement("canvas");
+    deck.width = 960;
+    deck.height = 370;
+    const dc = deck.getContext("2d"), pixels = dc.createImageData(960, 370);
+    const shade = hex(mix(rain ? "#394858" : snowy ? "#8293a6" : "#657589", "#101827", dark));
+    const silver = hex(mix(mix("#fffcf4", light, twilight), "#546982", dark));
+    const density = new Float32Array(960 * 370);
+    for (let y = 0; y < 370; y++) {
+      const depth = 1 + 3 * (y / 370) ** 3;
+      for (let x = 0; x < 960; x++) {
+        const u = (x - 480) * depth / 185, v = y * depth / 124 + doy / 90;
+        const warp = noise(u, v);
+        density[y * 960 + x] = clear
+          ? cloudNoise(u + warp, v * 3.7 + warp * 1.6 + u * 0.52)
+          : cloudNoise(u + warp * 0.65, v + warp * 0.42);
+      }
+    }
+    for (let p = 0; p < density.length; p++) {
+      const x = p % 960, y = Math.floor(p / 960), d = density[p];
+      const dx = lx / 2 - x, dy = ly / 2 - y, dist = Math.sqrt(dx * dx + dy * dy);
+      const step = 12 / (dist + 12);
+      const facing = density[clamp(Math.round(y + dy * step), 0, 369) * 960 + clamp(Math.round(x + dx * step), 0, 959)];
+      const brightness = unit(1.07 - d * 1.4 + (d - facing) * 1.7 + 0.48 / (1 + dist / 115) - (rain ? 0.23 : 0));
+      for (let k = 0; k < 3; k++) pixels.data[p * 4 + k] = shade[k] + (silver[k] - shade[k]) * brightness;
+      const cover = clear ? unit((d - 0.52) * 3) * 0.58 : rain || snowy ? 1 : unit((d - 0.14) * 4);
+      pixels.data[p * 4 + 3] = 255 * cover * unit((370 - y) / 120);
+    }
+    dc.putImageData(pixels, 0, 0);
+    ctx.drawImage(deck, 0, 0, 1920, 740);
+    // A second, lower cloud bank. Integrate density along the light direction
+    // so the sun can pick out a thin silver lining around a shaded core.
+    const lowShade = hex(mix(mix("#6f859c", "#67495c", twilight), "#111c35", dark));
+    const lowLight = hex(mix(mix("#fffefa", "#ffba76", twilight), "#708daa", dark));
+    const strength = clear ? 0.87 - dark * 0.64 : 0.43;
+    for (let y = 0; y < 350; y++) {
+      const z = y / 350;
+      for (let x = 0; x < 960; x++) {
+        const u = x / 126 + 13, v = y / 68 + doy / 170;
+        const billow = cloudNoise(u, v + noise(u, v) * 0.65);
+        const bank = noise(x / 290 + 2, y / 125 + 19);
+        density[y * 960 + x] = billow + bank * 0.24 - (clear ? 0.64 : 0.57)
+          - 0.24 * (z - 0.4) ** 2 - 0.1 * unit(1 - Math.abs(x - 480) / 310);
+      }
+    }
+    const lightSteps = [3, 9, 21, 40];
+    pixels.data.fill(0);
+    for (let p = 0; p < 350 * 960; p++) {
+      const d = density[p];
+      if (d < -0.035) continue;
+      const x = p % 960, y = Math.floor(p / 960);
+      const dx = lx / 2 - x, dy = ly / 2 - y, distance = Math.sqrt(dx * dx + dy * dy) + 1;
+      let optical = 0;
+      for (const step of lightSteps) {
+        const sx = clamp(Math.round(x + step * dx / distance), 0, 959);
+        const sy = clamp(Math.round(y + step * dy / distance), 0, 349);
+        optical += Math.max(0, density[sy * 960 + sx]);
+      }
+      const litEdge = unit(1.02 - 1.65 * optical - 1.5 * d + 0.18 * dy / distance);
+      for (let k = 0; k < 3; k++) {
+        pixels.data[4 * p + k] = lowShade[k] + (lowLight[k] - lowShade[k]) * litEdge;
+      }
+      pixels.data[4 * p + 3] = 255 * strength * unit((d + 0.035) * 12)
+        * unit((350 - y) / 118) * unit(distance / 68);
+    }
+    dc.putImageData(pixels, 0, 0);
+    ctx.drawImage(deck, 0, 0, 1920, 740);
+    // Light shafts through gaps in the lower cloud layer. Sample in angular
+    // coordinates so that every shaft converges on the moving source.
+    const beam = hex(light);
+    const beams = power * (0.12 + 0.46 * twilight);
+    if (beams > 0) {
+      for (let p = 0; p < density.length; p++) {
+        const x = p % 960 - lx / 2, y = Math.floor(p / 960) - ly / 2;
+        const dist = Math.sqrt(x * x + y * y);
+        const angle = Math.acos(clamp(x / (dist || 1), -1, 1)) + Math.PI;
+        const scatter = unit((noise(angle * 6, 79) * 0.63 + noise(angle * 21, 86) * 0.37 - 0.32) * 1.75);
+        pixels.data[4 * p] = beam[0];
+        pixels.data[4 * p + 1] = beam[1];
+        pixels.data[4 * p + 2] = beam[2];
+        pixels.data[4 * p + 3] = 255 * beams * scatter * unit(dist / 80) * unit(1 - dist / 565)
+          * unit((370 - Math.floor(p / 960)) / 56);
+      }
+      dc.putImageData(pixels, 0, 0);
+      ctx.drawImage(deck, 0, 0, 1920, 740);
+    }
+    // Tiny, foreshortened silhouettes give the open sky a sense of scale.
+    if (clear && dark < 1) {
+      ctx.save();
+      ctx.fillStyle = "#182234";
+      for (let i = 0; i < 11; i++) {
+        const x = 1060 + hash(i, 230) * 295;
+        const y = 233 + Math.abs(x - 1260) * 0.23 + hash(i, 231) * 46;
+        const span = 3 + hash(i, 232) * 8;
+        const tip = (hash(i, 233) - 0.68) * span;
+        ctx.globalAlpha = (1 - dark) * (0.22 + span / 24);
+        ctx.beginPath();
+        ctx.moveTo(x - span, y + tip);
+        ctx.quadraticCurveTo(x - span * 0.35, y - 3, x, y);
+        ctx.quadraticCurveTo(x + span * 0.45, y - 3, x + span, y + tip - 1);
+        ctx.quadraticCurveTo(x + span * 0.38, y - 2, x, y + span * 0.25);
+        ctx.quadraticCurveTo(x - span * 0.35, y - 2, x - span, y + tip);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    let html = "";
     // The aurora: a ribbon per genre, as wide as the minutes listened each day of the month.
+    const daytime = hour >= rise && hour < set;
+    const aurora = daytime ? 0 : unit(((hour - set + 24) % 24) * 2) * unit(((rise - hour + 24) % 24) * 2);
     const M = S.music, segs = [
       ["Metal", "#c58cff", 3], ["Rock", "#ff6b4a", 0], ["", "#cfd8e6", 4], ["Pop", "#ff8fc7", 1], ["Alternative", "#7fb2ff", 2]
     ];
@@ -140,19 +323,21 @@
     const totals = vals[0].map((_, i) => vals.reduce((s, v) => s + v[i], 0));
     const scale = 330 / Math.max(...totals, 1);
     const mid = (i) => 520 + 34 * Math.sin((i / N) * Math.PI * 2.2 + 0.8);
-    const smooth = (p) => {
-      let d = "";
-      for (let i = 0; i < p.length - 1; i++) {
-        const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
-        d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
-      }
-      return d;
-    };
-    // Stop just after today: the rest of the month is still empty sky.
+    // Evaluate the original cubic boundaries at each column, keeping the
+    // data envelope independent of the light that fades above it.
+    function boundary(points, i, t) {
+      const a = points[i][1], b = points[i + 1][1];
+      const m = (b - points[Math.max(0, i - 1)][1]) / 2;
+      const n = (points[Math.min(last, i + 2)][1] - a) / 2;
+      return a + t * (m + t * (3 * (b - a) - 2 * m - n + t * (2 * (a - b) + m + n)));
+    }
     const last = Math.min(N, Math.ceil(((filled + 0.5) * N) / slots));
     const cum = totals.map(() => 0), labels = [];
-    let ribbons = "", glows = "";
-    segs.forEach(([name, c], k) => {
+    const curtain = document.createElement("canvas");
+    curtain.width = 1920;
+    curtain.height = 730;
+    const bands = curtain.getContext("2d");
+    if (aurora) segs.forEach(([name, c], k) => {
       const topP = [], botP = [];
       for (let i = 0; i <= last; i++) {
         const y0 = mid(i) - (totals[i] * scale) / 2 + cum[i] * scale;
@@ -163,33 +348,374 @@
       let pk = 0;
       vals[k].forEach((v, i) => { if (v > vals[k][pk]) pk = i; });
       if (name && vals[k][pk] > 0 && X(pk) > 260 && X(pk) < 1700) labels.push({ name, v: vals[k][pk], x: X(pk), y: (topP[pk][1] + botP[pk][1]) / 2 + 8 });
-      if (!(vals[k][pk] > 0)) return; // a genre with nothing played that month draws nothing
-      const back = botP.slice().reverse();
-      const start = (p) => `M${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
-      const d = start(topP[0]) + smooth(topP) + ` L${back[0][0].toFixed(1)} ${back[0][1].toFixed(1)}` + smooth(back) + " Z";
-      glows += `<path d="${d}" fill="${c}"/>`;
-      ribbons += `<path d="${d}" fill="${c}" opacity="${dark > 0.35 ? 0.62 : 0.78}"/><path d="${start(topP[0]) + smooth(topP)}" fill="none" stroke="${mix(c, "#ffffff", 0.6)}" stroke-width="1.5" opacity="0.6"/>`;
+      if (!(vals[k][pk] > 0)) return;
+      c = mix(c, ["#af93ee", "#ffa47d", "#d4ffeb", "#ed91c3", "#5fe3d9"][k], dark);
+      const rim = mix(c, "#fffdea", 0.48);
+      for (let x = 60; x < X(last); x++) {
+        const sample = (x - 60) * N / 1800, i = Math.floor(sample), t = sample - i;
+        const a = boundary(topP, i, t), b = boundary(botP, i, t);
+        if (b <= a) continue;
+        const fold = noise(x / 59, k * 7 + 34);
+        const ray = fold * 0.39 + noise(x / 12, k * 7) * 0.31 + noise(x / 3, k * 11) * 0.19 + hash(x, k) * 0.11;
+        bands.globalAlpha = unit((b - a) / 5) * (0.40 + 0.25 * dark) * (0.48 + ray);
+        bands.fillStyle = gradient(bands.createLinearGradient(0, a, 0, b),
+          [[0, c + "32"], [0.65, c + "bd"], [0.95, c], [1, rim]]);
+        bands.fillRect(x, a, 1, b - a);
+        bands.fillStyle = rim;
+        bands.fillRect(x, b - 1, 1, 1.4);
+        if (dark) {
+          bands.globalAlpha *= dark * ray * 0.53;
+          const height = (110 + 236 * fold) * ray;
+          bands.fillStyle = gradient(bands.createLinearGradient(0, a - height, 0, a), [[0, c + "00"], [1, c]]);
+          bands.fillRect(x, a - height, 1, height);
+        }
+      }
     });
-    html += `<svg class="layer" width="1920" height="1080" viewBox="0 0 1920 1080" style="mix-blend-mode:${dark > 0.35 ? "screen" : "normal"}">
-      <defs>
-        <filter id="glow" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="26"/></filter>
-        <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.03" stop-color="#fff"/><stop offset="0.99" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0.4"/></linearGradient>
-        <mask id="fadeMask"><rect width="1920" height="1080" fill="url(#fade)"/></mask>
-      </defs>
-      <g mask="url(#fadeMask)"><g filter="url(#glow)" opacity="${dark > 0.35 ? 0.95 : 0.6}">${glows}</g>${ribbons}</g>
-    </svg>`;
-    const shown = labels.sort((a, b) => b.v - a.v).reduce((out, l) => {
-      if (out.length < 5 && !out.some((o) => Math.abs(o.x - l.x) < 240 && Math.abs(o.y - l.y) < 48)) out.push(l);
-      return out;
-    }, []);
-    html += `<svg class="layer" width="1920" height="1080" viewBox="0 0 1920 1080">${shown.map((l) =>
-      `<text x="${l.x.toFixed(0)}" y="${l.y.toFixed(0)}" text-anchor="middle" font-size="24" font-weight="500" font-family="Inter, sans-serif" fill="#fff" stroke="rgba(10,14,24,0.45)" stroke-width="5" paint-order="stroke">${esc(l.name)}</text>`).join("")}</svg>`;
+
+    // Project a folded mountain range in depth slices. Each column keeps its
+    // nearest visible crest so that spurs can occlude the slopes behind them.
+    const haze = mix(hor, light, power * 0.26);
+    const rock = mix(mix("#263f54", "#442e42", twilight), "#080f20", dark);
+    const summit = mix(mix("#fffcf0", "#ffba80", twilight), "#9ebfdf", dark);
+    const ice = mix("#9aaabb", "#1a314d", dark);
+    // Successively cooler silhouettes give the distant pass a second horizon.
+    for (let j = 0; j < 3; j++) {
+      const color = mix(rock, haze, 0.49 - 0.08 * j);
+      const ridgeGradient = gradient(ctx.createLinearGradient(0, 435 + j * 38, 0, 637 + j * 38),
+        [[0, color], [1, haze]]);
+      ctx.fillStyle = ridgeGradient;
+      for (let x = 0; x < 1920; x++) {
+        const y = 627 + 38 * j - 81 * unit(1 - Math.abs(x - 969 - 150 * Math.sin(j * 3.9)) / 500)
+          + (cloudNoise(x / 127, 67 + j) - 0.5) * 123 + 154 * unit(Math.abs(x - 960) / 780);
+        ctx.fillRect(x, y, 1, 1080 - y);
+      }
+    }
+    const mountains = ctx.getImageData(0, 280, 1920, 480);
+    const terrain = mountains.data;
+    const crest = new Float32Array(1920);
+    const range = (x, z) => Math.max(
+      275 - Math.abs(x - 518 + z * 0.53) * 0.96,
+      196 - Math.abs(x - 698 - z * 0.23) * 0.72,
+      350 - Math.abs(x - 1404 - z * 0.21) * 0.86,
+      313 - Math.abs(x - 1315 + z * 0.43) * 1.19,
+      277 - Math.abs(x - 1508 - z * 0.79) * 0.94,
+      195 - Math.abs(x - 1561 + z * 0.34) * 1.26,
+      211 - Math.abs(x - 1280 + z * 0.83) * 0.57,
+      152 - Math.abs(x - 1530 - z * 0.6) * 0.93,
+      156 - Math.abs(x - 842 + z * 0.4) * 0.6, 40);
+    const snowLine = 489 + 71 * (1 - summer) + (snowy ? 64 : 0);
+    const stoneRGB = hex(rock), iceRGB = hex(ice), sunRGB = hex(summit), mistRGB = hex(haze);
+
+    // Independent cross sections prevent the summit profile from being
+    // extruded down the face. Rotating octaves cut across the main folds.
+    function crags(x, z) {
+      let sum = 0, amp = 113;
+      for (let k = 0; k < 7; k++) {
+        sum += amp * (Math.abs(noise(x, z) - 0.49) - 0.18);
+        [x, z] = [1.71 * x - 1.09 * z + 36, 1.09 * x + 1.71 * z];
+        amp *= 0.51;
+      }
+      return sum;
+    }
+    const depthMap = new Float32Array(1920 * 480);
+    depthMap.fill(-100);
+    crest.fill(760);
+    for (let z = 266; z >= -34; z -= 2) {
+
+      for (let x = 0; x < 1920; x++) {
+        const height = range(x, z);
+        if (723 - height + Math.abs(z) * 1.23 > 805) continue;
+        const y = 723 - height + Math.abs(z) * 1.23 + crags((x + z * 0.18) / 103, 53 + z / 64);
+        const row = Math.max(280, Math.round(y));
+        if (row >= crest[x]) continue;
+        const span = crest[x] - row;
+        for (let py = row; py < crest[x]; py++) {
+          depthMap[(py - 280) * 1920 + x] = z + 2 * (py - row) / span;
+        }
+        crest[x] = row;
+      }
+    }
+
+    // Estimate a normal at two scales. Broad relief controls face lighting,
+    // small-scale relief breaks the snow into exposed rock and sheltered drifts.
+    for (let x = 0; x < 1920; x++) {
+      const side = (lx - x) / 400;
+      for (let y = crest[x]; y < 760; y++) {
+        const p = (y - 280) * 1920 + x, z = depthMap[p];
+        const delta = offset => {
+          const other = depthMap[p + offset];
+          // At a skyline or occlusion, sample the same face on the opposite side.
+          if (other >= -34 && Math.abs(other - z) < 14) return other - z;
+          const opposite = depthMap[p - offset];
+          return opposite >= -34 && Math.abs(opposite - z) < 14 ? z - opposite : 0;
+        };
+        const nx = (delta(-4) - delta(4)) / 8 + (delta(-1) - delta(1)) * 0.21;
+        const ny = (delta(7680) - delta(-7680)) / 8 + (delta(1920) - delta(-1920)) * 0.21;
+        const face = (nx * side + ny * (700 - ly) / 560 - 0.15) / Math.sqrt((1 + nx * nx + ny * ny) * (1 + side * side));
+        const fold = x + (x < 960 ? -0.55 : 0.45) * y + 20 * noise(x / 54, y / 68);
+        const texture = (noise(fold / 4, y / 13) + 0.4 * hash(x, y) - 0.7) * 0.62;
+        const drift = noise(fold / 14, y / 63) + noise(fold / 55, y / 91);
+        const snow = unit((snowLine - y + 76 * (drift - 0.63) + texture * 42
+          - Math.abs(nx) * 25 + ny * 11) / 42) * unit(0.49 + ny * 0.35 - Math.abs(nx) * 0.18 + texture * 0.54);
+        // Trace towards the source across the depth buffer to catch shadows
+        // cast by neighbouring spurs at low solar elevations.
+        let visibility = 1;
+        const dx = (lx - x) / 880, dy = Math.max(0, (700 - ly) / 680);
+        for (let step = 5; step < 140; step *= 2) {
+          const sx = Math.round(x + dx * step), sy = Math.round(y - dy * step);
+          if (sx < 0 || sx >= 1920 || sy < 280) break;
+          const depth = depthMap[(sy - 280) * 1920 + sx];
+          visibility = Math.min(visibility, unit(1 - (depth - z + step * 0.16 - 4) / 14));
+        }
+        const direct = unit(0.12 + face * 1.4 + texture * 0.25) * (0.22 + 0.78 * power * visibility);
+        const fog = unit(0.17 + 0.56 * unit((y - 455) / 250) ** 2 + (rain ? 0.34 : snowy ? 0.29 : clear ? 0 : 0.18));
+        for (let k = 0; k < 3; k++) {
+          const base = stoneRGB[k] + (iceRGB[k] - stoneRGB[k]) * snow;
+          const value = base + (sunRGB[k] - base) * direct * (0.45 + 0.55 * snow) + texture * 12;
+          terrain[p * 4 + k] = value + (mistRGB[k] - value) * fog;
+        }
+      }
+    }
+    ctx.putImageData(mountains, 0, 280);
+    halo(lx, ly, 740, 410, light, power * (0.14 + 0.46 * twilight));
+
+    // Low stratus passes in front of the peaks, especially in wet weather.
+    const veil = hex(mix(haze, light, power * 0.24));
+    for (let y = 0; y < 140; y++) {
+      for (let x = 0; x < 960; x++) {
+        const p = (y * 960 + x) * 4;
+        const f = cloudNoise(x / 126 + 13, y / 24 + noise(x / 90, 8) * 0.6 + doy / 170);
+        const alpha = unit((f - (clear ? 0.49 : 0.32)) * 3.1) * unit(y / 42) * unit((140 - y) / 35);
+        pixels.data[p] = veil[0];
+        pixels.data[p + 1] = veil[1];
+        pixels.data[p + 2] = veil[2];
+        pixels.data[p + 3] = 255 * alpha * (clear ? 0.36 : 0.68);
+      }
+    }
+    dc.putImageData(pixels, 0, 0, 0, 0, 960, 140);
+    ctx.drawImage(deck, 0, 0, 960, 140, 0, 416, 1920, 280);
+
+    // Mist pools between the shoulders of the valley. Resolve the closest
+    // treelines into individual firs with broken, tapering branch skirts.
+    for (let j = 0; j < 5; j++) {
+      const ridge = mix(night("#0d2429"), haze, (rain || snowy ? 0.78 : 0.56) - j * 0.13);
+      const hill = x => 669 + j * 47 + 22 * Math.cos(x / 196 + j * 2.3) - 45 * unit(Math.abs(x - 970) / 930) + 71 * unit(1 - Math.abs(x - 1690) / 280) + 56 * unit(1 - Math.abs(x - 200) / 270)
+        + 54 * (noise(x / 360, j + 31) - 0.5) + 22 * noise(x / 93, j + 23) + noise(x / 14, j) * 7;
+      ctx.fillStyle = gradient(ctx.createLinearGradient(0, 610 + j * 43, 0, 755 + j * 43),
+        [[0, ridge], [1, mix(ridge, haze, 0.65)]]);
+      for (let x = 0; x < 1920; x++) ctx.fillRect(x, hill(x), 1, 1080 - hill(x));
+      for (let i = 0; i < 820; i++) {
+        const x = hash(i, j + 823) * 1920, y = hill(x) + 4;
+        const h = (9 + j * j * 3.7) * (0.3 + hash(i, j + 940));
+        ctx.beginPath();
+        ctx.moveTo(x, y - h);
+        for (let n = 1; n <= 24; n++) {
+          const sign = n < 13 ? 1 : -1;
+          const t = (n < 13 ? n : 25 - n) / 12;
+          ctx.lineTo(x + sign * h * t * (0.06 + hash(i + n, j) * 0.18), y - h * (1 - t));
+        }
+        ctx.fill();
+      }
+      halo(960 + 460 * Math.cos(j * 4), 722 + j * 39, 980, 86, haze, rain ? 0.58 : 0.32);
+    }
+    halo(lx, 695, 590, 178, light, power * 0.58);
+    // Diffuse reflected colour in the valley mist, weighted by local listening.
+    if (aurora && dark) {
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      for (let i = 1; i < last; i += 4) {
+        const amount = totals[i] * scale / 330;
+        halo(X(i), mid(i) + 78, 198, 236, "#56cbbc", aurora * dark * amount * 0.19);
+        halo(X(i), mid(i) - 120, 166, 216, "#ad91ff", aurora * dark * amount * 0.12);
+      }
+      ctx.restore();
+    }
+    ctx.globalAlpha = aurora;
+    if (aurora) ctx.drawImage(curtain, 0, 0);
+    ctx.globalAlpha = 1;
+
+    const turn = clamp((doy - 255) / 70, 0, 1);
+    // The cabin follows a fictional daily routine. The only clock is the scene
+    // timestamp, so two captures of the same minute tell the same story.
+    function drawCabin() {
+      ctx.save();
+      ctx.translate(1162, 663);
+      const ramp = (start, end) => unit((hour - start) / (end - start));
+      const breakfast = ramp(6, 6.5) - ramp(8, 9);
+      const evening = ramp(Math.min(17.5, set - 0.85), Math.min(18.5, set - 0.1));
+      const downstairs = breakfast + evening - ramp(21.75, 22.25);
+      const loft = ramp(21.5, 22) - ramp(23, 23.5);
+      const flame = unit((breakfast + evening - ramp(22, 23.5)) * (1 - summer * 0.75) + (snowy ? 0.28 : 0));
+      const wood = night("#653c2a"), trim = night("#281e1b"), roof = night("#313337");
+      const facing = unit((lx - 1162) / 650);
+      const sunward = mix(wood, light, power * facing * 0.36);
+      const porch = mix(wood, light, power * (1 - facing) * 0.31);
+      const turf = snowy ? mix(ice, summit, 0.45) : night(mix("#29362c", "#655133", turn));
+      const poly = (color, ...points) => {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        for (let i = 0; i < points.length; i += 2) ctx.lineTo(points[i], points[i + 1]);
+        ctx.closePath();
+        ctx.fill();
+      };
+      const box = (color, x, y, w, h) => {
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, w, h);
+      };
+      const bank = x => 2 + Math.max(0, -x - 85) * 0.135 + Math.max(0, x - 100) * 0.19 + Math.max(0, -x - 340) * 1.15
+        + 7 * noise(x / 45, 28) + 2 * noise(x / 6, 26);
+      const earth = gradient(ctx.createLinearGradient(0, 0, 0, 105),
+        [[0, mix(turf, light, 0.17 * power)], [1, mix(turf, rock, 0.75)]]);
+      for (let x = -490; x < 565; x++) box(earth, x, bank(x), 1, 275);
+      for (let i = 0; i < 3500; i++) {
+        const x = hash(i, 852) * 950 - 416, y = bank(x) + hash(i, 853) ** 2 * 64;
+        ctx.globalAlpha = hash(i, 850) * 0.18;
+        box(i % 3 ? trim : summit, x, y, 1 + hash(i, 851) * 5, 1.3);
+      }
+      ctx.globalAlpha = 1;
+      // Fir boughs, broken into irregular tiers on either side of the clearing.
+      for (let i = 0; i < 44; i++) {
+        const x = (i % 2 ? 1 : -1) * (112 + hash(i, 467) * 316);
+        const y = bank(x) + 3, h = 19 + hash(i, 468) ** 2 * (x > 0 ? 128 : 62);
+        const pine = mix(night("#0d2421"), haze, hash(i, 469) * 0.22);
+        const needles = mix(pine, light, 0.08 + 0.18 * power);
+        box(trim, x - 1, y - h, 2, h);
+        for (let j = 0; j < 65; j++) {
+          const t = (j + 1) / 69, v = y - h + t * h;
+          const w = h * (0.023 + t * 0.21) * (j % 2 ? 1 : -1) * (0.32 + 0.68 * hash(i, j));
+          poly(pine, x, v - h * 0.09, x + w, v + Math.abs(w) * 0.45, x, v + h * 0.04);
+          for (let n = 0; n < 5; n++) {
+            const px = x + w * hash(j + n, i), py = v + Math.abs(px - x) * 0.54;
+            const size = h * 0.041 * hash(n + j, 341);
+            const color = snowy && n < 4 ? ice : (lx - x - 1162) * w > 0 && n < 3 ? needles : pine;
+            poly(color, px - 2,py, px + 2,py, px + Math.sign(w) * size, py + size);
+          }
+        }
+      }
+      halo(0, 8, 150, 19, "#080d13", 0.82);
+      // Timber gable, receding side wall, stone footing and overlapping boards.
+      poly(sunward, -15,-54, 68,-60, 68,0, -15,8);
+      poly(porch, -90,0, -90,-54, -52,-97, -15,-54, -15,8);
+      for (let i = 0; i < 430; i++) {
+        const x = hash(i, 719) * 144 - 89;
+        ctx.globalAlpha = 0.19 * hash(i, 721);
+        box(i % 3 ? trim : light, x, -47 + hash(i, 720) * 47, hash(i, 718) * 14, 1);
+      }
+      ctx.globalAlpha = 1;
+      for (let j = 0; j < 12; j++) {
+        const y = -53 + j * 5;
+        poly(trim, -90,y, -15,y+6, 68,y, 68,y+1, -15,y+7, -90,y+1);
+      }
+      for (let i = 0; i < 12; i++) {
+        const x = -88 + i * 6;
+        box(trim, x, -54 - (36 - Math.abs(x + 52)), 0.8, 36 - Math.abs(x + 52));
+      }
+      poly(roof, -92,-3, -15,4, 70,-3, 70,8, -15,11, -92,9);
+      poly(roof, -54,-97, 30,-100, 82,-54, -8,-47);
+      poly(trim, -101,-50, -52,-102, -7,-52, 82,-58, 82,-51, -9,-43, -52,-91, -100,-42);
+      const cap = snowy ? mix(ice, summit, 0.7) : mix(roof, light, power * 0.52);
+      poly(cap, -102,-50, -52,-103, 31,-106, 83,-57, -8,-50, -52,-98);
+      if (!snowy) poly(roof, -52,-98, 31,-103, 79,-57, -8,-50);
+      if (!snowy) {
+        for (let i = 0; i < 12; i++) {
+          const y = -98 + i * 4, x = -52 + i * 3.7;
+          poly(mix(roof, trim, hash(i, 19)), x,y, x+82,y-6, x+84,y-3, x+3,y+3);
+        }
+      }
+      poly("#10162266", -15,-45, 68,-51, 68,-44, -15,-36);
+      for (let i = 0; i < 660; i++) {
+        const v = hash(i, 89), u = hash(i, 90);
+        const x = -51 + 80 * u + 44 * v, y = -98 + v * 45 - 5 * u;
+        ctx.globalAlpha = hash(i, 91) * (snowy ? 0.1 : 0.19);
+        box(i % 3 || snowy ? ice : light, x, y, 1 + 4 * hash(i, 92), 1.1);
+      }
+      ctx.globalAlpha = 1;
+      box(roof, 23, -116, 12, 35);
+      box(trim, 20, -119, 18, 5);
+      box(cap, 20, -120, 18, 2);
+      for (let i = 0; i < 72 && flame; i++) {
+        const t = i / 72, w = 6 + 38 * t;
+        const x = 29 - t * t * (rain ? 164 : 92) + t * 27 * (noise(t * 9, 42) - 0.5);
+        halo(x, -121 - t * 108, w, w * 0.71, mix("#faf4e5", hor, 0.39), flame * (1 - t) * 0.27);
+      }
+      function windowPane(x, y, w, h, lamp) {
+        const glass = mix(mix(rock, hor, 0.24), "#ffda83", lamp);
+        box(trim, x - 3, y - 3, w + 6, h + 6);
+        box(glass, x, y, w, h);
+        box(trim, x + w / 2 - 1, y, 2, h);
+        box(trim, x, y + h * 0.4, w, 1.5);
+        box(cap, x - 4, y + h + 2, w + 8, 2);
+        halo(x + w / 2, y + h / 2, w * 2.2, h * 2, "#ff992e", lamp * 0.48);
+      }
+      box(trim, -59, -35, 18, 39);
+      box(wood, -56, -32, 12, 35);
+      windowPane(-59, -76, 13, 14, loft);
+      windowPane(-84, -34, 13, 16, downstairs);
+      windowPane(-35, -33, 12, 16, downstairs);
+      windowPane(0, -35, 18, 21, downstairs);
+      windowPane(37, -38, 17, 21, downstairs);
+      // Steps, a stack of split logs and a small rail fence.
+      for (let i = 0; i < 3; i++) box(i === 1 ? wood : trim, -62 - i, 3 + i * 3, 23 + i * 2, 3);
+      for (let i = 0; i < 25; i++) {
+        ctx.fillStyle = mix(trim, porch, hash(i, 781));
+        ctx.beginPath();
+        ctx.arc(64 + i % 8 * 4, 6 - Math.floor(i / 8) * 4, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (let i = 0; i < 6; i++) {
+        const x = 89 + i * 25, y = bank(x);
+        box(trim, x, y - 15, 3, 20);
+        for (const dy of [-10, -4]) poly(wood, x,y+dy, x+25,bank(x+25)+dy, x+25,bank(x+25)+dy+2, x,y+dy+2);
+      }
+      const lantern = unit((4 - elev) / 8) * (0.4 + downstairs * 0.6);
+      box(mix(trim, "#ffdc8c", lantern), -53, -43, 6, 7);
+      halo(-50, -39, 38, 40, "#ffae4e", lantern * 0.82);
+      halo(-49, 10, 64, 18, "#ffb254", lantern * 0.55);
+      halo(18, 8, 88, 14, "#ffb74a", downstairs * 0.29);
+      // Follow the ridge trail out after breakfast and home before dusk.
+      const departure = Math.max(8, rise + 0.3);
+      const home = Math.min(18, set - 0.2);
+      const travel = ramp(departure, departure + 1) - ramp(home - 1, home);
+      const trail = x => Math.max(bank(x) + 4, 9) + Math.sin((x + 50) / 26) * 3;
+      const pathColor = snowy ? ice : night("#bd9968");
+      for (let i = 0; i < 354; i++) {
+        const x = -50 - i, y = trail(x);
+        ctx.globalAlpha = (0.28 + hash(i, 820) * 0.17) * unit(1 - i / 355);
+        box(pathColor, x, y, 1, 5 + hash(i, 821) * 3);
+        if (snowy && i % 5 === 0 && i < travel * 354) box(roof, x, y + i % 2 * 3, 2, 1.6);
+      }
+      if (travel > 0 && travel < 1) {
+        const x = -50 - travel * 354;
+        ctx.globalAlpha = unit(travel * 15) * unit((1 - travel) * 9);
+        ctx.translate(x, trail(x) + 3);
+        const scale = 1 - travel * 0.4;
+        ctx.scale(hour < home - 1 ? -scale : scale, scale);
+        // Wool cap, an ochre jacket, a pack and a walking pole.
+        poly(trim, -5,0, -2,-14, 3,-14, 7,0, 4,0, 0,-9, -2,0);
+        box(trim, -4,-27, 8,14);
+        box("#303d36", -8,-25, 5,11);
+        box(night("#cf692a"), -3,-26, 7,13);
+        box(trim, -2,-32, 6,6);
+        box(night("#d69a49"), -2,-33, 7,3);
+        poly(trim, 2,-24, 10,-19, 9,-17, 2,-20);
+        poly(trim, 9,-22, 10,-22, 12,0, 11,0);
+        ctx.translate(27, trail(x + (hour < home - 1 ? -27 : 27)) - trail(x));
+        const coat = night("#af7340");
+        poly(coat, -7,-7, 4,-7, 6,-12, 12,-9, 8,-7, 6,-4, -6,-3, -12,-11);
+        box(coat, -5,-5, 2,6);
+        box(coat, 4,-5, 2,6);
+      }
+      ctx.restore();
+      halo(1152, 650, 276, 148, haze, (clear ? 0.11 : 0.23) * (1 - dark));
+    }
+
+    drawCabin();
 
     // Trees that follow the season: bare in winter, blossom then fresh green in spring,
     // full in summer, turning and dropping leaves in autumn.
     const leafAmt = doy < 95 ? 0 : doy < 135 ? (doy - 95) / 40 : doy < 285 ? 1 : doy < 332 ? 1 - (doy - 285) / 47 : 0;
     const blossom = doy >= 92 && doy < 132 ? Math.sin(Math.PI * (doy - 92) / 40) : 0;
-    const turn = clamp((doy - 255) / 70, 0, 1);
+
     const springPal = ["#a6d46e", "#8bc45a", "#c2e28c"], summerPal = ["#4c8a3a", "#3c7631", "#67a048"], autumnPal = ["#e6b63e", "#dc8a2c", "#c64b2a", "#a33b23"];
     const leafColor = (seed) => {
       const i = Math.floor(hash(seed, 31) * 3);
@@ -197,13 +723,7 @@
       if (hash(seed, 32) < turn * 1.5) c = autumnPal[Math.floor(hash(seed, 33) * 4)];
       return c;
     };
-    const snowy = weather === "snow";
     const treeSpots = [[140, 978, 0.55, 6, 0.45], [985, 972, 0.42, 6, 0.55], [1460, 974, 0.62, 6, 0.4], [340, 992, 0.95, 7, 0], [1705, 996, 1.12, 7, 0]];
-    let trees = "";
-    for (let i = 0; i < 26; i++) {
-      const c = night(mix(snowy ? "#dfe6ef" : mix("#6b6a5a", mix(summerPal[1], autumnPal[1], turn * 0.8), leafAmt), hor, 0.55));
-      trees += `<circle cx="${(i * 80 + hash(i, 61) * 50 - 20).toFixed(0)}" cy="${(990 + hash(i, 62) * 20).toFixed(0)}" r="${(40 + hash(i, 63) * 38).toFixed(0)}" fill="${c}"/>`;
-    }
     const groundKeys = [[0, "#6c7356"], [60, "#6c7356"], [110, "#6f9c4c"], [160, "#58893f"], [255, "#58893f"], [300, "#7d7a45"], [340, "#6c7356"], [367, "#6c7356"]];
     let ground = groundKeys[0][1];
     for (let i = 0; i < groundKeys.length - 1; i++) {
@@ -211,64 +731,316 @@
       if (doy >= d1 && doy < d2) ground = mix(c1, c2, (doy - d1) / (d2 - d1));
     }
     if (snowy) ground = "#e8edf4";
-    trees += `<path d="M0 1000 C 420 978 980 990 1380 976 C 1620 968 1800 972 1920 966 L1920 1080 L0 1080 Z" fill="${night(ground)}"/>`;
-    const tips = [];
-    treeSpots.forEach(([tx, ty, sc, depth, pale], t) => {
-      const byDepth = Array.from({ length: depth + 1 }, () => "");
-      const grow = (x, y, ang, len, d, seed) => {
-        const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
-        const mx = (x + x2) / 2 + (hash(seed, 3) - 0.5) * len * 0.18, my = (y + y2) / 2;
-        byDepth[d] += `M${x.toFixed(1)} ${y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)} `;
-        if (d === depth) { tips.push([x2, y2, seed, pale]); return; }
-        const kids = hash(seed, 4) > 0.72 && d > 1 ? 3 : 2;
-        for (let k = 0; k < kids; k++) {
-          const spread = (0.32 + hash(seed, 5 + k) * 0.32) * (k === 0 ? -1 : k === 1 ? 1 : (hash(seed, 9) - 0.5) * 0.6);
-          grow(x2, y2, ang + spread + (hash(seed, 11 + k) - 0.5) * 0.15, len * (0.7 + hash(seed, 14 + k) * 0.12), d + 1, seed * 3 + k + 1);
-        }
-      };
-      grow(tx, ty, -Math.PI / 2 + (hash(t, 1) - 0.5) * 0.12, 150 * sc, 0, t * 97 + 5);
-      const bark = night(mix("#4a3a2e", hor, pale), pale * 0.1);
-      byDepth.forEach((d, k) => {
-        const w = Math.max(1.2, 24 * sc * 0.64 ** k);
-        trees += `<path d="${d}" fill="none" stroke="${bark}" stroke-width="${w.toFixed(1)}" stroke-linecap="round"/>`;
-        if (snowy && k < depth) trees += `<path d="${d}" fill="none" stroke="${night("#f4f7fb", 0.05)}" stroke-width="${(w * 0.35).toFixed(1)}" stroke-linecap="round"/>`;
-      });
-    });
-    tips.forEach(([x, y, seed, pale]) => {
-      if (leafAmt > 0 && hash(seed, 41) < leafAmt) {
-        const r = 13 + hash(seed, 42) * 15;
-        trees += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${night(mix(leafColor(seed), hor, pale))}" opacity="0.95"/>`;
-        trees += `<circle cx="${(x - r * 0.3).toFixed(1)}" cy="${(y - r * 0.35).toFixed(1)}" r="${(r * 0.55).toFixed(1)}" fill="${night(mix(mix(leafColor(seed + 1), "#ffffff", 0.18), hor, pale))}" opacity="0.9"/>`;
+    const field = mix(night(mix(ground, light, power * 0.24)), "#192534", snowy ? 0 : 0.18 + twilight * 0.38);
+    const groundLight = mix(field, light, lunar * power * 0.27);
+    const shadow = night(snowy ? "#7794b5" : "#182728");
+    ctx.fillStyle = gradient(ctx.createLinearGradient(0, 890, 0, 1080),
+      [[0, groundLight], [1, mix(groundLight, shadow, snowy ? 0.28 : 0.64)]]);
+    for (let x = 0; x < 1920; x++) {
+      ctx.fillRect(x, 884 + noise(x / 240, 33) * 40 + noise(x / 35, 18) * 5, 1, 200);
+    }
+    const grasses = Array.from({ length: 32 }, (_, i) => mix(shadow, groundLight, i / 31));
+    for (let i = 0; i < 39000; i++) {
+      const x = hash(i, 41) * 1920, z = i / 39000, y = 888 + noise(x / 240, 33) * 40 + z * 211;
+      const h = (2 + 17 * z) * hash(i, 42);
+      const tone = noise(x / 180, y / 30) * 0.56 + hash(i, 44) * 0.47 - z * 0.19;
+      ctx.fillStyle = grasses[Math.floor(unit(tone) * 31)];
+      if (snowy || rain && tone < 0.28) {
+        ctx.globalAlpha = snowy ? 0.055 : 0.19;
+        ctx.fillStyle = tone > 0.4 ? light : hor;
+        ctx.fillRect(x, y, h * 2, 1);
+        ctx.globalAlpha = 1;
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + h * (hash(i, 43) - 0.35), y - h);
+        ctx.lineTo(x + 1 + z * 1.6, y);
+        ctx.fill();
       }
-      if (blossom > 0 && hash(seed, 43) < blossom * 0.8)
-        trees += `<circle cx="${(x + (hash(seed, 44) - 0.5) * 24).toFixed(1)}" cy="${(y + (hash(seed, 45) - 0.5) * 24).toFixed(1)}" r="${(5 + hash(seed, 46) * 5).toFixed(1)}" fill="${night(mix(hash(seed, 47) > 0.5 ? "#ffd3e4" : "#fff4f8", hor, pale))}"/>`;
-      if (snowy && hash(seed, 48) < 0.5)
-        trees += `<circle cx="${x.toFixed(1)}" cy="${(y - 2).toFixed(1)}" r="${(3 + hash(seed, 49) * 3).toFixed(1)}" fill="${night("#ffffff", 0.05)}" opacity="0.9"/>`;
-    });
+    }
     const fallAmt = doy >= 272 && doy < 345 ? Math.sin(Math.PI * (doy - 272) / 73) : 0;
-    for (let i = 0; i < 120 && fallAmt > 0; i++) {
+    for (let i = 0; i < 1300 && fallAmt && !snowy; i++) {
       if (hash(i, 51) > fallAmt) continue;
-      const air = i % 4 === 0, base = treeSpots[3 + (i % 2)];
-      const x = base[0] + (hash(i, 52) - 0.5) * (air ? 520 : 760), y = air ? 560 + hash(i, 53) * 380 : 988 + hash(i, 54) * 80;
-      trees += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(5 + hash(i, 55) * 4).toFixed(1)}" ry="${(2.5 + hash(i, 56) * 2).toFixed(1)}" fill="${night(autumnPal[Math.floor(hash(i, 58) * 4)])}" transform="rotate(${(hash(i, 57) * 180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+      const x = treeSpots[3 + i % 2][0] + (hash(i, 52) + hash(i, 57) - 1) * 765, y = 972 + hash(i, 53) * 112;
+      ctx.fillStyle = night(mix(autumnPal[i % 4], shadow, 0.25 + hash(i, 54) * 0.68));
+      ctx.beginPath();
+      ctx.ellipse(x, y, 2 + hash(i, 55) * 6, 1.8, hash(i, 56) - 0.5, 0, 7);
+      ctx.fill();
     }
-    html += `<svg class="layer" width="1920" height="1080" viewBox="0 0 1920 1080">${trees}</svg>`;
 
-    if (weather === "rain")
-      html += `<div class="layer" style="background:repeating-linear-gradient(104deg, rgba(255,255,255,0) 0px, rgba(255,255,255,0) 22px, rgba(220,230,245,0.10) 22px, rgba(220,230,245,0.10) 23px)"></div>`;
-    if (snowy) for (let i = 0; i < 160; i++) {
-      const r = 3 + hash(i, 23) * 6;
-      html += `<div style="left:${(hash(i, 21) * 1920).toFixed(0)}px;top:${(hash(i, 22) * 1080).toFixed(0)}px;width:${r.toFixed(1)}px;height:${r.toFixed(1)}px;border-radius:50%;background:#fff;opacity:${(0.45 + hash(i, 24) * 0.5).toFixed(2)};filter:blur(${hash(i, 25) > 0.7 ? 2 : 0}px)"></div>`;
+
+    treeSpots.forEach(([tx, ty, sc, depth, pale], t) => {
+      const side = (lx - tx) / Math.hypot(lx - tx, ly - ty);
+      const reach = 120 + 540 * unit(ly / 700);
+      ctx.save();
+      ctx.translate(tx, ty);
+      ctx.transform(-side * reach, 88, 85 * sc, 12 * side, 0, 0);
+      halo(0.52, 0, 0.85, 1.3, shadow, power * 0.78);
+      ctx.restore();
+      halo(tx, ty, 110 * sc, 20 * sc, shadow, 0.92);
+      const tips = [];
+      const bark = mix(night("#312b29"), hor, pale * 0.68);
+      function grow(x, y, angle, len, d, seed) {
+        const w = Math.max(0.36, 16 * sc * 0.62 ** d);
+        const dx = Math.cos(angle), dy = Math.sin(angle);
+        const ex = x + dx * len, ey = y + dy * len;
+        const bend = (hash(seed, 8) - 0.5) * len * 0.26;
+        const mx = (x + ex) / 2 - dy * bend, my = (y + ey) / 2 + dx * bend;
+        ctx.fillStyle = bark;
+        if (w > 2) {
+          const edge = (lx - x) * -dy + (ly - y) * dx > 0 ? 1 : -1;
+          ctx.fillStyle = gradient(ctx.createLinearGradient(x + dy * w * edge, y - dx * w * edge,
+            x - dy * w * edge, y + dx * w * edge),
+            [[0, bark], [0.72, mix(bark, light, power * 0.13)], [1, mix(bark, light, power * 0.55)]]);
+        }
+        ctx.beginPath();
+        ctx.moveTo(x + dy * w, y - dx * w);
+        ctx.quadraticCurveTo(mx + dy * w, my - dx * w, ex + dy * w * 0.6, ey - dx * w * 0.6);
+        ctx.lineTo(ex - dy * w * 0.6, ey + dx * w * 0.6);
+        ctx.quadraticCurveTo(mx - dy * w, my + dx * w, x - dy * w, y + dx * w);
+        ctx.fill();
+        // Follow each bend with narrow fissures and a broken edge of reflected light.
+        if (w > 2.5) {
+          ctx.save();
+          ctx.clip();
+          for (let i = 0; i < 18; i++) {
+            const offset = (hash(seed, 310 + i) - 0.5) * w * 2;
+            ctx.strokeStyle = i % 4 ? "#090e1838" : "#f4e3bf13";
+            ctx.lineWidth = hash(seed, 360 + i) * 1.4;
+            ctx.beginPath();
+            ctx.moveTo(x - dy * offset, y + dx * offset);
+            ctx.quadraticCurveTo(mx - dy * offset * 0.8, my + dx * offset, ex - dy * offset * 0.56, ey + dx * offset * 0.56);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+        if (snowy && Math.abs(dx) > 0.52 && hash(seed, 91) > 0.18) {
+          ctx.strokeStyle = night("#e9f1fb");
+          ctx.lineWidth = Math.min(4, w * 0.77) * (0.5 + hash(seed, 92));
+          ctx.beginPath();
+          ctx.moveTo(x, y - w);
+          ctx.quadraticCurveTo(mx, my - w, ex, ey - w * 0.62);
+          ctx.stroke();
+        }
+        if (d >= depth + 1) {
+          if (hash(seed, 65) > 0.38) {
+            ctx.beginPath();
+            ctx.moveTo(mx * 0.4 + (x + ex) * 0.3, my * 0.4 + (y + ey) * 0.3);
+            ctx.lineTo(ex + len * (hash(seed, 66) - 0.5), ey - len * hash(seed, 67));
+            ctx.lineWidth = 0.55;
+            ctx.strokeStyle = bark;
+            ctx.stroke();
+          }
+          tips.push([ex, ey, seed]);
+          return;
+        }
+        for (let k = 0; k < (hash(seed, 4) < 0.23 ? 3 : 2); k++) {
+          const spread = k === 2 ? 0 : (k ? 1 : -1) * (0.11 + hash(seed, 9 + k) * 0.71);
+          grow(ex, ey, angle + spread - dx * 0.12 + (t === 3 ? -0.07 : t === 4 ? 0.04 : 0), len * (0.53 + 0.36 * hash(seed, 14 + k)), d + 1, seed * 3 + k + 1);
+        }
+      }
+      // The two old trees lean outward, opening the view into the pass.
+      if (t >= 3) {
+        const dir = t === 3 ? -1 : 1;
+        grow(tx, ty, -Math.PI / 2 + dir * 0.53, 178 * sc, 0, t * 97 + 5);
+        grow(tx, ty, -Math.PI / 2 + dir * 0.29, 137 * sc, 0, t * 97 + 37);
+      } else {
+        grow(tx, ty, -Math.PI / 2 + (hash(t, 1) - 0.5) * 0.15, 155 * sc, 0, t * 97 + 5);
+      }
+
+      // Break up the contact line at the base of each trunk.
+      if (snowy) halo(tx, ty + 2, 45 * sc, 9 * sc, groundLight, 0.93);
+      for (let i = 0; i < 80 && !snowy; i++) {
+        const x = tx + (hash(i, t) - 0.5) * 52 * sc;
+        ctx.fillStyle = grasses[i % 16];
+        ctx.fillRect(x, ty - hash(i, t + 17) * 5, 2, 2 + hash(i, t + 77) * 6);
+      }
+      for (const [x, y, seed] of tips) {
+        const nearSun = Math.hypot(x - sunX, y - sunY);
+        const flowers = hash(seed, 43) < blossom * 0.63;
+        if (!flowers && hash(seed, 41) >= leafAmt) continue;
+        const base = flowers ? "#ffccd7" : leafColor(seed);
+        const deep = mix(night(mix(base, "#101c21", flowers ? 0.61 : 0.76)), hor, pale * 0.72);
+        const backlight = unit(1 - nearSun / 240) * twilight * power * (1 - lunar);
+        const sunlit = mix(night(mix(base, light, 0.32 + backlight * 0.56)), hor, pale * 0.7);
+        const ax = lx - x, ay = ly - y, distance = Math.hypot(ax, ay) || 1;
+        const exposure = noise(x / 77, y / 62) + hash(seed, 23) * 0.32;
+        const palette = Array.from({ length: 6 }, (_, i) => mix(deep, sunlit, i / 5));
+        for (let j = 0; j < (flowers ? 40 : 52); j++) {
+          const u = hash(seed, j + 100) - 0.5, v = hash(seed, j + 200) - 0.5;
+          if (u * u + v * v > 0.24) continue;
+          const facing = (u * ax + v * ay) / distance;
+          const value = (exposure - 0.59 + facing + hash(seed, j + 300) * 0.4) * (0.56 + power * 0.43 - twilight * 0.29) + backlight * 0.38;
+          ctx.fillStyle = palette[Math.round(unit(value) * 5)];
+          const px = x + u * 52 * sc, py = y + v * 39 * sc + u * 11;
+          const r = (2.1 + hash(seed, j + 400) * 3.8) * sc;
+          ctx.beginPath();
+          ctx.ellipse(px, py, r, r * 0.48, 3 * hash(seed, j + 500), 0, 7);
+          ctx.fill();
+        }
+      }
+    });
+
+    // Backlit meadow seed heads along the near edge of the field.
+    if (!snowy) {
+      const straw = mix(groundLight, light, 0.35 + twilight * 0.4);
+      for (let i = 0; i < 2100; i++) {
+        const x = hash(i, 71) * 1920, y = 1090 + hash(i, 72) * 39;
+        const h = (16 + 77 * hash(i, 73)) * (0.32 + noise(x / 145, 7));
+        const lean = (hash(i, 74) - 0.28) * h * 0.63;
+        ctx.strokeStyle = shadow;
+        ctx.lineWidth = 0.65 + hash(i, 75);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.quadraticCurveTo(x + lean * 0.18, y - h * 0.7, x + lean, y - h);
+        ctx.stroke();
+        if (i % 5 || h < 41) continue;
+        ctx.fillStyle = mix(shadow, straw, hash(i, 76) * power);
+        for (let n = 0; n < 8; n++) {
+          ctx.beginPath();
+          ctx.ellipse(x + lean * (1 + n / h) + n % 2, y - h - n * 1.6, 0.85, 2.5,
+            lean / h + (n % 2 ? 0.4 : -0.4), 0, 7);
+          ctx.fill();
+        }
+      }
     }
+
+    // Small clumps of yarrow and cornflowers appear as the meadow warms up.
+    const bloom = unit((doy - 107) / 42) * unit((266 - doy) / 56);
+    if (!snowy && bloom) {
+      const petals = ["#fff6d8", "#f7ce72", "#8ba6e3", "#efd8c7"].map(c => night(mix(c, light, 0.17)));
+      for (let i = 0; i < 145; i++) {
+        if (hash(i, 605) > bloom) continue;
+        const x = hash(i, 606) * 1920, y = 997 + hash(i, 607) * 102;
+        const size = 0.6 + hash(i, 609) * 1.1;
+        ctx.fillStyle = petals[i % 4];
+        for (let j = 0; j < 14; j++) {
+          const px = x + (hash(i, j + 611) - 0.5) * size * 38;
+          const py = y + (hash(i, j + 642) - 0.5) * size * 16;
+          ctx.beginPath();
+          ctx.ellipse(px, py, size * 1.6, size, hash(i, j + 677), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    // A weak second pass keeps the data legible through dense foliage.
+    ctx.globalAlpha = aurora * ((0.32 + 0.56 * unit(1 - filled / 20)) * leafAmt + 0.17 * blossom);
+    if (ctx.globalAlpha > 0) {
+      // Limit the reflected colour to the foreground canopies.
+      ctx.drawImage(curtain, 0, 0, 535, 730, 0, 0, 535, 730);
+      ctx.drawImage(curtain, 1380, 0, 540, 730, 1380, 0, 540, 730);
+    }
+    ctx.globalAlpha = 1;
+    if (clear && twilight) halo(sunX, sunY, 190, 160, "#ffb454", power * twilight * 0.31 * (1 - lunar));
+    if (clear) {
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      halo(lx, ly, 250, 212, light, power * (0.17 + twilight * 0.28));
+      halo(lx, ly, 560, 65, light, power * twilight * 0.19);
+      ctx.restore();
+    }
+    if (rain) halo(970, 705, 1900, 325, hor, 0.46);
+    for (let i = 0; i < (rain ? 4400 : snowy ? 1900 : 0); i++) {
+      const x = hash(i, 21) * 1920, y = hash(i, 22) * 1080, z = hash(i, 23) ** 4;
+      if (rain) {
+        const h = 6 + z * 36;
+        ctx.strokeStyle = "#dce9f5";
+        ctx.globalAlpha = 0.09 + z * 0.15;
+        ctx.lineWidth = 0.6 + z * 0.8;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x - h * (0.22 + 0.06 * hash(i, 24)), y + h);
+        ctx.stroke();
+      } else {
+        const r = 0.7 + z * 4;
+        if (z > 0.6) halo(x, y, r * 2, r * 2, "#ffffff", 0.68);
+        else {
+          ctx.globalAlpha = 0.36 + z;
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, 7);
+          ctx.fill();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    // Keep an even exposure behind the typography in bright cloud and twilight.
+    halo(220, 158, 690, 415, "#071325", (clear ? 0.59 : 0.72) * (1 - dark));
+    halo(1650, 124, 660, 360, "#071325", (clear ? 0.66 : 0.8) * (1 - dark));
+    // The daylight trace uses exactly the same projection as the sun. Hour
+    // marks stay fixed, and the solid section grows as the day passes.
+    const solar = unit((hour - rise) * 4) * unit((set - hour) * 4);
+    if (daytime) {
+      const point = t => [140 + (t - rise) * 1640 / (set - rise), 700 - altitude(t) * 9.5];
+      ctx.save();
+      ctx.globalAlpha = solar;
+      ctx.shadowColor = "#162532aa";
+      ctx.shadowBlur = 4;
+      function trace(a, b, color, dash) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.setLineDash(dash);
+        ctx.beginPath();
+        for (let i = 0; i <= 160; i++) ctx.lineTo(...point(a + (b - a) * i / 160));
+        ctx.stroke();
+      }
+      ctx.save();
+      const cutout = new Path2D();
+      cutout.rect(0, 0, 1920, 1080);
+      cutout.arc(sunX, sunY, clear ? 42 : 17, 0, 2 * Math.PI);
+      ctx.clip(cutout, "evenodd");
+      trace(rise, hour, "#fff2bcbd", []);
+      trace(hour, set, "#ffffffa8", [4, 8]);
+      ctx.restore();
+      ctx.setLineDash([]);
+      for (let t = Math.ceil(rise); t < set; t++) {
+        const [x, y] = point(t);
+        ctx.globalAlpha = solar * unit((Math.hypot(x - sunX, y - sunY) - 43) / 16);
+        ctx.fillStyle = t < hour ? "#ffe6a5" : "#ffffffcc";
+        ctx.beginPath();
+        ctx.arc(x, y, t % 3 ? 3 : 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = solar;
+      ctx.strokeStyle = "#fff8d3";
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, clear ? 39 : 14, 0, Math.PI * 2);
+      ctx.stroke();
+      if (!clear || elev < 14) {
+        ctx.globalAlpha = solar * (clear ? unit((14 - elev) / 6) : 1);
+        ctx.fillStyle = "#ffebaa";
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, 8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    const scene = ctx.getImageData(0, 0, 1920, 1080);
+    for (let p = 0; p < scene.data.length; p += 4) {
+      const grain = (lattice[((p >>> 2) ^ (p >>> 13)) & 65535] - 0.5) * 5;
+      for (let k = 0; k < 3; k++) scene.data[p + k] += grain;
+    }
+    ctx.putImageData(scene, 0, 0);
+    const shown = labels.sort((a, b) => b.v - a.v).reduce((out, l) => {
+      if (out.length < 5 && !out.some((o) => Math.abs(o.x - l.x) < 240 && Math.abs(o.y - l.y) < 48)) out.push(l);
+      return out;
+    }, []);
+    html += `<svg class="layer" width="1920" height="1080" viewBox="0 0 1920 1080" opacity="${aurora}">${shown.map((l) =>
+      `<text x="${l.x.toFixed(0)}" y="${l.y.toFixed(0)}" text-anchor="middle" font-size="24" font-weight="500" font-family="Inter, sans-serif" fill="#fff" stroke="rgba(10,14,24,0.45)" stroke-width="5" paint-order="stroke">${esc(l.name)}</text>`).join("")}</svg>`;
 
     // Words: the clock, the caption and the glass cards.
-    const glass = bright ? "rgba(18,32,51,0.30)" : `rgba(12,16,26,${(0.22 + dark * 0.12).toFixed(2)})`;
+    const glass = "rgba(10,21,34,0.57)";
     const W = S.weather, I = S.inside;
-    const daytime = hour >= rise && hour < set;
     const daylight = set - rise;
     const heating = !I ? "No reading" : I.mode === "off" ? "Heating off" : `Heating to ${Math.round(I.setpoint * 10) / 10}°`;
-    html += `<div class="clock" style="color:${ink}"><p class="time">${esc(S.clock)}</p><p class="date">${esc(S.date)}</p></div>`;
-    html += `<p class="caption" style="color:${ink}">${esc(M.caption)} Every ribbon is a kind of music, as wide as how much you listened that day.</p>`;
+    html += `<div class="clock"><p class="time">${esc(S.clock)}</p><p class="date">${esc(S.date)}</p></div>`;
+    const remaining = Math.max(0, Math.round((set - hour) * 60));
+    const timeLeft = [remaining >= 60 && Math.floor(remaining / 60) + " h", remaining % 60 && remaining % 60 + " min"].filter(Boolean).join(" ");
+    const caption = daytime
+      ? `Sunrise ${fmt(rise)} · Solar noon ${fmt(noon)}<br>${timeLeft || "Less than a minute"} until sunset`
+      : `${esc(M.caption)} Every ribbon is a kind of music, as wide as how much you listened that day.`;
+    html += `<p class="caption">${caption}</p>`;
     html += `<div class="cards">
       <div class="card" style="background:${glass};padding:34px 40px;display:block">
         <p class="label">Outside</p>
@@ -295,6 +1067,7 @@
 
     const frame = document.getElementById("frame");
     frame.innerHTML = html;
+    frame.prepend(canvas);
 
     // In a browser window, shrink the 1920×1080 picture to fit; the Pi renders it at exactly that size.
     const fit = () => { frame.style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; };

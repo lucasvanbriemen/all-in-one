@@ -6,9 +6,10 @@ module Bank
     validates :uid, :iban, :currency, presence: true
 
     def self.from_api!(payload)
-      account = find_or_initialize_by(uid: payload.fetch("uid"))
+      # The uid only lives as long as the bank session, the IBAN survives a reconnect.
+      account = find_or_initialize_by(iban: payload.fetch("account_id").fetch("iban"))
       account.update!(
-        iban: payload.dig("account_id", "iban"),
+        uid: payload.fetch("uid"),
         name: payload["name"],
         product: payload["product"],
         currency: payload.fetch("currency")

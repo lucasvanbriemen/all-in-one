@@ -2,10 +2,11 @@ import { logLines } from "./log.js"
 import http from "node:http";
 import { devices, disconnect, nodeStates, pair } from "./devices.js"
 import { UnsupportedChange } from "./device.js"
-import { isMac, wake } from "./wake.js"
 import { startFrame } from "./frame.js"
+import { isWav, play } from "./speaker.js"
 
 const PORT = 4003;
+const MAX_SOUND = 20 * 1024 * 1024; // about seven minutes of speech
 
 // The keys a change may contain; anything else in a request body is ignored.
 const CHANGE_KEYS = ["on", "brightness", "hex", "mireds", "setpoint", "mode"];
@@ -23,8 +24,9 @@ const ROUTES = [
   { method: "POST", path: /^\/devices\/([^/]+)$/, handler: (req, res, id) => changeDevices(req, res, [decodeURIComponent(id)]) },
   // POST /devices { ids: [...], ...change }: rooms, scenes and automations.
   { method: "POST", path: /^\/devices$/, handler: (req, res) => changeDevices(req, res, null) },
-  // POST /wake { mac }: Wake-on-LAN for the Jarvis PC (Assistant::Pc in Rails).
-  { method: "POST", path: /^\/wake$/, handler: (req, res) => wakeComputer(req, res) },
+  // POST /play, a WAV file: what Jarvis says (Assistant::Speaker in Rails). With ?volume=-16 (decibels) it
+  // plays on the Bluetooth speakers, without it on the ones in the headphone jack.
+  { method: "POST", path: /^\/play$/, handler: (req, res) => playSound(req, res) },
   // GET /logs: the bridge's last printed lines, newest last (failed commands show up here).
   { method: "GET", path: /^\/logs$/, handler: (req, res) => jsonResponse(res, 200, { lines: logLines }) },
   // GET /nodes: each paired node's connection state (Connected, Reconnecting, ...).
@@ -115,21 +117,21 @@ async function applyPending(deviceId) {
   }
 }
 
-async function wakeComputer(req, res) {
-  let mac;
-  try {
-    ({ mac } = await readJson(req));
-  } catch {
-    return jsonResponse(res, 400, { error: "Body isn't valid JSON" });
+async function playSound(req, res) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size <= MAX_SOUND) chunks.push(chunk);
   }
-  if (!isMac(mac)) return jsonResponse(res, 422, { error: "mac must look like 00:11:22:33:44:55" });
+  if (size > MAX_SOUND) return jsonResponse(res, 413, { error: "That sound is too long" });
 
-  try {
-    jsonResponse(res, 202, { status: "sent", networks: await wake(mac) });
-  } catch (error) {
-    console.error("Wake-up failed:", error.message);
-    jsonResponse(res, 500, { error: `Wake-up failed: ${error.message}` });
-  }
+  const audio = Buffer.concat(chunks);
+  if (!isWav(audio)) return jsonResponse(res, 422, { error: "Send a WAV file" });
+
+  const volume = parseFloat(new URL(req.url, "http://localhost").searchParams.get("volume"));
+  play(audio, Number.isFinite(volume) ? volume : null);
+  jsonResponse(res, 202, { status: "queued" });
 }
 
 async function pairDevice(req, res) {

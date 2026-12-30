@@ -1,0 +1,26 @@
+# On the server: /etc/systemd/system/ltvb-voice-aio-ltvb-nl.service (see README.md).
+[Unit]
+Description=Voice connector (Jarvis's voice) for aio.ltvb.nl
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ltvb
+Group=ltvb-web
+WorkingDirectory=/var/www/vhosts/ltvb.nl/aio.ltvb.nl/voice-connector
+Environment="HOME=/var/www/vhosts/ltvb.nl"
+EnvironmentFile=/var/www/vhosts/ltvb.nl/aio.ltvb.nl/.env
+ExecStart=/var/www/vhosts/ltvb.nl/aio.ltvb.nl/voice-connector/.venv/bin/python -u server.py
+Restart=always
+RestartSec=10
+# Making speech is heavy work: the websites on this server go first.
+Nice=15
+CPUWeight=10
+MemoryMax=6G
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

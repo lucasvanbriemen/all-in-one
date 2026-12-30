@@ -56,7 +56,7 @@ module ServerData
       },
       {
         label: "Bank unpaired",
-        value: "Bank needs to be resynced",
+        value: "https://aio.ltvb.nl/money/connect",
         importance_level: "high",
         should_show: Bank::Connection.active.none?
       },

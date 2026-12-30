@@ -98,7 +98,7 @@ Rails.application.routes.draw do
   post "/ai/chat", to: "ai#chat", as: :ai_chat
   post "/ai/reset", to: "ai#reset", as: :ai_reset
 
-  # The "hey Jarvis" speaker, with its own secret.
+  # Jarvis through Siri, with its own secret.
   post "/assistant/ask", to: "assistant#ask", as: :assistant_ask
   post "/assistant/reset", to: "assistant#reset", as: :assistant_reset
 

@@ -1,6 +1,6 @@
 module Assistant
-  # Things Jarvis says without being asked: a greeting when you come home, a summary of new
-  # notifications while you're home, and good morning when an alarm goes off.
+  # Things Jarvis says without being asked: a greeting when you come home, every new
+  # notification while you're home, and good morning when an alarm goes off.
   #
   # Rails gathers the facts and Claude (ai-connector, "announce" mode: no tools, since it reads
   # other people's messages) turns them into a sentence or two, which the speaker says.
@@ -12,15 +12,16 @@ module Assistant
       # Wi-Fi that drops and reconnects shouldn't greet you twice.
       return unless Rails.cache.write("assistant/greeted", true, expires_in: AiConfig::GREETING_COOLDOWN, unless_exist: true)
 
-      AssistantAnnounceJob.set(wait: AiConfig::GREETING_DELAY).perform_later("greet")
+      # Making the sound takes about as long as getting inside, so start now.
+      AssistantAnnounceJob.perform_later("greet", AiConfig::GREETING_DELAY.from_now)
     end
 
-    def greet
+    def greet(not_before: nil)
       house = Lights::House.new
       return unless house.at_home? && !quiet?
 
       left_at = last_left_home
-      speak(<<~FACTS)
+      speak(<<~FACTS, not_before: not_before)
         The user just came home#{left_at ? " (they left #{left_at.in_time_zone(zone).strftime('%A %H:%M')})" : ''}.
         Welcome them home in one sentence, then give a short summary of what's worth knowing: what happened while they
         were away, and anything useful about the house or the weather. Two to four short sentences in total.
@@ -36,15 +37,10 @@ module Assistant
     # Called for every new notification. Cheap checks first; the read-out itself waits a moment,
     # so a burst of messages becomes one summary.
     def self.notification_arrived(notification)
-      return unless Speaker.configured? && announced_source?(notification.source)
-      return if notification.silent
+      return unless Speaker.configured?
 
       version = Rails.cache.increment("assistant/announce", 1, expires_in: 1.hour)
       AssistantAnnounceJob.set(wait: AiConfig::ANNOUNCE_AFTER).perform_later("notifications", version)
-    end
-
-    def self.announced_source?(source)
-      AiConfig::ANNOUNCE_SOURCES.any? { |prefix| source.to_s == prefix || source.to_s.start_with?("#{prefix}.") }
     end
 
     # version: only the newest pending read-out runs; earlier ones in the same burst step aside.
@@ -52,18 +48,16 @@ module Assistant
       return if version && Rails.cache.read("assistant/announce", raw: true).to_i != version.to_i
       return if quiet? || !Lights::House.new.at_home?
 
-      last = Rails.cache.read("assistant/announced_until") || 10.minutes.ago
-      # Not more often than this: the next notification after the pause picks these up too.
-      return if Rails.cache.exist?("assistant/announce_pause")
-
-      rows = unread_since(last).select { |notification| self.class.announced_source?(notification.source) }
+      # Everything since the last read-out, also what came in while that one was being made.
+      last = Rails.cache.read("assistant/announced_id").to_i
+      rows = unread_since(10.minutes.ago).select { |notification| notification.id > last }
       return if rows.empty?
 
-      Rails.cache.write("assistant/announced_until", rows.map(&:created_at).max, expires_in: 1.day)
-      Rails.cache.write("assistant/announce_pause", true, expires_in: AiConfig::ANNOUNCE_AT_MOST_EVERY)
+      Rails.cache.write("assistant/announced_id", rows.map(&:id).max, expires_in: 1.day)
       speak(<<~FACTS)
         New notifications just came in. Tell the user in one or two short sentences who they're from and what they're
-        about, summarised per source. If it's nothing that matters, a few words are enough ("Just a newsletter.").
+        about, summarised per source. The user wants to hear about every one of them, so don't leave any out; for one that
+        doesn't matter, a few words are enough ("Just a newsletter from Coolblue.").
 
         #{describe(rows)}
       FACTS
@@ -71,32 +65,53 @@ module Assistant
 
     # --- Waking up --------------------------------------------------------------------------
 
+    # The alarm itself. It has to make a sound whatever else is broken, and otherwise say so on your phone.
     def good_morning(alarm)
-      house = Lights::House.new
-      upcoming = Alarm.upcoming.where(wake_at: Time.current..1.day.from_now).where.not(id: alarm&.id).order(:wake_at).first
+      return unless Speaker.configured?
 
-      speak(<<~FACTS, chime: "alarm")
-        It's time for the user to wake up (their alarm). Wake them gently with good morning and a short briefing:
+      Speaker.play(MorningSound.for(alarm))
+    rescue Speaker::Error => error
+      Rails.logger.warn("[assistant] the alarm made no sound: #{error.message}")
+      Notification.create!(title: "⏰ Time to wake up", source: "home.jarvis", body: "Jarvis's speaker didn't work: #{error.message}.")
+    end
+
+    # A few minutes before the alarm (AiConfig::MORNING_PREPARE), because making the sound takes a while.
+    def prepare_morning(alarm)
+      house = Lights::House.new
+      upcoming = Alarm.upcoming.where(wake_at: Time.current..1.day.from_now).where.not(id: alarm.id).order(:wake_at).first
+
+      text = write(<<~FACTS)
+        It's #{alarm.wake_at.in_time_zone(zone).strftime('%H:%M')} and time for the user to wake up (their alarm). Wake them gently with good morning and a short briefing:
         the weather today and the most important things from overnight. Three to five short sentences.
-        #{"They can say \"hey #{AiConfig::NAME}, snooze\" for a few more minutes." if alarm&.sunrise}
+        #{"They can ask Siri for #{AiConfig::NAME} and say \"snooze\" for a few more minutes." if alarm.sunrise}
 
         #{weather_facts}
         #{heating_facts(house)}
         #{notification_facts(since: 10.hours.ago, label: 'Unread notifications from overnight')}
         #{"Next alarm: #{upcoming.wake_at.in_time_zone(zone).strftime('%A %H:%M')}." if upcoming}
       FACTS
+      MorningSound.keep(alarm, Speaker.make(text, chime: "alarm"))
     end
 
     private
 
+    # Making the sound takes a while: check again that there's someone to hear it.
+    def speak(facts, not_before: nil)
+      text = write(facts)
+      audio = Speaker.make(text)
+      sleep([ not_before - Time.current, 0 ].max) if not_before
+      return if quiet? || !Lights::House.new.at_home?
+
+      Speaker.play(audio, volume: Volume.now)
+      Rails.logger.info("[assistant] said: #{text}")
+      text
+    end
+
     # A fresh conversation each time, so Jarvis only says what's in these facts and never
     # repeats something from an earlier read-out.
-    def speak(facts, chime: "notice")
+    def write(facts)
       conversation = "announce-#{SecureRandom.hex(6)}"
-      reply = Ai::Connector.chat(conversation: conversation, message: facts.squeeze("\n").strip, mode: "announce")["reply"]
-      Speaker.say(reply, chime: chime)
-      Rails.logger.info("[assistant] said: #{reply}")
-      reply
+      Ai::Connector.chat(conversation: conversation, message: facts.squeeze("\n").strip, mode: "announce")["reply"]
     ensure
       Ai::Connector.reset(conversation: conversation) rescue nil
     end
@@ -128,7 +143,7 @@ module Assistant
     end
 
     def unread_since(time)
-      Notification.unread.audible.where(created_at: time..).order(:created_at).limit(60).to_a
+      Notification.unread.where(created_at: time..).order(:created_at).limit(60).to_a
     end
 
     def notification_facts(since:, label:)

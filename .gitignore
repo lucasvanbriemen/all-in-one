@@ -64,3 +64,4 @@ config/*.pem
 /ai-connector/node_modules
 /ai-connector/.env
 __pycache__/
+/voice-connector/.venv
