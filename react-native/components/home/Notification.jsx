@@ -1,5 +1,4 @@
-import {ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View} from 'react-native';
-import React, {useEffect, useState} from 'react';
+import {Pressable, StyleSheet, Text, View} from 'react-native';
 
 import {Icon} from '../icons';
 import {api} from '../api';
@@ -11,7 +10,7 @@ export function NotificationStack({stack}) {
   const styles = createStyles();
   const {set} = useAppContext();
 
-  const [latest, ...earlier] = stack.previews;
+  const [latest] = stack.previews;
 
   // Clears the stack without a read receipt; "Mark as read" sends one.
   async function dismiss() {
