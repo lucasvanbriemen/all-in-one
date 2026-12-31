@@ -7,8 +7,6 @@ import {GifPicker} from './GifPicker';
 import {contactSuggestions, emojiSuggestions, encodeMentions, isCustomEmoji, loadContacts, loadEmoji, replaceShortcodes, tokenAt} from './autocomplete';
 import {mediaPicker} from '../mediaPicker';
 import {useAppContext} from '../../context/AppContext';
-import {FESTIVE_PATTERN, isDecorated} from '../seasonal/season';
-import {playEffect, startBlizzard} from '../seasonal/store';
 import {useColor} from '../theme';
 
 // platform is "slack", "whatsapp", or null while the channel is still loading.
@@ -164,11 +162,6 @@ export function MessageInput({threadId = null, platform = null, onSend = null, p
       ? api.upload(`/channels/${activeChannel}/files`, {file: attachment.file || {uri: attachment.uri, name: attachment.name, type: attachment.type}, text: outgoing || null, thread_id: threadId, quote_id: quote?.id})
       : api.post(`/channels/${activeChannel}/messages`, {text: outgoing, thread_id: threadId, quote_id: quote?.id});
 
-    // Wishing someone a merry Christmas gets the iMessage treatment.
-    if (isDecorated() && FESTIVE_PATTERN.test(text)) {
-      playEffect({type: 'burst', source: 'message', count: 120, power: 14, width: 400});
-    }
-
     request.then(() => {
       setText("");
       setSelection(null);
@@ -281,8 +274,6 @@ export function MessageInput({threadId = null, platform = null, onSend = null, p
           }}
           placeholder={placeholder ?? (attachment ? "Add a comment..." : "Type a message...")} value={text} onChangeText={value => {
           changeText(value);
-          // Type "hohoho" for a blizzard (the web build also listens document-wide).
-          if (isDecorated() && /hohoho$/i.test(value)) startBlizzard(10);
         }} />
 
         <Pressable onPress={sendMessage} disabled={!canSend} accessibilityLabel="Send"
