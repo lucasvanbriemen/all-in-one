@@ -2,7 +2,6 @@ import React from 'react';
 import {ScrollView, StyleSheet, Text, View} from 'react-native';
 
 import {DrivingPage} from './DrivingPage';
-import {GiftBudget} from '../seasonal/GiftBudget';
 import {HiddenOrnament} from '../seasonal/Grinch';
 import {Stat} from '../home/Stat';
 import {useApi} from '../useApi';
@@ -36,7 +35,6 @@ function MoneyOverview() {
 
       <ScrollView contentContainerStyle={{paddingBottom: bottomInset}}>
         <OverviewCard />
-        <GiftBudget />
         {recurring && recurring?.map((data, index) => (
           <View key={index}>
             <Text>{data.counterparty}: {format.money(data.amount)}</Text>
