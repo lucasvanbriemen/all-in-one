@@ -2,7 +2,6 @@ import React from 'react';
 import {ScrollView, StyleSheet, Text, View} from 'react-native';
 
 import {DrivingPage} from './DrivingPage';
-import {HiddenOrnament} from '../seasonal/Grinch';
 import {Stat} from '../home/Stat';
 import {useApi} from '../useApi';
 import {format} from './format';
