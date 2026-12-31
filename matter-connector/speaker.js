@@ -3,7 +3,7 @@
 import { spawn } from "node:child_process";
 
 const HEADPHONE_JACK = "plughw:CARD=Headphones,DEV=0";
-const BLUETOOTH = process.env.SPEAKER_BLUETOOTH;
+export const BLUETOOTH = process.env.SPEAKER_BLUETOOTH;
 
 // Clearer words through a wall and less rumble for the neighbours; the limiter keeps the boost from crackling.
 const CLEAR_VOICE = "highpass=f=150,equalizer=f=3000:t=q:w=1:g=4";
@@ -35,14 +35,24 @@ async function playNow(audio, decibels) {
   await run("aplay", ["-q", "-D", HEADPHONE_JACK, "-"], { input: audio, timeout: lengthOf(audio) + PLAY_TIMEOUT });
 }
 
+// Something else on the Bluetooth speakers (the music, music.js) can step aside while Jarvis talks:
+// the function given here runs first and may return one that runs when he's done.
+let stepAside = () => null;
+export const beforeBluetooth = fn => { stepAside = fn; };
+
 async function playOnBluetooth(audio, decibels) {
   await connect();
   const filter = `${CLEAR_VOICE},volume=${decibels}dB,alimiter=limit=0.9:level=false,adelay=${LEAD_IN}:all=1`;
   const sound = await run("ffmpeg", ["-v", "error", "-i", "pipe:0", "-af", filter, "-ar", "44100", "-ac", "2", "-f", "s16le", "pipe:1"], { input: audio, timeout: 30_000 });
-  await run("aplay", ["-q", "-t", "raw", "-f", "S16_LE", "-r", "44100", "-c", "2", "-D", `bluealsa:DEV=${BLUETOOTH},PROFILE=a2dp`, "-"], { input: sound, timeout: lengthOf(audio) + PLAY_TIMEOUT });
+  const resume = stepAside();
+  try {
+    await run("aplay", ["-q", "-t", "raw", "-f", "S16_LE", "-r", "44100", "-c", "2", "-D", `bluealsa:DEV=${BLUETOOTH},PROFILE=a2dp`, "-"], { input: sound, timeout: lengthOf(audio) + PLAY_TIMEOUT });
+  } finally {
+    resume?.();
+  }
 }
 
-async function connect() {
+export async function connect() {
   const isConnected = async () => (await run("bluetoothctl", ["info", BLUETOOTH], { timeout: 5_000 })).toString().includes("Connected: yes");
   if (await isConnected()) return;
 

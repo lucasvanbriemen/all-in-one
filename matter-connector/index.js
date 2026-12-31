@@ -4,6 +4,7 @@ import { devices, disconnect, nodeStates, pair } from "./devices.js"
 import { UnsupportedChange } from "./device.js"
 import { startFrame } from "./frame.js"
 import { isWav, play } from "./speaker.js"
+import { control, musicAvailable, musicState } from "./music.js"
 
 const PORT = 4003;
 const MAX_SOUND = 20 * 1024 * 1024; // about seven minutes of speech
@@ -27,6 +28,10 @@ const ROUTES = [
   // POST /play, a WAV file: what Jarvis says (Assistant::Speaker in Rails). With ?volume=-16 (decibels) it
   // plays on the Bluetooth speakers, without it on the ones in the headphone jack.
   { method: "POST", path: /^\/play$/, handler: (req, res) => playSound(req, res) },
+  // GET /music: what the Bluetooth speakers are playing (music.js), for the app's player through Rails.
+  { method: "GET", path: /^\/music$/, handler: (req, res) => jsonResponse(res, 200, musicState()) },
+  // POST /music { action: play|pause|resume|next|previous|repeat|stop, ... }: Rails' Music::Speakers.
+  { method: "POST", path: /^\/music$/, handler: (req, res) => controlMusic(req, res) },
   // GET /logs: the bridge's last printed lines, newest last (failed commands show up here).
   { method: "GET", path: /^\/logs$/, handler: (req, res) => jsonResponse(res, 200, { lines: logLines }) },
   // GET /nodes: each paired node's connection state (Connected, Reconnecting, ...).
@@ -132,6 +137,25 @@ async function playSound(req, res) {
   const volume = parseFloat(new URL(req.url, "http://localhost").searchParams.get("volume"));
   play(audio, Number.isFinite(volume) ? volume : null);
   jsonResponse(res, 202, { status: "queued" });
+}
+
+async function controlMusic(req, res) {
+  if (!musicAvailable()) return jsonResponse(res, 503, { error: "No Bluetooth speakers (SPEAKER_BLUETOOTH)" });
+
+  let data;
+  try {
+    data = await readJson(req);
+  } catch {
+    return jsonResponse(res, 400, { error: "Body isn't valid JSON" });
+  }
+
+  try {
+    await control(data);
+  } catch (error) {
+    console.error("Music:", error.message);
+    return jsonResponse(res, 502, { error: error.message });
+  }
+  jsonResponse(res, 200, musicState());
 }
 
 async function pairDevice(req, res) {

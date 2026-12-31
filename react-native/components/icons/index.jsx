@@ -29,6 +29,7 @@ import {SearchIcon} from './search';
 import {SendIcon} from './send';
 import {SlackIcon} from './slack';
 import {SongsIcon} from './songs';
+import {SpeakerIcon} from './speaker';
 import {StatsIcon} from './stats';
 import {WEATHER_ICONS} from './weather';
 import {WhatsappIcon} from './whatsapp';
@@ -67,6 +68,7 @@ const ICONS = {
   next: NextIcon,
   last: LastIcon,
   repeat: RepeatIcon,
+  speaker: SpeakerIcon,
   heart: HeartIcon,
   'heart-outline': HeartOutlineIcon,
   check: CheckIcon,

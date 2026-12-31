@@ -3,10 +3,12 @@ import {NativeEventEmitter, NativeModules} from 'react-native';
 import {api} from '../api';
 import {mixChristmas} from '../seasonal/christmasMusic';
 import secrets from '../secerts.json';
+import {withSpeakers} from './speakers';
 
 const BASE_URL = "https://aio.ltvb.nl/get-mp3/";
 
-export const player = {
+// This device's own player; `player` below sends music to the speakers instead while you're home (speakers.js).
+const local = {
   GO_BACK_TO_START_OF_SONG_AFTER_SECONDS: 5,
   playInterval: null,
 
@@ -26,10 +28,10 @@ export const player = {
       api.get(`/get-mp3/${queue[0].id}/prepare`);
     }
 
-    await player.createPlay(song.id);
+    await local.createPlay(song.id);
 
-    clearInterval(player.playInterval);
-    player.playInterval = setInterval(() => player.createPlay(song.id), 5000);
+    clearInterval(local.playInterval);
+    local.playInterval = setInterval(() => local.createPlay(song.id), 5000);
   },
 
   async playPlaylist(songs, set, atIndex = null, get) {
@@ -71,14 +73,14 @@ export const player = {
     }
 
     set('music.queue', queue.slice(1));
-    await player.play(queue[0], set, get);
+    await local.play(queue[0], set, get);
   },
 
   async previous(set, get) {
     // Like most players: past the first few seconds, "previous" restarts the
     // current song; before that, it jumps to the actual previous song.
-    const position = await player.currentTime();
-    if (get('music.now-playing') && position > player.GO_BACK_TO_START_OF_SONG_AFTER_SECONDS) {
+    const position = await local.currentTime();
+    if (get('music.now-playing') && position > local.GO_BACK_TO_START_OF_SONG_AFTER_SECONDS) {
       NativeModules.AudioPlayer.seek(0);
       return;
     }
@@ -94,7 +96,7 @@ export const player = {
     const previousSong = lastSongs[lastSongs.length - 1];
     set('music.last-songs', lastSongs.slice(0, -1));
     set('music.queue', currentlyPlaying ? [currentlyPlaying, ...queue] : [...queue]);
-    await player.play(previousSong, set, get);
+    await local.play(previousSong, set, get);
   },
 
   // "Hey Siri, play <query>"
@@ -107,7 +109,7 @@ export const player = {
   },
 
   toggleRepeat(set, get) {
-    player.setRepeat(!get('music.repeat'), set);
+    local.setRepeat(!get('music.repeat'), set);
   },
 
   setRepeat(enabled, set) {
@@ -134,13 +136,19 @@ export const player = {
     return await NativeModules.AudioPlayer.currentTime();
   },
 
+  seek(seconds) {
+    NativeModules.AudioPlayer.seek(seconds);
+  },
+
   subscribe(set, get) {
     const emitter = new NativeEventEmitter(NativeModules.AudioPlayer);
     const stateSub = emitter.addListener('playbackStateChanged', ({isPlaying, ended}) => {
+      // Stopped here because the music moved to the speakers; what they play is shown instead.
+      if (get('music.output') === 'speakers') return;
       set('music.now-playing.is-playing', isPlaying);
 
       if (ended) {
-        if (get('music.repeat')) return player.repeatCurrent();
+        if (get('music.repeat')) return local.repeatCurrent();
         return player.next(set, get);
       }
     });
@@ -175,3 +183,5 @@ export const player = {
     }
   }
 };
+
+export const player = withSpeakers(local);

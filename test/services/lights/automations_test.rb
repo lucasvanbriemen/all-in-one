@@ -13,6 +13,8 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     @change_many = Lights::Bridge.method(:change_many)
     Lights::Bridge.define_singleton_method(:change) { |id, changes| calls << [ :change, id, changes ] }
     Lights::Bridge.define_singleton_method(:change_many) { |ids, changes| calls << [ :change_many, ids, changes ] }
+    @pause_music = Music::Speakers.method(:pause)
+    Music::Speakers.define_singleton_method(:pause) { calls << [ :pause_music ] }
 
     report "14-1", "white_light", "isTurnedOn", true
     report "22-1", "color_light", "isTurnedOn", true
@@ -22,6 +24,7 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
   teardown do
     Lights::Bridge.define_singleton_method(:change, @change)
     Lights::Bridge.define_singleton_method(:change_many, @change_many)
+    Music::Speakers.define_singleton_method(:pause, @pause_music)
   end
 
   test "leaving home turns every light off and the heating down" do
@@ -30,6 +33,7 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     assert_equal [ "Leaving home" ], phone_event("home_wifi", "false", at: local("12:00"))
     assert_includes @calls, [ :change_many, [ "14-1", "22-1" ], { on: false } ]
     assert_includes @calls, [ :change, THERMOSTAT_ID, { setpoint: LightsConfig::HEATING[:away], mode: "heat" } ]
+    assert_includes @calls, [ :pause_music ]
   end
 
   test "leaving home switches guest mode off" do

@@ -57,6 +57,18 @@ export function NowPlayingCard() {
                 color={get('music.repeat') ? styles.controlText.color : styles.controlInactiveText.color}
               />
             </Pressable>
+
+            {(get('music.speakers-available') || get('music.output') === 'speakers') && (
+              <Pressable
+                onPress={() => player.moveTo(get('music.output') === 'speakers' ? 'phone' : 'speakers')}
+                style={[styles.control, get('music.output') !== 'speakers' && styles.controlInactive]}>
+                <Icon
+                  name="speaker"
+                  size={24}
+                  color={get('music.output') === 'speakers' ? styles.controlText.color : styles.controlInactiveText.color}
+                />
+              </Pressable>
+            )}
           </View>
         </>
       )}

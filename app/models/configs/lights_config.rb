@@ -244,7 +244,8 @@ module LightsConfig
   #          lights: :all, a room ({ room: "bedroom" }) or a list of slugs, plus on/brightness/hex/mireds,
   #          or mood: true for the time of day's brightness and warmth (MOODS);
   #          guests: false switches guest mode off (true would switch it on);
-  #          heating: a HEATING preset; greet: true has Jarvis welcome you home with a summary (AiConfig).
+  #          heating: a HEATING preset; greet: true has Jarvis welcome you home with a summary (AiConfig);
+  #          music: :pause pauses the music on the Bluetooth speakers (Music::Speakers).
   # off_after: turns those lights off again after this long, counted from the last time the rule ran.
   # off_when_left: for a room with one door. Each close is someone going in or coming out; a close
   #          at least shortest_visit after the one that started the visit means they left, and the
@@ -263,7 +264,7 @@ module LightsConfig
     {
       name: "Leaving home",
       when: { phone: "home_wifi", value: false },
-      then: { lights: :all, on: false, heating: :away, guests: false }
+      then: { lights: :all, on: false, heating: :away, guests: false, music: :pause }
     },
     {
       name: "Coming home",

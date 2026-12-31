@@ -33,6 +33,8 @@ Rails.application.routes.draw do
   get "/music/stats", to: "plays#show", as: :plays_stats
   post "/music/stats/create", to: "plays#create", as: :plays_stats_create
   get "/music/search", to: "music#search", as: :search
+  get "/music/speakers", to: "music_speakers#show", as: :music_speakers
+  post "/music/speakers/:command", to: "music_speakers#update", as: :music_speakers_command
   get "/get-mp3/:id", to: "music#show", as: :get_mp3
   get "/get-mp3/:id/prepare", to: "music#prepare_song", as: :prepare_music
   post "/music/:id/toggle-liked", to: "music#toggle_favorite", as: :toggle_music_favorite

@@ -22,7 +22,10 @@ export function NowPlayingBar() {
 
       <View style={styles.textContainer}>
         <Text style={styles.title} numberOfLines={1}>{get('music.now-playing.title') ?? 'Playing nothing'}</Text>
-        <Text style={styles.artist}>{get('music.now-playing.artist') ?? 'Unknown artist'}</Text>
+        <Text style={styles.artist} numberOfLines={1}>
+          {get('music.now-playing.artist') ?? 'Unknown artist'}
+          {get('music.output') === 'speakers' && ' · Speakers'}
+        </Text>
       </View>
 
       <View style={styles.controlsContainer}>
