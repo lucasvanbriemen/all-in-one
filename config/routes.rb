@@ -65,15 +65,6 @@ Rails.application.routes.draw do
   get "/whatsapp/pair", to: "whatsapp#pair", as: :whatsapp_pair
   get "/whatsapp/avatars/:jid", to: "whatsapp#avatar", as: :whatsapp_avatar, constraints: { jid: /[^\/]+/ }, format: false
 
-  get "/seasonal/advent", to: "seasonal#advent", as: :seasonal_advent
-  get "/seasonal/tree", to: "seasonal#tree", as: :seasonal_tree
-  get "/seasonal/naughty_nice", to: "seasonal#naughty_nice", as: :seasonal_naughty_nice
-  get "/seasonal/greetings", to: "seasonal#greetings", as: :seasonal_greetings
-  get "/seasonal/christmas_songs", to: "seasonal#christmas_songs", as: :seasonal_christmas_songs
-  get "/seasonal/gifts", to: "seasonal#gifts", as: :seasonal_gifts
-  get "/seasonal/state", to: "seasonal#state", as: :seasonal_state
-  post "/seasonal/state", to: "seasonal#update_state", as: :update_seasonal_state
-
   get "/frame", to: "frame#show", as: :frame
   get "/display", to: "display#show", as: :display
   get "/display/status", to: "display#status", as: :display_status
