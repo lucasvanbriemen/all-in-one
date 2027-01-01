@@ -9,6 +9,4 @@ export function openSource(set, source) {
   set('app.activeSidebarItem', section);
   if (kind === 'email') set('email.selectedEmailId', Number(id));
   if (kind === 'messages') set('messages.activeChannel', id);
-  // "home.advent.<day>": the morning advent push opens that door.
-  if (kind === 'home' && section === 'advent') set('seasonal.openDoor', Number(id));
 }

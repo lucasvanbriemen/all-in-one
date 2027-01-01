@@ -1,0 +1,126 @@
+number: 12
+title: "Right now"
+goal: "Say what you and others are doing at this moment."
+intro: "You'll say what is happening right now. In Portugal, people say 'estou a trabalhar' for 'I'm working'. You'll hear it all the time, on the phone too."
+sound:
+  title: "Es- at the start sounds like 'sj'"
+  explain: "At the start of a word, the e in es- almost disappears. You hear 'sj', like Dutch 'sjaal'. 'Estou' sounds like 'sjtô'."
+  examples:
+    - { pt: "estou", en: "I am" }
+    - { pt: "estás", en: "you are" }
+    - { pt: "está", en: "he/she is" }
+    - { pt: "estamos", en: "we are" }
+    - { pt: "escola", en: "school" }
+grammar:
+  title: "estar a + infinitive"
+  explain: "For 'doing right now', use estar + a + the full verb. Estou a ler = I'm reading. The normal present is for habits: leio muito = I read a lot."
+  examples:
+    - { pt: "Estou a trabalhar.", en: "I'm working." }
+    - { pt: "O que estás a fazer?", en: "What are you doing?" }
+    - { pt: "Normalmente trabalho em casa, mas hoje estou no escritório.", en: "I usually work at home, but today I'm at the office." }
+    - { pt: "Estamos a jantar.", en: "We're having dinner." }
+phrases:
+  - pt: "O que estás a fazer?"
+    en: "What are you doing?"
+  - pt: "Estou a trabalhar."
+    en: "I'm working."
+  - pt: "Estou a chegar!"
+    en: "I'm almost there!"
+  - pt: "Estou a caminho."
+    en: "I'm on my way."
+  - pt: "Agora não posso."
+    en: "I can't right now."
+  - pt: "Estou a cozinhar o jantar."
+    en: "I'm cooking dinner."
+  - pt: "Estamos a jantar."
+    en: "We're having dinner."
+  - pt: "Desculpa, não estou a perceber."
+    en: "Sorry, I don't follow."
+  - pt: "Estás a ouvir?"
+    en: "Are you listening?"
+  - pt: "Estou a ler um livro."
+    en: "I'm reading a book."
+  - pt: "A Inês está a dormir."
+    en: "Inês is sleeping."
+  - pt: "Estou a aprender português."
+    en: "I'm learning Portuguese."
+  - pt: "Neste momento, estou ocupado."
+    en: "I'm busy at the moment."
+  - pt: "Espera um bocadinho."
+    en: "Wait a moment."
+  - pt: "Já vou!"
+    en: "Coming!"
+  - pt: "Estou a falar ao telefone."
+    en: "I'm on the phone."
+  - pt: "Com quem estás a falar?"
+    en: "Who are you talking to?"
+  - pt: "Estou a ver televisão."
+    en: "I'm watching TV."
+  - pt: "Estou a brincar!"
+    en: "I'm joking!"
+  - pt: "O que está a acontecer?"
+    en: "What's happening?"
+  - pt: "Os miúdos estão a jogar à bola."
+    en: "The kids are playing football."
+  - pt: "Estou à espera do autocarro."
+    en: "I'm waiting for the bus."
+  - pt: "Estou a tomar banho."
+    en: "I'm having a bath."
+  - pt: "Estás a gostar?"
+    en: "Are you enjoying it?"
+  - pt: "Estou a pensar nisso."
+    en: "I'm thinking about it."
+  - pt: "Estou a vestir-me."
+    en: "I'm getting dressed."
+  - pt: "Está tudo a correr bem."
+    en: "Everything is going well."
+  - pt: "Estou a procurar as chaves."
+    en: "I'm looking for my keys."
+  - pt: "Ele está a estudar para um exame."
+    en: "He's studying for an exam."
+  - pt: "Estás a trabalhar muito."
+    en: "You're working a lot."
+  - pt: "Normalmente trabalho em casa, mas hoje estou no escritório."
+    en: "I usually work at home, but today I'm at the office."
+  - pt: "Ligo-te mais tarde."
+    en: "I'll call you later."
+dialogue:
+  title: "A phone call"
+  lines:
+    - { who: "Ana", pt: "Está? Olá, Lucas! O que estás a fazer?", en: "Hello? Hi, Lucas! What are you doing?" }
+    - { who: "Lucas", pt: "Olá, Ana! Estou a cozinhar o jantar.", en: "Hi, Ana! I'm cooking dinner." }
+    - { who: "Ana", pt: "Estamos todos no café. Vens?", en: "We're all at the café. Are you coming?" }
+    - { who: "Lucas", pt: "Agora não posso. Estou à espera de um amigo.", en: "I can't right now. I'm waiting for a friend." }
+    - { who: "Ana", pt: "Está bem. E como está a correr o português?", en: "OK. And how is the Portuguese going?" }
+    - { who: "Lucas", pt: "Bem! Estou a aprender muito.", en: "Well! I'm learning a lot." }
+    - { who: "Ana", pt: "Que bom! Então até amanhã.", en: "Great! See you tomorrow, then." }
+    - { who: "Lucas", pt: "Até amanhã. Ligo-te mais tarde!", en: "See you tomorrow. I'll call you later!" }
+listening:
+  - pt: "Neste momento, estou a ler um livro na sala."
+    question: "What is the speaker doing?"
+    options: ["Watching TV", "Cooking", "Reading a book"]
+    answer: 2
+  - pt: "Os miúdos estão a dormir. Fala baixo!"
+    question: "Why should you speak quietly?"
+    options: ["The kids are sleeping", "The kids are studying", "Someone is on the phone"]
+    answer: 0
+  - pt: "Estou à espera do autocarro há vinte minutos."
+    question: "What is the speaker doing?"
+    options: ["Taking the train", "Waiting for the bus", "Walking home"]
+    answer: 1
+  - pt: "Normalmente trabalho em casa, mas hoje estou no escritório."
+    question: "Where is the speaker today?"
+    options: ["At home", "At a café", "At the office"]
+    answer: 2
+  - pt: "Desculpa, agora não posso. Estou a falar ao telefone."
+    question: "Why can't the speaker talk?"
+    options: ["He is on the phone", "He is having dinner", "He is in the shower"]
+    answer: 0
+speaking:
+  tutor_role: "Miguel, a friend who phones you and asks what everyone is doing"
+  task: "Answer the phone, say what you are doing right now, say what someone else is doing, and explain why you can't come out."
+  checklist:
+    - "Answers with Está?"
+    - "Says what he is doing with estou a + infinitive"
+    - "Says what another person is doing (está a…)"
+    - "Politely declines (Agora não posso…)"

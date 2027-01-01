@@ -1,0 +1,126 @@
+number: 16
+title: "Shopping & clothes"
+goal: "Shop for clothes: ask for sizes, colours and prices, and pay."
+intro: "You'll point at things and say 'this one' or 'that one'. You'll ask for a size and try things on. Great for the shops and the sales (saldos) in Portugal."
+sound:
+  title: "Closed ê and open é"
+  explain: "Portuguese has two e sounds. Closed ê is like Dutch 'ee' in 'zee', but short: este, esse. Open é is like English 'e' in 'bed': é, café. The accent mark helps you see it."
+  examples:
+    - { pt: "este", en: "this" }
+    - { pt: "esse", en: "that" }
+    - { pt: "aquele", en: "that (over there)" }
+    - { pt: "é", en: "it is" }
+    - { pt: "café", en: "coffee" }
+grammar:
+  title: "Este, esse, aquele; isto, isso, aquilo"
+  explain: "Este = this (near me). Esse = that (near you). Aquele = that (over there). They change: esta camisola, estes sapatos, aquelas calças. For a thing without naming it: isto, isso, aquilo."
+  examples:
+    - { pt: "Quanto custa esta camisola?", en: "How much is this sweater?" }
+    - { pt: "Esses sapatos são confortáveis?", en: "Are those shoes comfortable?" }
+    - { pt: "Aquele casaco preto, por favor.", en: "That black jacket over there, please." }
+    - { pt: "O que é isso?", en: "What's that?" }
+phrases:
+  - pt: "Quanto custa?"
+    en: "How much is it?"
+  - pt: "Quanto custa esta camisola?"
+    en: "How much is this sweater?"
+  - pt: "Posso experimentar?"
+    en: "Can I try it on?"
+  - pt: "Estou só a ver, obrigado."
+    en: "I'm just looking, thanks."
+  - pt: "Tem um tamanho maior?"
+    en: "Do you have a bigger size?"
+  - pt: "Onde são os provadores?"
+    en: "Where are the fitting rooms?"
+  - pt: "Levo este."
+    en: "I'll take this one."
+  - pt: "É muito caro."
+    en: "It's very expensive."
+  - pt: "Tem mais barato?"
+    en: "Do you have anything cheaper?"
+  - pt: "Aquele casaco preto, por favor."
+    en: "That black jacket over there, please."
+  - pt: "Fica-me bem?"
+    en: "Does it suit me?"
+  - pt: "Fica-te muito bem."
+    en: "It really suits you."
+  - pt: "Tem em azul?"
+    en: "Do you have it in blue?"
+  - pt: "Tem noutra cor?"
+    en: "Do you have it in another colour?"
+  - pt: "O que é isso?"
+    en: "What's that?"
+  - pt: "É pequeno demais."
+    en: "It's too small."
+  - pt: "Tem isto noutro tamanho?"
+    en: "Do you have this in another size?"
+  - pt: "O meu tamanho é o M."
+    en: "My size is M."
+  - pt: "Que número calça?"
+    en: "What's your shoe size?"
+  - pt: "Calço o quarenta e três."
+    en: "I'm a size 43."
+  - pt: "Está em saldos?"
+    en: "Is it on sale?"
+  - pt: "Pode mostrar-me aquela?"
+    en: "Can you show me that one?"
+  - pt: "Esta cor é muito bonita."
+    en: "This colour is really nice."
+  - pt: "A camisola vermelha ou a verde?"
+    en: "The red sweater or the green one?"
+  - pt: "Estes sapatos são confortáveis."
+    en: "These shoes are comfortable."
+  - pt: "Tem uma camisa branca?"
+    en: "Do you have a white shirt?"
+  - pt: "Isto é de algodão?"
+    en: "Is this cotton?"
+  - pt: "Quer saco?"
+    en: "Do you want a bag?"
+  - pt: "Onde é a caixa?"
+    en: "Where's the till?"
+  - pt: "Quero devolver isto."
+    en: "I want to return this."
+  - pt: "Essas calças são baratas."
+    en: "Those trousers are cheap."
+  - pt: "Só isto, obrigado."
+    en: "Just this, thanks."
+dialogue:
+  title: "Buying a sweater"
+  lines:
+    - { who: "Empregada", pt: "Boa tarde. Posso ajudar?", en: "Good afternoon. Can I help?" }
+    - { who: "Lucas", pt: "Boa tarde. Quanto custa esta camisola?", en: "Good afternoon. How much is this sweater?" }
+    - { who: "Empregada", pt: "Custa trinta euros. Está em saldos.", en: "It's thirty euros. It's on sale." }
+    - { who: "Lucas", pt: "Tem um tamanho maior? O meu tamanho é o L.", en: "Do you have a bigger size? I'm an L." }
+    - { who: "Empregada", pt: "Tenho em azul ou em preto.", en: "I have it in blue or black." }
+    - { who: "Lucas", pt: "Em azul, por favor. Posso experimentar?", en: "Blue, please. Can I try it on?" }
+    - { who: "Empregada", pt: "Claro. Os provadores são ali.", en: "Of course. The fitting rooms are over there." }
+    - { who: "Lucas", pt: "Fica-me bem. Levo esta. Posso pagar com cartão?", en: "It suits me. I'll take it. Can I pay by card?" }
+listening:
+  - pt: "Esta camisola custa vinte e cinco euros."
+    question: "How much is the sweater?"
+    options: ["€35", "€25", "€20"]
+    answer: 1
+  - pt: "Tem estes sapatos no número quarenta e dois?"
+    question: "What does the customer want?"
+    options: ["Shoes in size 42", "A sweater in size M", "Shoes in size 43"]
+    answer: 0
+  - pt: "Aquele casaco é muito caro. Tem mais barato?"
+    question: "What's the problem with the jacket?"
+    options: ["It's too small", "It's the wrong colour", "It's too expensive"]
+    answer: 2
+  - pt: "Não tenho em vermelho, só em verde ou em branco."
+    question: "Which colours are available?"
+    options: ["Red and green", "Green and white", "Red and white"]
+    answer: 1
+  - pt: "É pequena demais. Quero devolver isto."
+    question: "What does the customer want to do?"
+    options: ["Return the item", "Try on a bigger size", "Pay by card"]
+    answer: 0
+speaking:
+  tutor_role: "a shop assistant in a clothes shop in Lisbon"
+  task: "Choose a piece of clothing, ask for your size and a colour, try it on, ask the price and pay."
+  checklist:
+    - "Uses este/esse/aquele (or esta/essa/aquela) correctly"
+    - "Asks for a size or colour (Tem…?)"
+    - "Asks to try it on (Posso experimentar?)"
+    - "Asks the price and how to pay"

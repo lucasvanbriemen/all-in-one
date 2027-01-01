@@ -1,0 +1,132 @@
+number: 3
+title: "Numbers 0–20 and phone numbers"
+goal: "Count to twenty, say your age, and swap phone numbers."
+intro: "You'll count from zero to twenty and give your mobile number. Numbers come up everywhere: prices, ages, bus lines. Saying a number clearly is a big step."
+sound:
+  title: "Nasal vowels"
+  explain: "Some vowels go through your nose, like French 'un' or 'bon'. A tilde (ã, õ) or a following m/n shows it. Don't pronounce the m or n itself at the end. Say 'um' like a short 'oe' through the nose."
+  examples:
+    - { pt: "um", en: "one" }
+    - { pt: "cinco", en: "five" }
+    - { pt: "quinze", en: "fifteen" }
+    - { pt: "vinte", en: "twenty" }
+    - { pt: "não", en: "no" }
+    - { pt: "bem", en: "well" }
+grammar:
+  title: "One and two change for gender"
+  explain: "Only 1 and 2 change with the noun. Masculine: um, dois. Feminine: uma, duas. All other numbers stay the same."
+  examples:
+    - { pt: "um telemóvel", en: "one mobile phone" }
+    - { pt: "uma pessoa", en: "one person" }
+    - { pt: "dois números", en: "two numbers" }
+    - { pt: "duas pessoas", en: "two people" }
+    - { pt: "três pessoas", en: "three people" }
+phrases:
+  - pt: "Qual é o teu número de telemóvel?"
+    en: "What's your mobile number?"
+  - pt: "Um momento, se faz favor."
+    en: "One moment, please."
+  - pt: "Zero, um, dois, três."
+    en: "Zero, one, two, three."
+  - pt: "Quatro, cinco, seis, sete."
+    en: "Four, five, six, seven."
+  - pt: "Oito, nove, dez."
+    en: "Eight, nine, ten."
+  - pt: "Onze, doze, treze."
+    en: "Eleven, twelve, thirteen."
+  - pt: "Catorze, quinze, dezasseis."
+    en: "Fourteen, fifteen, sixteen."
+    note: "Portugal says dezasseis, dezassete, dezanove."
+  - pt: "Dezassete, dezoito, dezanove, vinte."
+    en: "Seventeen, eighteen, nineteen, twenty."
+  - pt: "Dá-me o teu número?"
+    en: "Can I have your number?"
+  - pt: "O meu número começa por nove."
+    en: "My number starts with nine."
+    note: "Portuguese mobile numbers have nine digits and start with 9."
+  - pt: "Quantos anos tens?"
+    en: "How old are you?"
+  - pt: "Tenho vinte anos."
+    en: "I'm twenty."
+  - pt: "Outra vez, se faz favor."
+    en: "Again, please."
+  - pt: "É um seis ou um sete?"
+    en: "Is that a six or a seven?"
+  - pt: "Está certo."
+    en: "That's right."
+  - pt: "Não, está errado."
+    en: "No, that's wrong."
+  - pt: "Duas pessoas, se faz favor."
+    en: "Two people, please."
+    note: "Pessoa is feminine, so duas, not dois."
+  - pt: "Quantos são?"
+    en: "How many are there?"
+  - pt: "São cinco."
+    en: "There are five."
+  - pt: "Eu ligo-te amanhã."
+    en: "I'll call you tomorrow."
+  - pt: "Obrigado, já tenho o teu número."
+    en: "Thanks, I've got your number now."
+  - pt: "Só um."
+    en: "Just one."
+  - pt: "Pode escrever, se faz favor?"
+    en: "Could you write it down, please?"
+  - pt: "Não tenho telemóvel."
+    en: "I don't have a mobile."
+  - pt: "Que número é?"
+    en: "What number is it?"
+  - pt: "É o número sete."
+    en: "It's number seven."
+  - pt: "Quantos anos tem a Inês?"
+    en: "How old is Inês?"
+  - pt: "Ela tem quinze anos."
+    en: "She's fifteen."
+  - pt: "Tens o número da Rita?"
+    en: "Do you have Rita's number?"
+  - pt: "Escreve aqui."
+    en: "Write it here."
+  - pt: "Já está."
+    en: "Done. / That's it."
+  - pt: "Conta até dez!"
+    en: "Count to ten!"
+dialogue:
+  title: "Swapping numbers"
+  lines:
+    - { who: "Rita", pt: "Lucas, qual é o teu número de telemóvel?", en: "Lucas, what's your mobile number?" }
+    - { who: "Lucas", pt: "É nove, um, dois, quatro, cinco, sete, oito, zero, três.", en: "It's 9-1-2-4-5-7-8-0-3." }
+    - { who: "Rita", pt: "Um momento… nove, um, dois, quatro. E depois?", en: "One moment… 9-1-2-4. And then?" }
+    - { who: "Lucas", pt: "Cinco, sete, oito, zero, três.", en: "5-7-8-0-3." }
+    - { who: "Rita", pt: "Está certo?", en: "Is that right?" }
+    - { who: "Lucas", pt: "Sim, está certo. E o teu?", en: "Yes, that's right. And yours?" }
+    - { who: "Rita", pt: "Nove, seis, três, dois, dois, um, zero, seis, nove.", en: "9-6-3-2-2-1-0-6-9." }
+    - { who: "Lucas", pt: "Obrigado, já tenho o teu número. Eu ligo-te amanhã.", en: "Thanks, I've got your number. I'll call you tomorrow." }
+    - { who: "Rita", pt: "Está bem. Até amanhã!", en: "OK. See you tomorrow!" }
+listening:
+  - pt: "O meu número é nove, um, três, zero, cinco, oito, dois, sete, seis."
+    question: "How does the number start?"
+    options: ["9-3-1", "9-1-3", "1-9-3"]
+    answer: 1
+  - pt: "A Rita tem doze anos."
+    question: "How old is Rita?"
+    options: ["Two", "Twenty", "Twelve"]
+    answer: 2
+  - pt: "São duas pessoas, se faz favor."
+    question: "How many people are there?"
+    options: ["Ten", "Two", "Twelve"]
+    answer: 1
+  - pt: "Desculpe, não tenho telemóvel."
+    question: "What does the speaker say?"
+    options: ["Their phone is broken", "They'll call tomorrow", "They don't have a mobile"]
+    answer: 2
+  - pt: "É um seis ou um sete?"
+    question: "What is the speaker unsure about?"
+    options: ["A six or a seven", "A sixteen or a seventeen", "A two or a three"]
+    answer: 0
+speaking:
+  tutor_role: "a new Portuguese friend after a language exchange evening"
+  task: "Ask for their mobile number, give yours, and check the digits."
+  checklist:
+    - "Asks 'Qual é o teu número (de telemóvel)?'"
+    - "Says nine digits of a phone number clearly"
+    - "Checks with 'Está certo?' or asks for a repeat"
+    - "Thanks them and says goodbye"

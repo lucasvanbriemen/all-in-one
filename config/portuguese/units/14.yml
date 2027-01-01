@@ -1,0 +1,127 @@
+number: 14
+title: "Around town"
+goal: "Ask for directions, understand them, and say where you're going."
+intro: "You'll ask the way and follow simple directions. Portuguese people are happy to help. They often point and say 'é sempre a direito'."
+sound:
+  title: "Unstressed o sounds like 'oe'"
+  explain: "When o is not stressed, it sounds like Dutch 'oe'. At the end of a word it is very short. 'Obrigado' sounds like 'oebrigadoe'."
+  examples:
+    - { pt: "obrigado", en: "thank you" }
+    - { pt: "os correios", en: "the post office" }
+    - { pt: "hospital", en: "hospital" }
+    - { pt: "o banco", en: "the bank" }
+    - { pt: "bonito", en: "pretty" }
+grammar:
+  title: "Ir a / para; direction commands"
+  explain: "Ir a = go to (a visit). A + o = ao, a + a = à: vou ao banco, vou à farmácia. Ir para = go to (to stay or go home): vou para casa. To give directions, use: vire, siga, atravesse, continue."
+  examples:
+    - { pt: "Vou ao supermercado.", en: "I'm going to the supermarket." }
+    - { pt: "Vou à farmácia.", en: "I'm going to the pharmacy." }
+    - { pt: "Vou para casa.", en: "I'm going home." }
+    - { pt: "Vire à esquerda e siga em frente.", en: "Turn left and go straight on." }
+phrases:
+  - pt: "Desculpe, onde fica a estação?"
+    en: "Excuse me, where's the station?"
+  - pt: "Siga em frente."
+    en: "Go straight on."
+  - pt: "Vire à esquerda."
+    en: "Turn left."
+  - pt: "Fica a dez minutos a pé."
+    en: "It's ten minutes on foot."
+  - pt: "Não, é aqui perto."
+    en: "No, it's close by."
+  - pt: "Vire à direita."
+    en: "Turn right."
+  - pt: "Onde é a paragem do autocarro?"
+    en: "Where's the bus stop?"
+  - pt: "É já ali, à direita."
+    en: "It's just there, on the right."
+  - pt: "Estou perdido."
+    en: "I'm lost."
+  - pt: "Vou ao supermercado."
+    en: "I'm going to the supermarket."
+  - pt: "Há um multibanco aqui perto?"
+    en: "Is there a cash machine near here?"
+    note: "Multibanco = any cash machine in Portugal."
+  - pt: "Vou para casa."
+    en: "I'm going home."
+  - pt: "É a segunda rua à direita."
+    en: "It's the second street on the right."
+  - pt: "Atravesse a rua."
+    en: "Cross the street."
+  - pt: "Pode mostrar-me no mapa?"
+    en: "Can you show me on the map?"
+  - pt: "Vou à farmácia."
+    en: "I'm going to the pharmacy."
+  - pt: "Fica ao lado do banco."
+    en: "It's next to the bank."
+  - pt: "É sempre a direito."
+    en: "It's straight ahead all the way."
+  - pt: "Continue até ao semáforo."
+    en: "Keep going to the traffic lights."
+  - pt: "Fica em frente à igreja."
+    en: "It's opposite the church."
+  - pt: "Desculpe, estou perdido."
+    en: "Sorry, I'm lost."
+  - pt: "Onde são os correios?"
+    en: "Where's the post office?"
+  - pt: "Desça esta rua."
+    en: "Go down this street."
+  - pt: "Suba até à praça."
+    en: "Go up to the square."
+  - pt: "Fica do outro lado da rua."
+    en: "It's on the other side of the street."
+  - pt: "Como vou para o castelo?"
+    en: "How do I get to the castle?"
+  - pt: "É no fim da rua."
+    en: "It's at the end of the street."
+  - pt: "Na rotunda, siga pela segunda saída."
+    en: "At the roundabout, take the second exit."
+  - pt: "Vamos à praia?"
+    en: "Shall we go to the beach?"
+  - pt: "Vou ao centro."
+    en: "I'm going into town."
+  - pt: "Vou a Lisboa amanhã."
+    en: "I'm going to Lisbon tomorrow."
+  - pt: "Obrigado pelas indicações!"
+    en: "Thanks for the directions!"
+dialogue:
+  title: "Lost in Porto"
+  lines:
+    - { who: "Lucas", pt: "Desculpe, não sou daqui. Onde fica a estação de São Bento?", en: "Excuse me, I'm not from here. Where's São Bento station?" }
+    - { who: "Senhora", pt: "É aqui perto. Siga em frente até ao semáforo.", en: "It's close by. Go straight on to the traffic lights." }
+    - { who: "Lucas", pt: "Até ao semáforo. E depois?", en: "To the lights. And then?" }
+    - { who: "Senhora", pt: "Depois, vire à esquerda e desça a rua.", en: "Then turn left and go down the street." }
+    - { who: "Lucas", pt: "É longe?", en: "Is it far?" }
+    - { who: "Senhora", pt: "Não, fica a cinco minutos a pé. É sempre a direito.", en: "No, it's five minutes on foot. Straight ahead all the way." }
+    - { who: "Lucas", pt: "Muito obrigado pela ajuda!", en: "Thanks a lot for the help!" }
+    - { who: "Senhora", pt: "De nada. Boa viagem!", en: "You're welcome. Have a good trip!" }
+listening:
+  - pt: "Siga em frente e vire na segunda rua à direita."
+    question: "Where should you turn?"
+    options: ["First street on the left", "Second street on the right", "Second street on the left"]
+    answer: 1
+  - pt: "A farmácia fica em frente à igreja."
+    question: "Where is the pharmacy?"
+    options: ["Next to the bank", "At the end of the street", "Opposite the church"]
+    answer: 2
+  - pt: "O museu? Fica a vinte minutos a pé."
+    question: "How far is the museum?"
+    options: ["Twenty minutes on foot", "Ten minutes by bus", "Two minutes on foot"]
+    answer: 0
+  - pt: "Agora não, vou ao supermercado e depois vou para casa."
+    question: "Where is the speaker going first?"
+    options: ["Home", "The supermarket", "The pharmacy"]
+    answer: 1
+  - pt: "Há um multibanco ao lado dos correios."
+    question: "Where is the cash machine?"
+    options: ["Next to the post office", "Opposite the station", "Inside the bank"]
+    answer: 0
+speaking:
+  tutor_role: "a friendly passer-by on a street in Lisbon"
+  task: "Stop a stranger politely, ask how to get to a place, check if it's far, and repeat the directions back."
+  checklist:
+    - "Opens politely (Desculpe…)"
+    - "Asks where a place is (Onde fica…? / Como vou para…?)"
+    - "Asks if it is far"
+    - "Repeats at least one direction (vire à…, siga em frente)"

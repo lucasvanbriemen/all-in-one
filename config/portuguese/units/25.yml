@@ -1,0 +1,126 @@
+number: 25
+title: "Yesterday I…"
+goal: "Say what you did yesterday with regular -ar verbs."
+intro: "Now you start talking about the past. This unit covers the -ar verbs, the biggest group, so you can tell someone about your day."
+sound:
+  title: "The ending -ei"
+  explain: "In Lisbon, ei sounds a lot like Dutch 'ei' in 'klein'. So 'falei' sounds like 'fal-ei' with a Dutch ei. You will hear it in every 'I did' form of -ar verbs."
+  examples:
+    - { pt: "falei", en: "I spoke" }
+    - { pt: "trabalhei", en: "I worked" }
+    - { pt: "comprei", en: "I bought" }
+    - { pt: "primeiro", en: "first" }
+    - { pt: "leite", en: "milk" }
+grammar:
+  title: "Past tense of -ar verbs"
+  explain: "Take off -ar and add: -ei, -aste, -ou, -ámos, -aram. Falar: falei, falaste, falou, falámos, falaram. Note the accent in falámos (we spoke). Reflexive verbs keep the pronoun after: levantei-me."
+  examples:
+    - { pt: "Ontem trabalhei até tarde.", en: "Yesterday I worked late." }
+    - { pt: "Falaste com a Rita?", en: "Did you talk to Rita?" }
+    - { pt: "Ficámos em casa.", en: "We stayed at home." }
+    - { pt: "Levantei-me às sete.", en: "I got up at seven." }
+phrases:
+  - pt: "Ontem trabalhei até tarde."
+    en: "Yesterday I worked late."
+  - pt: "Já almoçaste?"
+    en: "Have you had lunch yet?"
+  - pt: "Ainda não almocei."
+    en: "I haven't had lunch yet."
+  - pt: "Gostaste do filme?"
+    en: "Did you like the film?"
+  - pt: "Gostei muito!"
+    en: "I loved it!"
+  - pt: "Falei com a minha mãe."
+    en: "I talked to my mother."
+  - pt: "Jantei em casa."
+    en: "I had dinner at home."
+  - pt: "Cheguei atrasado."
+    en: "I arrived late."
+  - pt: "Levantei-me cedo."
+    en: "I got up early."
+  - pt: "Chegaste bem?"
+    en: "Did you get there OK?"
+  - pt: "Comprei um casaco novo."
+    en: "I bought a new jacket."
+  - pt: "Apanhei o autocarro das oito."
+    en: "I caught the eight o'clock bus."
+  - pt: "Ligaste à Rita?"
+    en: "Did you call Rita?"
+  - pt: "Ela ligou-me ontem."
+    en: "She called me yesterday."
+  - pt: "Mandei-te uma mensagem."
+    en: "I sent you a message."
+  - pt: "Não gostei nada."
+    en: "I didn't like it at all."
+  - pt: "Deitei-me tarde."
+    en: "I went to bed late."
+  - pt: "Estudei português uma hora."
+    en: "I studied Portuguese for an hour."
+  - pt: "Passei o dia em casa."
+    en: "I spent the day at home."
+  - pt: "Ontem à noite cozinhei para amigos."
+    en: "Last night I cooked for friends."
+  - pt: "Quem pagou?"
+    en: "Who paid?"
+  - pt: "Esperei meia hora."
+    en: "I waited half an hour."
+  - pt: "Tomei um café com a Inês."
+    en: "I had a coffee with Inês."
+  - pt: "Falámos durante horas."
+    en: "We talked for hours."
+  - pt: "Começou a chover."
+    en: "It started to rain."
+  - pt: "Encontrei as chaves!"
+    en: "I found the keys!"
+  - pt: "Trabalhaste no sábado?"
+    en: "Did you work on Saturday?"
+  - pt: "Na semana passada visitámos Sintra."
+    en: "Last week we visited Sintra."
+  - pt: "Deixei o telemóvel em casa."
+    en: "I left my phone at home."
+  - pt: "Tirei muitas fotografias."
+    en: "I took lots of photos."
+  - pt: "O filme acabou à meia-noite."
+    en: "The film ended at midnight."
+  - pt: "Anteontem."
+    en: "The day before yesterday."
+dialogue:
+  title: "Monday morning"
+  lines:
+    - { who: "Rita", pt: "Bom dia, Lucas! Estás com ar cansado.", en: "Morning, Lucas! You look tired." }
+    - { who: "Lucas", pt: "Pois, ontem trabalhei até tarde e deitei-me à uma.", en: "Yeah, yesterday I worked late and went to bed at one." }
+    - { who: "Rita", pt: "E hoje levantaste-te cedo?", en: "And did you get up early today?" }
+    - { who: "Lucas", pt: "Levantei-me às sete, mas cheguei atrasado. Esperei meia hora pelo autocarro.", en: "I got up at seven, but I arrived late. I waited half an hour for the bus." }
+    - { who: "Rita", pt: "Que chatice! Já tomaste o pequeno-almoço?", en: "What a pain! Have you had breakfast?" }
+    - { who: "Lucas", pt: "Ainda não. Tomei só um café.", en: "Not yet. I only had a coffee." }
+    - { who: "Rita", pt: "Então vamos à pastelaria. Eu pago!", en: "Then let's go to the pastry shop. I'll pay!" }
+    - { who: "Lucas", pt: "Obrigado, Rita!", en: "Thanks, Rita!" }
+listening:
+  - pt: "Ontem jantei com os meus pais num restaurante perto de casa."
+    question: "Who did the speaker have dinner with?"
+    options: ["Friends", "Their parents", "Their boss"]
+    answer: 1
+  - pt: "Apanhei o comboio das sete e cheguei ao Porto às dez."
+    question: "What time did the speaker arrive in Porto?"
+    options: ["At seven", "At nine", "At ten"]
+    answer: 2
+  - pt: "No sábado ficámos em casa porque não parou de chover."
+    question: "Why did they stay home?"
+    options: ["It didn't stop raining", "They were ill", "They had to work"]
+    answer: 0
+  - pt: "Comprei uns sapatos, mas não comprei o casaco."
+    question: "What did the speaker buy?"
+    options: ["A jacket", "Shoes and a jacket", "Shoes"]
+    answer: 2
+  - pt: "Liguei à Inês três vezes, mas só deixei mensagens."
+    question: "What did the speaker do?"
+    options: ["Left messages for Inês", "Had lunch with Inês", "Sent Inês photos"]
+    answer: 0
+speaking:
+  tutor_role: "a Portuguese colleague chatting at the coffee machine on Monday morning"
+  task: "Tell your colleague what you did yesterday and at the weekend, and ask what they did."
+  checklist:
+    - "Uses at least three -ar verbs in the past (trabalhei, jantei, falei…)"
+    - "Uses a time word like ontem or na semana passada"
+    - "Asks a past question with a tu form (-aste)"
+    - "Uses a reflexive past form like levantei-me or deitei-me"

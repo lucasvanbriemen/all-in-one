@@ -1,0 +1,126 @@
+number: 13
+title: "My home"
+goal: "Describe your home and say where things are."
+intro: "You'll describe your flat or house, room by room. You'll also say where things are. Useful when you rent, have guests, or look for something."
+sound:
+  title: "nh and lh"
+  explain: "Nh sounds like 'nj' in Dutch 'oranje', or Spanish ñ. Lh sounds like 'lj' in 'million', said as one sound. Keep the tongue flat."
+  examples:
+    - { pt: "cozinha", en: "kitchen" }
+    - { pt: "casa de banho", en: "bathroom" }
+    - { pt: "vizinho", en: "neighbour" }
+    - { pt: "espelho", en: "mirror" }
+    - { pt: "toalha", en: "towel" }
+grammar:
+  title: "Há vs estar; no, na, do, da"
+  explain: "Há = there is / there are. Use it to say something exists: há um sofá na sala. Use estar for where a known thing is: o sofá está na sala. Em + o = no, em + a = na. De + o = do, de + a = da."
+  examples:
+    - { pt: "Há pão na cozinha.", en: "There's bread in the kitchen." }
+    - { pt: "O leite está no frigorífico.", en: "The milk is in the fridge." }
+    - { pt: "Não há elevador.", en: "There's no lift." }
+    - { pt: "As chaves estão em cima da mesa.", en: "The keys are on the table." }
+phrases:
+  - pt: "Onde é a casa de banho?"
+    en: "Where's the bathroom?"
+  - pt: "O apartamento tem dois quartos."
+    en: "The flat has two bedrooms."
+  - pt: "A minha casa tem dois quartos."
+    en: "My home has two bedrooms."
+  - pt: "Entra! Fica à vontade."
+    en: "Come in! Make yourself at home."
+  - pt: "O leite está no frigorífico."
+    en: "The milk is in the fridge."
+  - pt: "Há pão na cozinha."
+    en: "There's bread in the kitchen."
+  - pt: "As chaves estão em cima da mesa."
+    en: "The keys are on the table."
+  - pt: "Vivo no terceiro andar."
+    en: "I live on the third floor."
+  - pt: "Não há elevador."
+    en: "There's no lift."
+  - pt: "A cozinha é pequena."
+    en: "The kitchen is small."
+  - pt: "A sala é grande e tem muita luz."
+    en: "The living room is big and bright."
+  - pt: "Há uma varanda?"
+    en: "Is there a balcony?"
+  - pt: "O meu quarto fica ao lado da casa de banho."
+    en: "My room is next to the bathroom."
+  - pt: "O sofá está na sala."
+    en: "The sofa is in the living room."
+  - pt: "Onde ponho isto?"
+    en: "Where do I put this?"
+  - pt: "A roupa está no armário."
+    en: "The clothes are in the wardrobe."
+  - pt: "Há toalhas na casa de banho."
+    en: "There are towels in the bathroom."
+  - pt: "A cozinha é pequena mas prática."
+    en: "The kitchen is small but practical."
+  - pt: "Partilho a casa com dois amigos."
+    en: "I share the house with two friends."
+  - pt: "A minha casa fica perto do metro."
+    en: "My place is near the metro."
+  - pt: "Há um supermercado perto de casa?"
+    en: "Is there a supermarket near home?"
+  - pt: "O gato está debaixo da cama."
+    en: "The cat is under the bed."
+  - pt: "Há um problema com o duche."
+    en: "There's a problem with the shower."
+  - pt: "A janela da cozinha não fecha."
+    en: "The kitchen window doesn't close."
+  - pt: "A luz do corredor não funciona."
+    en: "The hall light doesn't work."
+  - pt: "A máquina de lavar está na cozinha."
+    en: "The washing machine is in the kitchen."
+  - pt: "O candeeiro está ao lado da cama."
+    en: "The lamp is next to the bed."
+  - pt: "Tens um quarto livre?"
+    en: "Do you have a spare room?"
+  - pt: "Tem jardim?"
+    en: "Does it have a garden?"
+  - pt: "O prédio tem garagem."
+    en: "The building has a garage."
+  - pt: "A casa é antiga, mas bonita."
+    en: "The house is old, but pretty."
+  - pt: "Os meus vizinhos são muito simpáticos."
+    en: "My neighbours are very nice."
+dialogue:
+  title: "Showing a friend around"
+  lines:
+    - { who: "Lucas", pt: "Olá, Rita! Entra! Fica à vontade.", en: "Hi, Rita! Come in! Make yourself at home." }
+    - { who: "Rita", pt: "Obrigada! A sala é grande e tem muita luz.", en: "Thanks! The living room is big and bright." }
+    - { who: "Lucas", pt: "Sim. A cozinha é pequena, mas há uma varanda.", en: "Yes. The kitchen is small, but there's a balcony." }
+    - { who: "Rita", pt: "Que bom! Quantos quartos tem a casa?", en: "Nice! How many bedrooms does it have?" }
+    - { who: "Lucas", pt: "Tem dois quartos. O meu fica ao lado da casa de banho.", en: "Two. Mine is next to the bathroom." }
+    - { who: "Rita", pt: "Onde ponho o casaco?", en: "Where do I put my coat?" }
+    - { who: "Lucas", pt: "No armário do corredor. E há sumo no frigorífico.", en: "In the hall cupboard. And there's juice in the fridge." }
+    - { who: "Rita", pt: "Perfeito, obrigada!", en: "Perfect, thanks!" }
+listening:
+  - pt: "O meu apartamento tem três quartos e uma varanda."
+    question: "What does the flat have?"
+    options: ["Two bedrooms and a garden", "Three bedrooms and a balcony", "Three bedrooms and a garage"]
+    answer: 1
+  - pt: "As chaves estão em cima da mesa da cozinha."
+    question: "Where are the keys?"
+    options: ["On the kitchen table", "In the wardrobe", "Under the bed"]
+    answer: 0
+  - pt: "Vivo no quinto andar e não há elevador."
+    question: "What is the problem?"
+    options: ["The window doesn't close", "There's no shower", "There's no lift"]
+    answer: 2
+  - pt: "Há um problema com o duche. Não há água quente."
+    question: "What's wrong?"
+    options: ["No hot water in the shower", "The light doesn't work", "The fridge is broken"]
+    answer: 0
+  - pt: "Partilho a casa com dois amigos, perto do metro."
+    question: "Who does the speaker live with?"
+    options: ["Alone", "His family", "Two friends"]
+    answer: 2
+speaking:
+  tutor_role: "a Portuguese friend visiting your home for the first time"
+  task: "Welcome your friend, describe your home room by room, and tell them where to find things."
+  checklist:
+    - "Welcomes the guest (Entra! Fica à vontade.)"
+    - "Describes at least two rooms"
+    - "Uses há for something that exists"
+    - "Uses está/estão + no/na/do/da for where something is"

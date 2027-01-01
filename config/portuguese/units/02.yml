@@ -1,0 +1,135 @@
+number: 2
+title: "My name is…"
+goal: "Say your name, ask someone's name, and react when you meet."
+intro: "You'll introduce yourself and ask other people's names. You'll also learn when to be casual and when to be polite. Portuguese people notice this, so it's worth getting right."
+sound:
+  title: "The 'sh' sound: ch and s"
+  explain: "Ch always sounds like English 'sh'. An s at the end of a word, or before a consonant, also sounds like 'sh'. So 'Lucas' sounds like 'LOO-kash'. This 'sh' is one of the clearest signs of Portugal's accent."
+  examples:
+    - { pt: "chamo-me", en: "my name is" }
+    - { pt: "Lucas", en: "Lucas" }
+    - { pt: "Como te chamas?", en: "What's your name?" }
+    - { pt: "escreve", en: "writes / spells" }
+    - { pt: "português", en: "Portuguese" }
+grammar:
+  title: "Where me, te, se go"
+  explain: "In a plain statement, the little word goes after the verb, with a hyphen: chamo-me. After a question word or não, it jumps in front: como te chamas?, não me lembro. Never start a sentence with me, te or se. Use tu with friends; with strangers, use the verb without tu, or o senhor / a senhora."
+  examples:
+    - { pt: "Chamo-me Lucas.", en: "My name is Lucas." }
+    - { pt: "Como te chamas?", en: "What's your name? (casual)" }
+    - { pt: "Como se chama?", en: "What's your name? (polite)" }
+    - { pt: "Ele chama-se Tiago.", en: "His name is Tiago." }
+    - { pt: "Não me lembro do nome.", en: "I don't remember the name." }
+phrases:
+  - pt: "Como te chamas?"
+    en: "What's your name?"
+    note: "Casual: for friends, kids and people your age."
+  - pt: "Chamo-me Lucas."
+    en: "My name is Lucas."
+  - pt: "Muito prazer."
+    en: "Nice to meet you."
+  - pt: "Como se chama?"
+    en: "What's your name?"
+    note: "Polite: for strangers and older people."
+  - pt: "O prazer é meu."
+    en: "The pleasure is mine."
+  - pt: "E tu?"
+    en: "And you?"
+  - pt: "Eu sou o Lucas."
+    en: "I'm Lucas."
+  - pt: "Chama-se Rita."
+    en: "Her name is Rita."
+  - pt: "E o senhor?"
+    en: "And you, sir?"
+  - pt: "Como se escreve?"
+    en: "How do you spell it?"
+  - pt: "Esta é a Inês."
+    en: "This is Inês."
+  - pt: "Encantado."
+    en: "Delighted to meet you."
+    note: "A woman says 'encantada'."
+  - pt: "Desculpe, como se chama?"
+    en: "Sorry, what's your name?"
+  - pt: "Ele chama-se Tiago."
+    en: "His name is Tiago."
+  - pt: "E a senhora?"
+    en: "And you, madam?"
+  - pt: "O meu nome é Lucas."
+    en: "My name is Lucas."
+  - pt: "Como se diz isto em português?"
+    en: "How do you say this in Portuguese?"
+  - pt: "Não me lembro do nome."
+    en: "I don't remember the name."
+    note: "After não, me moves before the verb."
+  - pt: "Este é o João."
+    en: "This is João."
+  - pt: "Bem-vindo!"
+    en: "Welcome!"
+    note: "To a woman: 'bem-vinda'."
+  - pt: "Qual é o teu apelido?"
+    en: "What's your surname?"
+    note: "Apelido means surname in Portugal, not nickname."
+  - pt: "Conheces o Miguel?"
+    en: "Do you know Miguel?"
+  - pt: "Não, não conheço."
+    en: "No, I don't."
+  - pt: "O senhor é o Miguel?"
+    en: "Are you Miguel?"
+  - pt: "Sim, sou eu."
+    en: "Yes, that's me."
+  - pt: "Lembro-me de ti."
+    en: "I remember you."
+  - pt: "Prazer em conhecê-lo."
+    en: "Pleased to meet you."
+    note: "To a woman: 'prazer em conhecê-la'."
+  - pt: "Trata-me por tu."
+    en: "You can call me tu."
+    note: "An invitation to be casual with each other."
+  - pt: "Qual é o nome dela?"
+    en: "What's her name?"
+  - pt: "Posso tratar-te por tu?"
+    en: "Can I call you tu?"
+  - pt: "Já nos conhecemos?"
+    en: "Have we met before?"
+  - pt: "Tens um nome bonito."
+    en: "You have a lovely name."
+dialogue:
+  title: "Meeting at a party"
+  lines:
+    - { who: "Inês", pt: "Olá! Como te chamas?", en: "Hi! What's your name?" }
+    - { who: "Lucas", pt: "Olá! Chamo-me Lucas. E tu?", en: "Hi! I'm Lucas. And you?" }
+    - { who: "Inês", pt: "Chamo-me Inês. Muito prazer.", en: "I'm Inês. Nice to meet you." }
+    - { who: "Lucas", pt: "O prazer é meu. Como se escreve Inês?", en: "The pleasure is mine. How do you spell Inês?" }
+    - { who: "Inês", pt: "I, N, E com acento, S. Bem-vindo à festa!", en: "I, N, E with an accent, S. Welcome to the party!" }
+    - { who: "Lucas", pt: "Obrigado! Conheces o Miguel?", en: "Thanks! Do you know Miguel?" }
+    - { who: "Inês", pt: "Não, não conheço.", en: "No, I don't." }
+    - { who: "Lucas", pt: "Ele chama-se Miguel Costa. É um amigo meu.", en: "His name is Miguel Costa. He's a friend of mine." }
+listening:
+  - pt: "Chamo-me Rita. E tu?"
+    question: "What is the speaker's name?"
+    options: ["Ana", "Rita", "Inês"]
+    answer: 1
+  - pt: "Desculpe, como se chama o senhor?"
+    question: "Who is the speaker talking to?"
+    options: ["A man they don't know", "A close friend", "A young girl"]
+    answer: 0
+  - pt: "Esta é a Ana. Muito prazer."
+    question: "What is happening?"
+    options: ["Someone says goodbye to Ana", "Ana asks for a name", "Someone introduces Ana"]
+    answer: 2
+  - pt: "Desculpe, não me lembro do nome."
+    question: "What is the problem?"
+    options: ["The speaker can't spell the name", "The speaker forgot the name", "The speaker doesn't know anyone"]
+    answer: 1
+  - pt: "Como se escreve Tiago?"
+    question: "What does the speaker want to know?"
+    options: ["Who Tiago is", "How to say Tiago", "How to spell Tiago"]
+    answer: 2
+speaking:
+  tutor_role: "a Portuguese guest at a friend's birthday party in Lisbon"
+  task: "Introduce yourself, ask the guest's name and how to spell it, and react politely."
+  checklist:
+    - "Says 'Chamo-me…' (not 'Me chamo')"
+    - "Asks the name with 'Como te chamas?' or 'Como se chama?'"
+    - "Asks 'Como se escreve?'"
+    - "Replies with 'Muito prazer' or 'O prazer é meu'"

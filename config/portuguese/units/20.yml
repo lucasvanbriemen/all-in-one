@@ -1,0 +1,128 @@
+number: 20
+title: "Plans"
+goal: "Talk about what you're going to do later, tomorrow and at the weekend."
+intro: "Here you learn to talk about the future the easy way: 'I'm going to…'. Portuguese people use this all the time to make plans with friends."
+sound:
+  title: "Final s sounds like 'sh'"
+  explain: "At the end of a word, s sounds like English 'sh'. So 'mais' sounds like 'maish'. Before b, d, g, v or m it sounds more like the 's' in 'measure'."
+  examples:
+    - { pt: "mais", en: "more" }
+    - { pt: "depois", en: "afterwards" }
+    - { pt: "vamos", en: "let's go / we go" }
+    - { pt: "vais", en: "you go" }
+    - { pt: "fins de semana", en: "weekends" }
+grammar:
+  title: "Ir + infinitive for the future"
+  explain: "To say what you are going to do, use ir + the basic verb. Pattern: vou + jantar = I'm going to have dinner. Only ir changes: vou, vais, vai, vamos, vão."
+  examples:
+    - { pt: "Vou jantar com a Inês.", en: "I'm going to have dinner with Inês." }
+    - { pt: "Vais sair logo?", en: "Are you going out later?" }
+    - { pt: "Vamos ver um filme.", en: "We're going to watch a film." }
+    - { pt: "Amanhã vai chover.", en: "It's going to rain tomorrow." }
+phrases:
+  - pt: "O que vais fazer amanhã?"
+    en: "What are you doing tomorrow?"
+  - pt: "Vou ficar em casa."
+    en: "I'm going to stay at home."
+  - pt: "Tens planos para o fim de semana?"
+    en: "Do you have plans for the weekend?"
+  - pt: "Logo vou jantar com a Inês."
+    en: "Later I'm having dinner with Inês."
+    note: "Logo = later today."
+  - pt: "Queres vir?"
+    en: "Do you want to come?"
+  - pt: "Vamos jantar fora no sábado?"
+    en: "Shall we eat out on Saturday?"
+  - pt: "Ainda não tenho planos."
+    en: "I don't have plans yet."
+  - pt: "Para a semana vou de férias."
+    en: "Next week I'm going on holiday."
+  - pt: "A que horas vamos sair?"
+    en: "What time are we leaving?"
+  - pt: "Vou ter com a Rita ao café."
+    en: "I'm meeting Rita at the café."
+    note: "Ter com = to meet up with someone."
+  - pt: "Onde nos encontramos?"
+    en: "Where shall we meet?"
+  - pt: "Encontramo-nos às oito."
+    en: "Let's meet at eight."
+  - pt: "Vou visitar os meus pais."
+    en: "I'm going to visit my parents."
+  - pt: "Vamos ver."
+    en: "We'll see."
+  - pt: "Depende do tempo."
+    en: "It depends on the weather."
+  - pt: "Amanhã de manhã vou trabalhar."
+    en: "Tomorrow morning I'm working."
+  - pt: "Vais trabalhar no sábado?"
+    en: "Are you working on Saturday?"
+  - pt: "Hoje à noite vou sair com amigos."
+    en: "Tonight I'm going out with friends."
+  - pt: "Vou estar ocupado."
+    en: "I'm going to be busy."
+  - pt: "Este fim de semana vou ao Porto."
+    en: "This weekend I'm going to Porto."
+  - pt: "Vamos de comboio ou de carro?"
+    en: "Are we going by train or by car?"
+  - pt: "Vou levantar-me cedo."
+    en: "I'm going to get up early."
+  - pt: "Faço anos na sexta."
+    en: "It's my birthday on Friday."
+  - pt: "Vamos fazer uma festa."
+    en: "We're going to have a party."
+  - pt: "Depois de amanhã."
+    en: "The day after tomorrow."
+  - pt: "Daqui a duas semanas."
+    en: "In two weeks' time."
+  - pt: "Este ano vou aprender português."
+    en: "This year I'm going to learn Portuguese."
+  - pt: "No próximo mês vou mudar de casa."
+    en: "Next month I'm moving house."
+  - pt: "Vou passar o fim de semana na praia."
+    en: "I'm spending the weekend at the beach."
+  - pt: "Vou tentar."
+    en: "I'll try."
+  - pt: "Até sábado!"
+    en: "See you Saturday!"
+  - pt: "No domingo vou visitar os meus pais."
+    en: "On Sunday I'm going to visit my parents."
+dialogue:
+  title: "Making weekend plans"
+  lines:
+    - { who: "Tiago", pt: "Olá, Lucas! Tens planos para o fim de semana?", en: "Hi, Lucas! Do you have plans for the weekend?" }
+    - { who: "Lucas", pt: "No sábado de manhã vou trabalhar. Depois, ainda não tenho planos.", en: "Saturday morning I'm working. After that, no plans yet." }
+    - { who: "Tiago", pt: "Vamos à praia no domingo? Queres vir?", en: "We're going to the beach on Sunday. Do you want to come?" }
+    - { who: "Lucas", pt: "Boa ideia! Vamos de comboio ou de carro?", en: "Good idea! Are we going by train or by car?" }
+    - { who: "Tiago", pt: "De comboio. Depende do tempo, claro.", en: "By train. It depends on the weather, of course." }
+    - { who: "Lucas", pt: "A que horas vamos sair?", en: "What time are we leaving?" }
+    - { who: "Tiago", pt: "Encontramo-nos às dez na estação.", en: "Let's meet at ten at the station." }
+    - { who: "Lucas", pt: "Combinado. Até domingo!", en: "Deal. See you Sunday!" }
+listening:
+  - pt: "Amanhã vou ao Porto de comboio com a minha irmã."
+    question: "How is the speaker travelling tomorrow?"
+    options: ["By car", "By bus", "By train"]
+    answer: 2
+  - pt: "Logo à noite vamos jantar a casa do João."
+    question: "Where are they having dinner?"
+    options: ["At João's house", "At a restaurant", "At the beach"]
+    answer: 0
+  - pt: "Para a semana não vou trabalhar, vou de férias."
+    question: "What is the speaker doing next week?"
+    options: ["Working from home", "Going on holiday", "Moving house"]
+    answer: 1
+  - pt: "Encontramo-nos às sete e meia à porta do cinema."
+    question: "What time do they meet?"
+    options: ["At seven", "At eight thirty", "At seven thirty"]
+    answer: 2
+  - pt: "No sábado vou ficar em casa, porque vai chover."
+    question: "Why is the speaker staying home on Saturday?"
+    options: ["It's going to rain", "They're ill", "They have to work"]
+    answer: 0
+speaking:
+  tutor_role: "a Portuguese friend, Rita, who wants to meet up this week"
+  task: "Tell Rita what you're doing in the next few days, then agree on a day, time and place to meet."
+  checklist:
+    - "Uses vou + infinitive for at least two plans"
+    - "Uses a time word like amanhã, logo or para a semana"
+    - "Suggests a day and time to meet"
+    - "Agrees on a place"

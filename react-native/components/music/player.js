@@ -1,7 +1,6 @@
 import {NativeEventEmitter, NativeModules} from 'react-native';
 
 import {api} from '../api';
-import {mixChristmas} from '../seasonal/christmasMusic';
 import secrets from '../secerts.json';
 import {withSpeakers} from './speakers';
 
@@ -39,9 +38,6 @@ const local = {
     const pickedSong = atIndex != null;
     if (!pickedSong) {
       songsToShuffle.sort(() => Math.random() - 0.5);
-      // In season, Christmas songs creep into the shuffle (seasonal/christmasMusic.js);
-      // on a plain shuffle that includes the very first song.
-      songsToShuffle = await mixChristmas(songsToShuffle);
       atIndex = 0;
     }
 
@@ -53,8 +49,6 @@ const local = {
 
     if (pickedSong) {
       songsToShuffle.sort(() => Math.random() - 0.5);
-      // The song you picked plays first; the shuffle after it gets the mix.
-      songsToShuffle = await mixChristmas(songsToShuffle, {exclude: [songToPlay.id]});
     }
 
     set('music.queue', songsToShuffle);

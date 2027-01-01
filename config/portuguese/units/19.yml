@@ -1,0 +1,130 @@
+number: 19
+title: "Body and health"
+goal: "Say what hurts and get help at a pharmacy."
+intro: "In this unit you learn to say where it hurts and how you feel. In Portugal the pharmacist gives a lot of advice, so the pharmacy is often your first stop."
+sound:
+  title: "The lh sound"
+  explain: "Lh sounds like the 'lli' in English 'million'. Your tongue presses flat against the roof of your mouth. It is one soft sound, not 'l' plus 'h'."
+  examples:
+    - { pt: "olho", en: "eye" }
+    - { pt: "joelho", en: "knee" }
+    - { pt: "orelha", en: "ear" }
+    - { pt: "trabalho", en: "work" }
+    - { pt: "mulher", en: "woman" }
+grammar:
+  title: "Dói-me… for pain"
+  explain: "Portuguese says 'it hurts me', not 'I have pain'. One thing hurts: dói-me. More things hurt: doem-me. The body part gets 'o' or 'a', not 'my'. After não, the 'me' moves in front: não me dói."
+  examples:
+    - { pt: "Dói-me a cabeça.", en: "I have a headache." }
+    - { pt: "Doem-me os pés.", en: "My feet hurt." }
+    - { pt: "Dói-te a garganta?", en: "Does your throat hurt?" }
+    - { pt: "Já não me dói.", en: "It doesn't hurt anymore." }
+phrases:
+  - pt: "Não me sinto bem."
+    en: "I don't feel well."
+  - pt: "Dói-me a cabeça."
+    en: "I have a headache."
+  - pt: "Onde é a farmácia mais próxima?"
+    en: "Where is the nearest pharmacy?"
+  - pt: "Preciso de um médico."
+    en: "I need a doctor."
+  - pt: "Sinto-me mal."
+    en: "I feel unwell."
+  - pt: "Dói-me aqui."
+    en: "It hurts here."
+  - pt: "Estou constipado."
+    en: "I have a cold."
+    note: "Constipado means 'having a cold', not constipated."
+  - pt: "Tem alguma coisa para a tosse?"
+    en: "Do you have something for a cough?"
+  - pt: "Doem-me as costas."
+    en: "My back hurts."
+  - pt: "O que é que sente?"
+    en: "What are you feeling?"
+  - pt: "Tenho dores de barriga."
+    en: "I have a stomach ache."
+  - pt: "Onde é o centro de saúde?"
+    en: "Where is the health centre?"
+    note: "The centro de saúde is the local public GP clinic."
+  - pt: "Sou alérgico à penicilina."
+    en: "I'm allergic to penicillin."
+  - pt: "É preciso receita?"
+    en: "Do I need a prescription?"
+  - pt: "Tenho um pouco de febre."
+    en: "I have a slight fever."
+  - pt: "Dói-lhe alguma coisa?"
+    en: "Does anything hurt?"
+  - pt: "Tome um comprimido de oito em oito horas."
+    en: "Take one tablet every eight hours."
+  - pt: "Quantas vezes por dia?"
+    en: "How many times a day?"
+  - pt: "Dói-me a garganta."
+    en: "I have a sore throat."
+  - pt: "Chamem uma ambulância!"
+    en: "Call an ambulance!"
+    note: "Emergency number in Portugal: 112."
+  - pt: "Tenho o nariz entupido."
+    en: "My nose is blocked."
+  - pt: "Preciso de descansar."
+    en: "I need to rest."
+  - pt: "Dói-me muito o joelho."
+    en: "My knee hurts a lot."
+  - pt: "Não é nada grave."
+    en: "It's nothing serious."
+  - pt: "Bebe muita água."
+    en: "Drink lots of water."
+  - pt: "Tenho tosse há três dias."
+    en: "I've had a cough for three days."
+  - pt: "Fica em casa e descansa."
+    en: "Stay at home and rest."
+  - pt: "Tenho uma consulta às três."
+    en: "I have an appointment at three."
+  - pt: "Já estou melhor, obrigado."
+    en: "I'm already better, thanks."
+  - pt: "Tenho seguro de saúde."
+    en: "I have health insurance."
+  - pt: "Dói-me o ouvido."
+    en: "I have an earache."
+  - pt: "Precisa de descansar."
+    en: "You need to rest."
+dialogue:
+  title: "At the pharmacy"
+  lines:
+    - { who: "Farmacêutica", pt: "Boa tarde. Em que posso ajudar?", en: "Good afternoon. How can I help?" }
+    - { who: "Lucas", pt: "Boa tarde. Não me sinto bem. Dói-me a cabeça e a garganta.", en: "Good afternoon. I don't feel well. My head and throat hurt." }
+    - { who: "Farmacêutica", pt: "Tem febre?", en: "Do you have a fever?" }
+    - { who: "Lucas", pt: "Tenho um pouco de febre. E estou constipado.", en: "A slight fever. And I have a cold." }
+    - { who: "Farmacêutica", pt: "É alérgico a algum medicamento?", en: "Are you allergic to any medicine?" }
+    - { who: "Lucas", pt: "Não. É preciso receita?", en: "No. Do I need a prescription?" }
+    - { who: "Farmacêutica", pt: "Não. Tome um comprimido de oito em oito horas e beba muita água.", en: "No. Take one tablet every eight hours and drink lots of water." }
+    - { who: "Lucas", pt: "Muito obrigado.", en: "Thank you very much." }
+    - { who: "Farmacêutica", pt: "De nada. As melhoras!", en: "You're welcome. Get well soon!" }
+listening:
+  - pt: "Dói-me muito a barriga desde ontem à noite."
+    question: "What is the problem?"
+    options: ["A headache", "A stomach ache", "A sore knee"]
+    answer: 1
+  - pt: "A farmácia fica ao lado do centro de saúde."
+    question: "Where is the pharmacy?"
+    options: ["Next to the health centre", "Opposite the station", "Behind the market"]
+    answer: 0
+  - pt: "Tome dois comprimidos por dia, de manhã e à noite."
+    question: "How often should he take the tablets?"
+    options: ["Three times a day", "Only at night", "Morning and evening"]
+    answer: 2
+  - pt: "Estou constipado e tenho o nariz entupido."
+    question: "How does the speaker feel?"
+    options: ["He has a cold", "He has a broken foot", "He is very happy"]
+    answer: 0
+  - pt: "Já não me dói a garganta, mas ainda tenho tosse."
+    question: "What is still a problem?"
+    options: ["A sore throat", "A fever", "A cough"]
+    answer: 2
+speaking:
+  tutor_role: "a pharmacist in a small pharmacy in Lisbon"
+  task: "Explain what hurts and how you feel, answer the pharmacist's questions, and ask how to take the medicine."
+  checklist:
+    - "Says he doesn't feel well"
+    - "Says what hurts with dói-me or doem-me"
+    - "Answers a question about fever or allergies"
+    - "Asks how often to take the medicine"

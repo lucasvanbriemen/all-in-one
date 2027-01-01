@@ -1,0 +1,132 @@
+number: 39
+title: "Polite requests"
+goal: "Ask strangers and friends for help and favours, politely."
+intro: "In Portugal, a soft request gets a warm answer. You'll learn Podia…?, Gostaria de… and Será que…? to ask for things politely. This works in shops, stations and with neighbours."
+sound:
+  title: "Nasal -em at the end"
+  explain: "At the end of a word, -em sounds like a nasal 'eye'. Também sounds like 'tam-BAIN', with the air going through your nose. Don't close it with a clear 'm' or 'n'."
+  examples:
+    - { pt: "também", en: "also" }
+    - { pt: "bem", en: "well" }
+    - { pt: "ninguém", en: "nobody" }
+    - { pt: "podem", en: "they can" }
+    - { pt: "quem", en: "who" }
+    - { pt: "sem", en: "without" }
+grammar:
+  title: "Podia…? Gostaria de… Será que…?"
+  explain: "In Portugal the past form podia (could) makes a request soft: Podia ajudar-me? With friends: Podias…? Gostaria de or gostava de = I would like to. Será que…? (I wonder if…) is even softer. After que, the pronoun goes before the verb: Será que me pode ajudar?"
+  examples:
+    - { pt: "Podia ajudar-me?", en: "Could you help me?" }
+    - { pt: "Podias passar-me o sal?", en: "Could you pass me the salt?" }
+    - { pt: "Gostaria de marcar uma mesa.", en: "I'd like to book a table." }
+    - { pt: "Será que me pode ajudar?", en: "I wonder if you could help me?" }
+phrases:
+  - pt: "Podia ajudar-me, se faz favor?"
+    en: "Could you help me, please?"
+  - pt: "Desculpe incomodar."
+    en: "Sorry to bother you."
+  - pt: "Podia dizer-me onde fica a estação?"
+    en: "Could you tell me where the station is?"
+  - pt: "Gostaria de marcar uma mesa para dois."
+    en: "I'd like to book a table for two."
+  - pt: "Claro, com todo o gosto."
+    en: "Of course, with pleasure."
+  - pt: "Será que me pode ajudar?"
+    en: "I wonder if you could help me?"
+  - pt: "Posso pedir-te um favor?"
+    en: "Can I ask you a favour?"
+  - pt: "Podias passar-me o sal?"
+    en: "Could you pass me the salt?"
+  - pt: "Importa-se de fechar a janela?"
+    en: "Would you mind closing the window?"
+  - pt: "Não há problema."
+    en: "No problem."
+  - pt: "Era um galão, se faz favor."
+    en: "A milky coffee, please."
+    note: "Era… is a very common, polite way to order."
+  - pt: "Gostava de experimentar isto."
+    en: "I'd like to try this on."
+  - pt: "Podia emprestar-me uma caneta?"
+    en: "Could you lend me a pen?"
+  - pt: "Não custa nada."
+    en: "It's no trouble at all."
+  - pt: "Podias dar-me boleia?"
+    en: "Could you give me a lift?"
+    note: "Boleia = a lift in someone's car."
+  - pt: "Será que ainda há bilhetes?"
+    en: "I wonder if there are still tickets?"
+  - pt: "Podia falar com o gerente?"
+    en: "Could I speak to the manager?"
+  - pt: "Não se importa de esperar um momento?"
+    en: "Would you mind waiting a moment?"
+  - pt: "Queria pedir-lhe um favor."
+    en: "I'd like to ask you a favour."
+  - pt: "Dava-me muito jeito."
+    en: "That would really help me."
+  - pt: "Era possível mudar de lugar?"
+    en: "Would it be possible to change seats?"
+  - pt: "Podia trocar-me uma nota de vinte?"
+    en: "Could you change a twenty for me?"
+  - pt: "Muito obrigado pela ajuda."
+    en: "Thanks a lot for the help."
+  - pt: "Fazia-me um favor?"
+    en: "Would you do me a favour?"
+  - pt: "Infelizmente não posso."
+    en: "Unfortunately I can't."
+  - pt: "Podia abrir a porta?"
+    en: "Could you open the door?"
+  - pt: "Peço desculpa, não queria incomodar."
+    en: "Sorry, I didn't mean to bother you."
+  - pt: "Gostaria de falar com a doutora Silva."
+    en: "I'd like to speak to Dr Silva."
+  - pt: "Podia embrulhar para oferta?"
+    en: "Could you gift-wrap it?"
+    note: "Shops in Portugal often gift-wrap for free."
+  - pt: "Tem de ser agora?"
+    en: "Does it have to be now?"
+  - pt: "Será que chove amanhã?"
+    en: "I wonder if it'll rain tomorrow."
+  - pt: "Obrigado, é muito simpático."
+    en: "Thanks, that's very kind of you."
+dialogue:
+  title: "At the station desk"
+  lines:
+    - { who: "Lucas", pt: "Boa tarde. Desculpe incomodar. Podia ajudar-me?", en: "Good afternoon. Sorry to bother you. Could you help me?" }
+    - { who: "Funcionária", pt: "Com certeza. Diga.", en: "Certainly. Go ahead." }
+    - { who: "Lucas", pt: "Gostaria de ir a Sintra. Será que ainda há comboios hoje?", en: "I'd like to go to Sintra. Are there still trains today?" }
+    - { who: "Funcionária", pt: "Há, sim. O próximo sai às cinco e meia.", en: "Yes, there are. The next one leaves at half past five." }
+    - { who: "Lucas", pt: "Podia dizer-me de que linha sai?", en: "Could you tell me which platform it leaves from?" }
+    - { who: "Funcionária", pt: "Sai da linha três.", en: "It leaves from platform three." }
+    - { who: "Lucas", pt: "E podia trocar-me uma nota de vinte? Queria comprar o bilhete na máquina.", en: "And could you change a twenty? I'd like to buy the ticket at the machine." }
+    - { who: "Funcionária", pt: "Infelizmente não tenho troco. Mas a máquina aceita cartão.", en: "Unfortunately I have no change. But the machine takes cards." }
+    - { who: "Lucas", pt: "Ótimo. Muito obrigado pela ajuda.", en: "Great. Thanks a lot for the help." }
+    - { who: "Funcionária", pt: "Não tem de quê. Boa viagem!", en: "You're welcome. Have a good trip!" }
+listening:
+  - pt: "Podia fechar a janela, se faz favor? Está muito frio."
+    question: "Why does the speaker want the window closed?"
+    options: ["It's noisy", "It's very cold", "It's raining"]
+    answer: 1
+  - pt: "Gostaria de marcar uma mesa para quatro pessoas, às oito."
+    question: "What does the caller want?"
+    options: ["A table for four at eight", "A table for eight at four", "A room for four nights"]
+    answer: 0
+  - pt: "Podias dar-me boleia até à estação? Perdi o autocarro."
+    question: "What does the speaker need?"
+    options: ["A bus ticket", "Directions to the station", "A lift to the station"]
+    answer: 2
+  - pt: "Será que a farmácia ainda está aberta?"
+    question: "What does the speaker wonder?"
+    options: ["Where the pharmacy is", "If the pharmacy is still open", "When the pharmacy opens"]
+    answer: 1
+  - pt: "Importa-se de esperar um momento? O gerente já vem."
+    question: "What is the person asked to do?"
+    options: ["Wait a moment", "Come back later", "Call the manager"]
+    answer: 0
+speaking:
+  tutor_role: "a staff member at the information desk of a Lisbon train station"
+  task: "Politely ask for help: find out when the next train to Sintra leaves and from which platform, and ask a small favour."
+  checklist:
+    - "Opens politely (Boa tarde / Desculpe incomodar)"
+    - "Uses Podia…? in at least one request"
+    - "Uses Gostaria de… or Será que…?"
+    - "Thanks the person (Muito obrigado pela ajuda)"

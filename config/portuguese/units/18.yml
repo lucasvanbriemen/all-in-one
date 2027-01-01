@@ -1,0 +1,126 @@
+number: 18
+title: "Weather & months"
+goal: "Talk about the weather, the seasons and the months."
+intro: "You'll talk about the weather, the favourite small talk everywhere. You'll also learn the months and seasons. Then you can say when your birthday is."
+sound:
+  title: "Ch and x sound like 'sj'"
+  explain: "Ch always sounds like 'sj' in Dutch 'sjaal', or English 'sh'. X often sounds the same. 'Chuva' sounds like 'sjoeva'."
+  examples:
+    - { pt: "chuva", en: "rain" }
+    - { pt: "está a chover", en: "it's raining" }
+    - { pt: "chá", en: "tea" }
+    - { pt: "baixo", en: "low" }
+    - { pt: "peixe", en: "fish" }
+grammar:
+  title: "Weather with estar, fazer and haver"
+  explain: "Estar + word: está frio, está calor, está nublado. Fazer for sun: faz sol. Haver for fog: há nevoeiro. For rain or snow now: está a chover, está a nevar. Months have no capital letter: janeiro, agosto."
+  examples:
+    - { pt: "Está frio hoje.", en: "It's cold today." }
+    - { pt: "Faz sol.", en: "It's sunny." }
+    - { pt: "Há nevoeiro no Porto.", en: "It's foggy in Porto." }
+    - { pt: "Está a chover.", en: "It's raining." }
+phrases:
+  - pt: "Como está o tempo?"
+    en: "What's the weather like?"
+  - pt: "Está calor hoje."
+    en: "It's hot today."
+  - pt: "Está a chover."
+    en: "It's raining."
+  - pt: "Faz sol."
+    en: "It's sunny."
+  - pt: "Está frio!"
+    en: "It's cold!"
+  - pt: "Está um dia lindo!"
+    en: "It's a beautiful day!"
+  - pt: "Leva o guarda-chuva."
+    en: "Take the umbrella."
+  - pt: "Vai chover amanhã?"
+    en: "Is it going to rain tomorrow?"
+  - pt: "Está muito vento."
+    en: "It's very windy."
+  - pt: "Tenho frio."
+    en: "I'm cold."
+  - pt: "Está nublado."
+    en: "It's cloudy."
+  - pt: "Em que mês fazes anos?"
+    en: "Which month is your birthday?"
+  - pt: "Faço anos em março."
+    en: "My birthday is in March."
+  - pt: "Há nevoeiro no Porto."
+    en: "It's foggy in Porto."
+  - pt: "Estão trinta graus!"
+    en: "It's thirty degrees!"
+  - pt: "Que tempo horrível!"
+    en: "What awful weather!"
+  - pt: "Em agosto, está muito calor."
+    en: "In August, it's very hot."
+  - pt: "No inverno, chove muito."
+    en: "In winter, it rains a lot."
+  - pt: "Tenho calor."
+    en: "I'm hot."
+  - pt: "Leva um casaco, está fresco."
+    en: "Take a jacket, it's chilly."
+  - pt: "Já parou de chover."
+    en: "It's stopped raining."
+  - pt: "Amanhã vai fazer sol."
+    en: "It'll be sunny tomorrow."
+  - pt: "Gosto muito da primavera."
+    en: "I really like spring."
+  - pt: "O verão é a minha estação preferida."
+    en: "Summer is my favourite season."
+  - pt: "No outono, as folhas caem."
+    en: "In autumn, the leaves fall."
+  - pt: "Está abafado."
+    en: "It's muggy."
+  - pt: "Está a nevar na Serra da Estrela."
+    en: "It's snowing in the Serra da Estrela."
+    note: "Serra da Estrela = mainland Portugal's highest mountains."
+  - pt: "Qual é a temperatura?"
+    en: "What's the temperature?"
+  - pt: "Está a ficar frio."
+    en: "It's getting cold."
+  - pt: "As férias são em julho."
+    en: "The holidays are in July."
+  - pt: "Está a trovejar."
+    en: "It's thundering."
+  - pt: "Hoje está ótimo para a praia."
+    en: "Today's great for the beach."
+dialogue:
+  title: "A rainy day in Porto"
+  lines:
+    - { who: "Miguel", pt: "Olá, Lucas! Que tempo horrível!", en: "Hi, Lucas! What awful weather!" }
+    - { who: "Lucas", pt: "Pois é. Está a chover e está muito vento.", en: "I know. It's raining and very windy." }
+    - { who: "Miguel", pt: "No Porto, chove muito no inverno.", en: "In Porto, it rains a lot in winter." }
+    - { who: "Lucas", pt: "Na Holanda também! Tenho frio.", en: "In the Netherlands too! I'm cold." }
+    - { who: "Miguel", pt: "Leva o meu guarda-chuva. Amanhã vai fazer sol.", en: "Take my umbrella. It'll be sunny tomorrow." }
+    - { who: "Lucas", pt: "Obrigado! Gosto mais do verão.", en: "Thanks! I like summer better." }
+    - { who: "Miguel", pt: "Eu também. Em agosto, vamos à praia!", en: "Me too. In August, we'll go to the beach!" }
+listening:
+  - pt: "Hoje está frio e há nevoeiro."
+    question: "What's the weather like today?"
+    options: ["Hot and sunny", "Cold and foggy", "Rainy and windy"]
+    answer: 1
+  - pt: "Leva o guarda-chuva, vai chover à tarde."
+    question: "Why take the umbrella?"
+    options: ["It will rain in the afternoon", "It's raining now", "It's very sunny"]
+    answer: 0
+  - pt: "Faço anos em outubro, no outono."
+    question: "When is the speaker's birthday?"
+    options: ["In August", "In April", "In October"]
+    answer: 2
+  - pt: "Em julho, no Algarve, estão trinta e cinco graus."
+    question: "How hot is it in the Algarve in July?"
+    options: ["25 degrees", "35 degrees", "30 degrees"]
+    answer: 1
+  - pt: "Já parou de chover. Vamos dar um passeio?"
+    question: "What does the speaker suggest?"
+    options: ["Staying home", "Going to the cinema", "Going for a walk"]
+    answer: 2
+speaking:
+  tutor_role: "a chatty neighbour in the lift of your building in Lisbon"
+  task: "Make small talk about today's weather, the forecast, and your favourite season and birthday month."
+  checklist:
+    - "Describes today's weather (está…, faz…, há…)"
+    - "Uses está a chover or another estar a + infinitive"
+    - "Names a season or month"
+    - "Says when his birthday is (Faço anos em…)"

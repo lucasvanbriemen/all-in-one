@@ -1,0 +1,130 @@
+number: 36
+title: "At the doctor"
+goal: "Make an appointment, describe your symptoms, and follow the doctor's advice."
+intro: "Getting ill abroad is stressful. In this unit you book an appointment at the centro de saúde, say what's wrong, and understand what the doctor tells you to do. You also learn to give advice to a friend."
+sound:
+  title: "The vanishing final e"
+  explain: "At the end of a word, Portuguese e is very weak. Often you hardly hear it. So febre sounds like 'febr', and dente like 'dent'. Don't say a full 'ee' or 'ay'."
+  examples:
+    - { pt: "febre", en: "fever" }
+    - { pt: "tosse", en: "cough" }
+    - { pt: "dente", en: "tooth" }
+    - { pt: "doente", en: "ill" }
+    - { pt: "sente-se", en: "sit down (polite)" }
+grammar:
+  title: "Commands: tu and formal"
+  explain: "For a friend (tu), the command looks like the 'he/she' present: toma, bebe, descansa. For a stranger or a patient, use the formal form: tome, beba, descanse. Pronouns go after: deite-se, sente-se. Negative tu changes too: não comas, não bebas."
+  examples:
+    - { pt: "Toma um chá e vai para a cama.", en: "Have a tea and go to bed." }
+    - { pt: "Beba muita água e descanse.", en: "Drink lots of water and rest." }
+    - { pt: "Deite-se aqui, se faz favor.", en: "Lie down here, please." }
+    - { pt: "Não comas nada pesado.", en: "Don't eat anything heavy." }
+phrases:
+  - pt: "Queria marcar uma consulta."
+    en: "I'd like to make an appointment."
+  - pt: "Tenho febre desde ontem."
+    en: "I've had a fever since yesterday."
+  - pt: "Tenho a garganta inflamada."
+    en: "My throat is inflamed."
+  - pt: "Tenho tosse e estou constipado."
+    en: "I have a cough and a cold."
+    note: "Constipado = having a cold, not constipated!"
+  - pt: "Estou com gripe."
+    en: "I have the flu."
+  - pt: "Sente-se, se faz favor."
+    en: "Please sit down."
+  - pt: "O que sente?"
+    en: "What are your symptoms?"
+  - pt: "Há quanto tempo tem estes sintomas?"
+    en: "How long have you had these symptoms?"
+  - pt: "Abra a boca e diga 'ah'."
+    en: "Open your mouth and say 'ah'."
+  - pt: "Respire fundo."
+    en: "Breathe in deeply."
+  - pt: "Deite-se aqui."
+    en: "Lie down here."
+  - pt: "É alérgico a algum medicamento?"
+    en: "Are you allergic to any medicine?"
+  - pt: "Não, não tenho alergias."
+    en: "No, I don't have any allergies."
+  - pt: "Vou passar-lhe uma receita."
+    en: "I'll write you a prescription."
+  - pt: "Tome este xarope três vezes por dia."
+    en: "Take this syrup three times a day."
+  - pt: "Beba muita água e descanse."
+    en: "Drink lots of water and rest."
+  - pt: "É preciso tomar em jejum?"
+    en: "Do I take it on an empty stomach?"
+  - pt: "Tenho dores nas costas."
+    en: "I have back pain."
+  - pt: "Sinto-me tonto."
+    en: "I feel dizzy."
+  - pt: "Estou enjoado."
+    en: "I feel sick."
+  - pt: "Cortei-me no dedo."
+    en: "I cut my finger."
+  - pt: "Tenho a tensão alta."
+    en: "I have high blood pressure."
+  - pt: "Estou a tomar antibiótico."
+    en: "I'm taking antibiotics."
+  - pt: "Pode passar-me um atestado para o trabalho?"
+    en: "Could you give me a sick note for work?"
+  - pt: "Volte daqui a uma semana."
+    en: "Come back in a week."
+  - pt: "Aqui tem o meu número de utente."
+    en: "Here's my health service number."
+    note: "Número de utente = your Portuguese national health number."
+  - pt: "Onde são as urgências?"
+    en: "Where is the emergency department?"
+  - pt: "Em caso de urgência, ligue para o 112."
+    en: "In an emergency, call 112."
+  - pt: "Tens de ir ao médico."
+    en: "You have to go to the doctor."
+  - pt: "Toma um chá e vai para a cama."
+    en: "Have a tea and go to bed."
+  - pt: "Não comas nada pesado."
+    en: "Don't eat anything heavy."
+  - pt: "Dói-me um dente."
+    en: "I have toothache."
+dialogue:
+  title: "At the centro de saúde"
+  lines:
+    - { who: "Médica", pt: "Bom dia. Sente-se, se faz favor. O que sente?", en: "Good morning. Please sit down. What are your symptoms?" }
+    - { who: "Lucas", pt: "Bom dia, doutora. Tenho febre e dói-me a garganta.", en: "Good morning, doctor. I have a fever and a sore throat." }
+    - { who: "Médica", pt: "Há quanto tempo tem estes sintomas?", en: "How long have you had these symptoms?" }
+    - { who: "Lucas", pt: "Desde segunda-feira. Também tenho tosse.", en: "Since Monday. I also have a cough." }
+    - { who: "Médica", pt: "Abra a boca e diga 'ah'. Tem a garganta inflamada.", en: "Open your mouth and say 'ah'. Your throat is inflamed." }
+    - { who: "Lucas", pt: "É grave?", en: "Is it serious?" }
+    - { who: "Médica", pt: "Não, não é grave. Vou passar-lhe uma receita. Tome um comprimido de oito em oito horas.", en: "No, it's not serious. I'll write a prescription. One tablet every eight hours." }
+    - { who: "Lucas", pt: "Preciso de ficar em casa?", en: "Do I need to stay home?" }
+    - { who: "Médica", pt: "Sim. Descanse dois ou três dias e beba muita água. As melhoras!", en: "Yes. Rest two or three days and drink lots of water. Get well soon!" }
+    - { who: "Lucas", pt: "Obrigado, doutora.", en: "Thank you, doctor." }
+listening:
+  - pt: "Tenho febre e dói-me muito a cabeça."
+    question: "What are the symptoms?"
+    options: ["A fever and a headache", "A cough and a sore throat", "Back pain"]
+    answer: 0
+  - pt: "Tome um comprimido de doze em doze horas."
+    question: "How often should he take a tablet?"
+    options: ["Every eight hours", "Every twelve hours", "Twice a week"]
+    answer: 1
+  - pt: "Estou constipado desde sábado."
+    question: "What's wrong with him?"
+    options: ["He's constipated", "He has a stomach ache", "He has a cold"]
+    answer: 2
+  - pt: "Queria marcar uma consulta para amanhã de manhã."
+    question: "When does she want the appointment?"
+    options: ["This afternoon", "Tomorrow morning", "Next week"]
+    answer: 1
+  - pt: "Não comas nada pesado e bebe muita água."
+    question: "What is the advice?"
+    options: ["Drink lots of water and take tablets", "Eat nothing at all", "Avoid heavy food and drink lots of water"]
+    answer: 2
+speaking:
+  tutor_role: "a GP at a centro de saúde (health centre) in Lisbon"
+  task: "Describe your symptoms, say how long you've had them, and check you understand the doctor's instructions."
+  checklist:
+    - "Describes two symptoms (e.g. Tenho febre, Dói-me…)"
+    - "Says since when (desde… or há…)"
+    - "Answers the question about allergies"
+    - "Asks one question about the medicine or rest"

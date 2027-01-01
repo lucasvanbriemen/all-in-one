@@ -1,0 +1,129 @@
+number: 21
+title: "Can, want, know"
+goal: "Ask if you can do something, say what you want, and say what you know."
+intro: "The most common verbs are often irregular. This unit gives you poder, querer, saber and a few more, so you can ask for things and explain yourself."
+sound:
+  title: "The nh sound"
+  explain: "Nh sounds like 'nj' in Dutch 'franje', or 'ny' in English 'canyon'. It is one soft sound. Don't say a hard 'n' and then 'h'."
+  examples:
+    - { pt: "tenho", en: "I have" }
+    - { pt: "vinho", en: "wine" }
+    - { pt: "amanhã", en: "tomorrow" }
+    - { pt: "sozinho", en: "alone" }
+    - { pt: "ponho", en: "I put" }
+grammar:
+  title: "Irregular 'I' forms"
+  explain: "Some common verbs have a special 'I' form. Learn them as words: faço, posso, quero, sei, digo, ponho, vejo, dou. The other forms are mostly regular: podes, pode, podemos, podem."
+  examples:
+    - { pt: "Posso entrar?", en: "May I come in?" }
+    - { pt: "Não sei.", en: "I don't know." }
+    - { pt: "Faço o jantar hoje.", en: "I'll make dinner today." }
+    - { pt: "Vejo televisão à noite.", en: "I watch TV in the evening." }
+    - { pt: "Digo-te amanhã.", en: "I'll tell you tomorrow." }
+phrases:
+  - pt: "Não sei."
+    en: "I don't know."
+  - pt: "Podes ajudar-me com isto?"
+    en: "Can you help me with this?"
+  - pt: "Pode ajudar-me?"
+    en: "Can you help me?"
+  - pt: "Sabes onde é?"
+    en: "Do you know where it is?"
+  - pt: "Queres um café?"
+    en: "Do you want a coffee?"
+  - pt: "Sabes onde fica a farmácia?"
+    en: "Do you know where the pharmacy is?"
+  - pt: "O que quer dizer isto?"
+    en: "What does this mean?"
+  - pt: "Não posso hoje."
+    en: "I can't today."
+  - pt: "Sabe falar inglês?"
+    en: "Do you speak English?"
+  - pt: "Posso entrar?"
+    en: "May I come in?"
+  - pt: "Quero ir para casa."
+    en: "I want to go home."
+  - pt: "O que fazes ao fim de semana?"
+    en: "What do you do at the weekend?"
+  - pt: "Não consigo."
+    en: "I can't manage it."
+    note: "Conseguir = to manage; use it when something is hard."
+  - pt: "O que queres fazer?"
+    en: "What do you want to do?"
+  - pt: "Digo-te amanhã."
+    en: "I'll tell you tomorrow."
+  - pt: "Dou-te o meu número."
+    en: "I'll give you my number."
+  - pt: "Onde ponho as malas?"
+    en: "Where do I put the suitcases?"
+  - pt: "Sabes conduzir?"
+    en: "Can you drive?"
+  - pt: "Não vejo nada."
+    en: "I can't see anything."
+  - pt: "Podes fechar a janela?"
+    en: "Can you close the window?"
+  - pt: "Dás-me boleia?"
+    en: "Can you give me a lift?"
+    note: "Boleia = a ride in someone's car."
+  - pt: "Não sei dizer."
+    en: "I can't say."
+  - pt: "Pode ser."
+    en: "Maybe. / That works."
+  - pt: "Sei nadar."
+    en: "I can swim."
+  - pt: "Faço desporto ao fim de semana."
+    en: "I do sport at the weekend."
+  - pt: "Vês aquele prédio?"
+    en: "Do you see that building?"
+  - pt: "Pões açúcar no café?"
+    en: "Do you take sugar in your coffee?"
+  - pt: "Não sei se posso."
+    en: "I don't know if I can."
+  - pt: "Sei lá!"
+    en: "Who knows!"
+  - pt: "Consegues ouvir?"
+    en: "Can you hear?"
+  - pt: "Quero aprender a cozinhar."
+    en: "I want to learn to cook."
+  - pt: "Faz sentido."
+    en: "That makes sense."
+dialogue:
+  title: "A lift home"
+  lines:
+    - { who: "Ana", pt: "Lucas, queres um café antes de ir?", en: "Lucas, do you want a coffee before you go?" }
+    - { who: "Lucas", pt: "Não posso, quero ir para casa. Estou cansado.", en: "I can't, I want to go home. I'm tired." }
+    - { who: "Ana", pt: "Vais de autocarro?", en: "Are you going by bus?" }
+    - { who: "Lucas", pt: "Sim, mas não sei onde é a paragem. Sabes onde é?", en: "Yes, but I don't know where the stop is. Do you know?" }
+    - { who: "Ana", pt: "Sei, mas eu vou de carro. Queres boleia?", en: "I do, but I'm going by car. Do you want a lift?" }
+    - { who: "Lucas", pt: "A sério? Podes?", en: "Really? Can you?" }
+    - { who: "Ana", pt: "Claro, não faz mal. Onde moras?", en: "Of course, no problem. Where do you live?" }
+    - { who: "Lucas", pt: "Perto do Rossio. Dou-te a morada no carro.", en: "Near Rossio. I'll give you the address in the car." }
+listening:
+  - pt: "Desculpe, não posso pagar com cartão, só tenho dinheiro."
+    question: "How will the speaker pay?"
+    options: ["By card", "In cash", "By phone"]
+    answer: 1
+  - pt: "Sei falar inglês e francês, mas não sei falar alemão."
+    question: "Which language can't the speaker speak?"
+    options: ["German", "French", "English"]
+    answer: 0
+  - pt: "Queres vir connosco? Não posso, tenho muito trabalho."
+    question: "Why can't the person come?"
+    options: ["They're ill", "They have no car", "They have a lot of work"]
+    answer: 2
+  - pt: "O meu irmão não sabe conduzir, por isso vai de metro."
+    question: "How does the brother travel?"
+    options: ["By car", "By metro", "By bike"]
+    answer: 1
+  - pt: "Pões as malas no quarto, se faz favor?"
+    question: "What is the person asked to do?"
+    options: ["Close the window", "Make dinner", "Put the suitcases in the room"]
+    answer: 2
+speaking:
+  tutor_role: "a friendly receptionist at a small guesthouse in Porto"
+  task: "Check in: ask if you can pay by card, where to put your bags, and if the receptionist speaks English. Answer their questions."
+  checklist:
+    - "Asks a question with Posso…?"
+    - "Uses sei or não sei"
+    - "Asks where to put something with ponho"
+    - "Uses quero or queria for a wish"

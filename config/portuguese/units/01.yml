@@ -1,0 +1,133 @@
+number: 1
+title: "Hello and politeness"
+goal: "Greet people, say please and thank you, and say goodbye."
+intro: "You'll learn the small words you use many times a day. In Portugal, people always greet when they walk into a shop or café. A polite 'bom dia' opens every door."
+sound:
+  title: "Stress and swallowed vowels"
+  explain: "Portuguese stresses one syllable and swallows the rest. An unstressed o sounds like Dutch 'oe'. An unstressed e almost disappears. So 'obrigado' sounds like 'oe-bri-GA-doe', and 'desculpe' like 'dsh-KOOLP'."
+  examples:
+    - { pt: "obrigado", en: "thank you" }
+    - { pt: "desculpe", en: "sorry / excuse me" }
+    - { pt: "de nada", en: "you're welcome" }
+    - { pt: "boa noite", en: "good evening" }
+    - { pt: "se faz favor", en: "please" }
+    - { pt: "até logo", en: "see you later" }
+grammar:
+  title: "Bom or boa?"
+  explain: "Every Portuguese noun is masculine or feminine. 'Good' changes to match. Bom goes with masculine words: bom dia. Boa goes with feminine words: boa tarde, boa noite."
+  examples:
+    - { pt: "Bom dia.", en: "Good morning." }
+    - { pt: "Boa tarde.", en: "Good afternoon." }
+    - { pt: "Boa noite.", en: "Good evening." }
+    - { pt: "Bom fim de semana!", en: "Have a good weekend!" }
+    - { pt: "Boa viagem!", en: "Have a good trip!" }
+phrases:
+  - pt: "Olá!"
+    en: "Hi!"
+  - pt: "Bom dia."
+    en: "Good morning."
+  - pt: "Obrigado."
+    en: "Thank you."
+    note: "Men say 'obrigado', women say 'obrigada'."
+  - pt: "Se faz favor."
+    en: "Please."
+    note: "Also used to call a waiter: 'Se faz favor!'"
+  - pt: "Boa tarde."
+    en: "Good afternoon."
+    note: "Use from lunchtime until it gets dark."
+  - pt: "Sim."
+    en: "Yes."
+  - pt: "Desculpe."
+    en: "Sorry. / Excuse me."
+  - pt: "Boa noite."
+    en: "Good evening. / Good night."
+  - pt: "Não."
+    en: "No."
+  - pt: "De nada."
+    en: "You're welcome."
+  - pt: "Com licença."
+    en: "Excuse me, can I get past?"
+  - pt: "Adeus."
+    en: "Goodbye."
+  - pt: "Até logo."
+    en: "See you later."
+  - pt: "Sim, se faz favor."
+    en: "Yes, please."
+  - pt: "Não, obrigado."
+    en: "No, thank you."
+  - pt: "Desculpe, não percebo."
+    en: "Sorry, I don't understand."
+  - pt: "Fala inglês?"
+    en: "Do you speak English?"
+  - pt: "Muito obrigado."
+    en: "Thank you very much."
+  - pt: "Por favor."
+    en: "Please."
+    note: "Also fine. 'Se faz favor' sounds more Portuguese."
+  - pt: "Até amanhã."
+    en: "See you tomorrow."
+  - pt: "Está bem."
+    en: "OK."
+  - pt: "Até já."
+    en: "See you in a minute."
+  - pt: "Peço desculpa."
+    en: "I'm sorry. / I apologise."
+  - pt: "Não faz mal."
+    en: "No problem. It's fine."
+  - pt: "Tchau!"
+    en: "Bye!"
+    note: "Casual, with friends."
+  - pt: "Com certeza."
+    en: "Of course."
+  - pt: "Igualmente."
+    en: "You too. / Likewise."
+  - pt: "Bom fim de semana!"
+    en: "Have a good weekend!"
+  - pt: "Obrigado pela ajuda."
+    en: "Thanks for the help."
+  - pt: "Até à próxima."
+    en: "Until next time."
+  - pt: "Bom dia a todos."
+    en: "Good morning, everyone."
+  - pt: "Boa viagem!"
+    en: "Have a good trip!"
+dialogue:
+  title: "At the bakery counter"
+  lines:
+    - { who: "Empregada", pt: "Bom dia!", en: "Good morning!" }
+    - { who: "Lucas", pt: "Olá, bom dia.", en: "Hello, good morning." }
+    - { who: "Empregada", pt: "Quer um saco?", en: "Would you like a bag?" }
+    - { who: "Lucas", pt: "Não, obrigado.", en: "No, thank you." }
+    - { who: "Empregada", pt: "Com certeza. Bom fim de semana!", en: "Of course. Have a good weekend!" }
+    - { who: "Lucas", pt: "Obrigado, igualmente.", en: "Thanks, you too." }
+    - { who: "Empregada", pt: "De nada. Até à próxima!", en: "You're welcome. Until next time!" }
+    - { who: "Lucas", pt: "Adeus, até logo!", en: "Goodbye, see you!" }
+listening:
+  - pt: "Boa tarde, com licença."
+    question: "What is the person doing?"
+    options: ["Saying goodbye", "Thanking someone", "Greeting and asking to pass"]
+    answer: 2
+  - pt: "Muito obrigado pela ajuda."
+    question: "What does the speaker say?"
+    options: ["Sorry for being late", "Thanks a lot for the help", "See you tomorrow"]
+    answer: 1
+  - pt: "Boa noite, até amanhã!"
+    question: "When will they see each other again?"
+    options: ["Tomorrow", "Later today", "Next weekend"]
+    answer: 0
+  - pt: "Não, obrigado. Adeus!"
+    question: "What does the speaker answer?"
+    options: ["Yes, please", "Of course", "No, thank you"]
+    answer: 2
+  - pt: "Obrigado, bom fim de semana!"
+    question: "What does the speaker wish you?"
+    options: ["A good trip", "A good weekend", "A good evening"]
+    answer: 1
+speaking:
+  tutor_role: "a friendly shop assistant in a Lisbon bakery"
+  task: "Greet the assistant, say no to a bag politely, thank them and say goodbye."
+  checklist:
+    - "Greets with bom dia, boa tarde or boa noite"
+    - "Says 'Não, obrigado' (or 'Sim, se faz favor')"
+    - "Thanks the assistant with obrigado"
+    - "Says goodbye with adeus or até logo"

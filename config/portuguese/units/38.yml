@@ -1,0 +1,133 @@
+number: 38
+title: "Renting and chores"
+goal: "Ask about renting a flat and share the housework."
+intro: "Finding a flat in Lisbon or Porto means asking the right questions. You'll learn to ask about rent, bills and the contract. You'll also say who has to do which chores at home."
+sound:
+  title: "The lh sound"
+  explain: "lh sounds like the 'lli' in English 'million'. Press the middle of your tongue flat against the roof of your mouth. It is one soft sound, not 'l' plus 'h'."
+  examples:
+    - { pt: "trabalho", en: "work" }
+    - { pt: "toalha", en: "towel" }
+    - { pt: "olha", en: "look" }
+    - { pt: "espelho", en: "mirror" }
+    - { pt: "molhado", en: "wet" }
+    - { pt: "velho", en: "old" }
+grammar:
+  title: "Ter de… (have to)"
+  explain: "To say you must do something, use ter de + the basic verb: Tenho de limpar. Ter que means the same and is also common. Não tenho de… means 'I don't have to'."
+  examples:
+    - { pt: "Tenho de lavar a loiça.", en: "I have to do the dishes." }
+    - { pt: "Temos de pagar a renda.", en: "We have to pay the rent." }
+    - { pt: "Tens de limpar a casa de banho.", en: "You have to clean the bathroom." }
+    - { pt: "Não tens de vir.", en: "You don't have to come." }
+    - { pt: "Tenho que ir embora.", en: "I have to go now." }
+phrases:
+  - pt: "Tenho de limpar a casa."
+    en: "I have to clean the house."
+  - pt: "Quanto é a renda?"
+    en: "How much is the rent?"
+  - pt: "Estou à procura de um apartamento para arrendar."
+    en: "I'm looking for a flat to rent."
+    note: "Arrendar is the usual word for renting a home."
+  - pt: "Quando posso ver a casa?"
+    en: "When can I see the place?"
+  - pt: "As despesas estão incluídas?"
+    en: "Are the bills included?"
+  - pt: "Tenho de lavar a loiça."
+    en: "I have to do the dishes."
+  - pt: "Hoje é a tua vez."
+    en: "It's your turn today."
+  - pt: "A renda é de setecentos euros por mês."
+    en: "The rent is 700 euros a month."
+  - pt: "O apartamento é mobilado?"
+    en: "Is the flat furnished?"
+  - pt: "É um T2 com varanda."
+    en: "It's a two-bedroom flat with a balcony."
+    note: "T1, T2, T3 = number of bedrooms."
+  - pt: "Temos de dividir as tarefas."
+    en: "We have to share the chores."
+  - pt: "Eu cozinho e tu arrumas a cozinha."
+    en: "I cook and you tidy the kitchen."
+  - pt: "Tens de deitar o lixo fora."
+    en: "You have to take the rubbish out."
+  - pt: "Não tens de fazer nada."
+    en: "You don't have to do anything."
+  - pt: "Tenho que ir."
+    en: "I have to go."
+  - pt: "É preciso pagar caução?"
+    en: "Do I need to pay a deposit?"
+  - pt: "O contrato é de um ano."
+    en: "The contract is for one year."
+  - pt: "Vou aspirar a sala."
+    en: "I'm going to vacuum the living room."
+  - pt: "Já fizeste a cama?"
+    en: "Have you made your bed yet?"
+  - pt: "Tenho de passar a ferro."
+    en: "I have to do the ironing."
+  - pt: "Podes estender a roupa?"
+    en: "Can you hang the washing out?"
+  - pt: "A máquina de lavar está avariada."
+    en: "The washing machine is broken."
+  - pt: "Temos de chamar o canalizador."
+    en: "We have to call the plumber."
+  - pt: "A torneira está a pingar."
+    en: "The tap is dripping."
+  - pt: "O senhorio mora no prédio."
+    en: "The landlord lives in the building."
+  - pt: "Há elevador?"
+    en: "Is there a lift?"
+  - pt: "Pode-se ter animais?"
+    en: "Are pets allowed?"
+  - pt: "A casa tem aquecimento?"
+    en: "Does the place have heating?"
+    note: "Many Portuguese homes have no central heating."
+  - pt: "Quem faz as compras esta semana?"
+    en: "Who's doing the shopping this week?"
+  - pt: "O chão está sujo."
+    en: "The floor is dirty."
+  - pt: "A cozinha é equipada?"
+    en: "Does the kitchen have appliances?"
+  - pt: "Já está tudo limpo."
+    en: "Everything's clean now."
+dialogue:
+  title: "Viewing a flat"
+  lines:
+    - { who: "Senhoria", pt: "Bom dia. Vem ver o apartamento?", en: "Good morning. Are you here to see the flat?" }
+    - { who: "Lucas", pt: "Sim, bom dia. Quanto é a renda?", en: "Yes, good morning. How much is the rent?" }
+    - { who: "Senhoria", pt: "São setecentos euros por mês.", en: "It's 700 euros a month." }
+    - { who: "Lucas", pt: "As despesas estão incluídas?", en: "Are the bills included?" }
+    - { who: "Senhoria", pt: "A água está incluída. A luz e o gás não.", en: "Water is included. Electricity and gas aren't." }
+    - { who: "Lucas", pt: "O apartamento é mobilado?", en: "Is the flat furnished?" }
+    - { who: "Senhoria", pt: "É, sim. Mas tem de pagar dois meses de caução.", en: "Yes. But you have to pay two months' deposit." }
+    - { who: "Lucas", pt: "Está bem. Há elevador?", en: "OK. Is there a lift?" }
+    - { who: "Senhoria", pt: "Não há, mas é só o segundo andar.", en: "No, but it's only the second floor." }
+    - { who: "Lucas", pt: "Ótimo. Quando posso assinar o contrato?", en: "Great. When can I sign the contract?" }
+listening:
+  - pt: "A renda é de oitocentos euros, mas a água está incluída."
+    question: "What is included in the rent?"
+    options: ["Electricity", "Water", "Internet"]
+    answer: 1
+  - pt: "Hoje tens de lavar a loiça. Eu já aspirei a sala."
+    question: "What has the speaker already done?"
+    options: ["Vacuumed the living room", "Done the dishes", "Made the bed"]
+    answer: 0
+  - pt: "A máquina de lavar está avariada. Temos de chamar alguém."
+    question: "What is the problem?"
+    options: ["The tap is dripping", "There's no heating", "The washing machine is broken"]
+    answer: 2
+  - pt: "É um T3 perto do metro, mas não tem elevador."
+    question: "What doesn't the flat have?"
+    options: ["A lift", "A balcony", "Furniture"]
+    answer: 0
+  - pt: "Não tem de pagar caução, só o primeiro mês."
+    question: "What does the tenant have to pay?"
+    options: ["A deposit and the first month", "Only the first month", "Two months' deposit"]
+    answer: 1
+speaking:
+  tutor_role: "a landlady showing a flat in Lisbon"
+  task: "Ask about the rent, the bills, the furniture and the deposit, then arrange when to sign."
+  checklist:
+    - "Asks the rent (Quanto é a renda?)"
+    - "Asks if the bills are included"
+    - "Asks at least one more question (furnished, lift, pets, heating)"
+    - "Uses ter de in a sentence (e.g. Tenho de falar com…)"

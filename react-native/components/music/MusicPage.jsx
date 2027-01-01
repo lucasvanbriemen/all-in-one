@@ -3,7 +3,6 @@ import {Pressable, StyleSheet, Text, View} from 'react-native';
 import {LikedSongs} from './LikedSongs';
 import {SearchSongs} from './SearchSongs';
 import {Statistics} from './Statistics';
-import {HiddenOrnament} from '../seasonal/Grinch';
 import {useAppContext} from '../../context/AppContext';
 
 export function MusicPage() {
@@ -23,7 +22,6 @@ export function MusicPage() {
   return (
     <View style={styles.content}>
       {pages[sidebarItem]}
-      <HiddenOrnament spot="music" style={{alignSelf: 'flex-end', margin: 8}} />
     </View>
   );
 }

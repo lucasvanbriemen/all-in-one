@@ -1,0 +1,130 @@
+number: 35
+title: "Invitations"
+goal: "Invite someone out, accept or politely refuse, and agree on a time and place."
+intro: "Portuguese friends make plans all the time: a drink, a dinner, a day at the beach. In this unit you invite people, say yes or no nicely, and fix when and where to meet."
+sound:
+  title: "ei sounds like 'ai'"
+  explain: "In Lisbon, ei sounds close to English 'eye' or Dutch 'ij' in 'mijn', but a bit darker. So cerveja sounds like 'cervaija'. Don't say a clean English 'ay'."
+  examples:
+    - { pt: "primeiro", en: "first" }
+    - { pt: "cerveja", en: "beer" }
+    - { pt: "queijo", en: "cheese" }
+    - { pt: "sei", en: "I know" }
+    - { pt: "beijinhos", en: "kisses (bye!)" }
+grammar:
+  title: "Apetecer: 'I feel like…'"
+  explain: "Apetecer works like 'it appeals to me'. Apetece-me + a noun or a verb = I feel like. Apetece-te…? = Do you feel like…? After não or a question word, the pronoun goes first: não me apetece, o que te apetece?"
+  examples:
+    - { pt: "Apetece-me um gelado.", en: "I feel like an ice cream." }
+    - { pt: "Apetece-te ir ao cinema?", en: "Do you fancy going to the cinema?" }
+    - { pt: "Hoje não me apetece sair.", en: "I don't feel like going out today." }
+    - { pt: "O que te apetece fazer?", en: "What do you feel like doing?" }
+phrases:
+  - pt: "Queres ir jantar fora no sábado?"
+    en: "Do you want to go out for dinner on Saturday?"
+  - pt: "Apetece-te ir ao cinema?"
+    en: "Do you fancy going to the cinema?"
+  - pt: "Combinado!"
+    en: "Deal! / Agreed!"
+  - pt: "Estás livre hoje à noite?"
+    en: "Are you free tonight?"
+  - pt: "Vamos beber um copo?"
+    en: "Shall we go for a drink?"
+  - pt: "Claro que sim!"
+    en: "Of course!"
+  - pt: "Adorava, mas não posso."
+    en: "I'd love to, but I can't."
+  - pt: "Hoje não me apetece sair."
+    en: "I don't feel like going out today."
+  - pt: "Se calhar, amanhã."
+    en: "Maybe tomorrow."
+  - pt: "Tenho outros planos."
+    en: "I have other plans."
+  - pt: "Fica para a próxima!"
+    en: "Next time, then!"
+  - pt: "A que horas nos encontramos?"
+    en: "What time shall we meet?"
+  - pt: "Encontramo-nos à porta do cinema."
+    en: "Let's meet at the cinema entrance."
+    note: "Encontramos + nos = encontramo-nos: the s drops."
+  - pt: "Passo aí às oito."
+    en: "I'll come by at eight."
+  - pt: "O que te apetece fazer?"
+    en: "What do you feel like doing?"
+  - pt: "Tanto faz."
+    en: "I don't mind."
+  - pt: "Queres vir cá jantar?"
+    en: "Do you want to come over for dinner?"
+  - pt: "Posso levar alguma coisa?"
+    en: "Can I bring something?"
+  - pt: "Levo o vinho."
+    en: "I'll bring the wine."
+  - pt: "Obrigado pelo convite."
+    en: "Thanks for the invitation."
+  - pt: "Vens connosco?"
+    en: "Are you coming with us?"
+  - pt: "Vamos à praia no domingo?"
+    en: "Shall we go to the beach on Sunday?"
+  - pt: "Desculpa, estou cheio de trabalho."
+    en: "Sorry, I'm swamped with work."
+  - pt: "Podemos mudar para sexta?"
+    en: "Can we move it to Friday?"
+  - pt: "Dá-me jeito às sete."
+    en: "Seven works for me."
+    note: "Dar jeito = to suit you, be convenient."
+  - pt: "Sim, pode ser."
+    en: "Yes, that works."
+  - pt: "Vou ver se consigo."
+    en: "I'll see if I can."
+  - pt: "Faço anos no sábado e vou dar uma festa."
+    en: "It's my birthday on Saturday and I'm having a party."
+    note: "Fazer anos = to have your birthday."
+  - pt: "Apetece-me um gelado."
+    en: "I feel like an ice cream."
+  - pt: "Fica combinado para sexta."
+    en: "It's settled for Friday."
+  - pt: "Se calhar vou chegar atrasado."
+    en: "I might be late."
+  - pt: "Então, até sábado!"
+    en: "See you Saturday, then!"
+dialogue:
+  title: "A birthday dinner"
+  lines:
+    - { who: "Lucas", pt: "Está?", en: "Hello?" }
+    - { who: "Miguel", pt: "Olá, Lucas! Estás livre no sábado?", en: "Hi, Lucas! Are you free on Saturday?" }
+    - { who: "Lucas", pt: "Olá, Miguel! Estou, porquê?", en: "Hi, Miguel! Yes, why?" }
+    - { who: "Miguel", pt: "Faço anos e vou jantar fora com uns amigos. Vens connosco?", en: "It's my birthday and I'm eating out with friends. Coming with us?" }
+    - { who: "Lucas", pt: "Claro que sim! Obrigado pelo convite. A que horas?", en: "Of course! Thanks for the invitation. What time?" }
+    - { who: "Miguel", pt: "Às oito, no restaurante ao pé da minha casa.", en: "At eight, at the restaurant near my place." }
+    - { who: "Lucas", pt: "Às oito não me dá muito jeito. Posso chegar às oito e meia?", en: "Eight isn't great for me. Can I come at half past?" }
+    - { who: "Miguel", pt: "Sim, pode ser. Tanto faz.", en: "Yes, that works. No problem." }
+    - { who: "Lucas", pt: "Combinado! Então, até sábado!", en: "Deal! See you Saturday, then!" }
+listening:
+  - pt: "Apetece-te ir ao cinema hoje à noite?"
+    question: "What is she suggesting?"
+    options: ["Dinner tonight", "The cinema tonight", "The beach tomorrow"]
+    answer: 1
+  - pt: "Adorava, mas no sábado tenho outros planos."
+    question: "What is his answer?"
+    options: ["Yes, gladly", "Maybe on Saturday", "No, he has other plans"]
+    answer: 2
+  - pt: "Encontramo-nos à porta do museu às três."
+    question: "Where do they meet?"
+    options: ["At the museum entrance", "At the station", "At her house"]
+    answer: 0
+  - pt: "Se calhar vou chegar um bocadinho atrasado."
+    question: "What does he say?"
+    options: ["He can't come", "He'll come early", "He might be a bit late"]
+    answer: 2
+  - pt: "Faço anos na sexta. Queres vir jantar cá a casa?"
+    question: "Why is she inviting him?"
+    options: ["It's her birthday", "She has a new flat", "It's a holiday"]
+    answer: 0
+speaking:
+  tutor_role: "a Portuguese friend who wants to make weekend plans"
+  task: "Invite your friend out, agree on a day, time and place, and politely turn down one suggestion."
+  checklist:
+    - "Invites with Queres…? or Apetece-te…?"
+    - "Turns down one suggestion politely (e.g. Adorava, mas…)"
+    - "Agrees on a time and a place"
+    - "Confirms with Combinado!"

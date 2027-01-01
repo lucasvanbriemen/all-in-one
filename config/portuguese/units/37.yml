@@ -1,0 +1,132 @@
+number: 37
+title: "Opinions"
+goal: "Say what you think, agree or disagree, and ask for someone's opinion."
+intro: "Portuguese people love a good discussion over coffee. In this unit you learn to give your opinion, agree and disagree politely. You also see how ser and estar can change a word's meaning."
+sound:
+  title: "The almost silent final e"
+  explain: "An unstressed e at the end of a word is barely said. 'Que' sounds almost like just 'k'. 'Parece' sounds like 'pa-RESS'. Don't say a clear 'ee' or Dutch 'ee' at the end."
+  examples:
+    - { pt: "que", en: "that" }
+    - { pt: "parece", en: "it seems" }
+    - { pt: "depende", en: "it depends" }
+    - { pt: "interessante", en: "interesting" }
+    - { pt: "acho que sim", en: "I think so" }
+grammar:
+  title: "Acho que… / Parece-me que…"
+  explain: "To give an opinion, start with Acho que… (I think that…) or Parece-me que… (it seems to me that…). Then add a normal sentence. Short answers: Acho que sim / Acho que não. Careful with ser and estar: é aborrecido = boring, está aborrecido = bored."
+  examples:
+    - { pt: "Acho que o filme é bom.", en: "I think the film is good." }
+    - { pt: "Parece-me que vai chover.", en: "I think it's going to rain." }
+    - { pt: "A aula é aborrecida.", en: "The class is boring." }
+    - { pt: "Estou aborrecido.", en: "I'm bored." }
+    - { pt: "A sopa está boa.", en: "The soup tastes good." }
+phrases:
+  - pt: "Acho que sim."
+    en: "I think so."
+  - pt: "O que achas?"
+    en: "What do you think?"
+  - pt: "Concordo."
+    en: "I agree."
+  - pt: "Tens razão."
+    en: "You're right."
+  - pt: "Acho que não."
+    en: "I don't think so."
+  - pt: "O que acha?"
+    en: "What do you think? (to a stranger)"
+    note: "No pronoun: 3rd-person verb is the polite form."
+  - pt: "Não concordo."
+    en: "I don't agree."
+  - pt: "Na minha opinião, é caro."
+    en: "In my opinion, it's expensive."
+  - pt: "Parece-me bem."
+    en: "Sounds good to me."
+  - pt: "Depende."
+    en: "It depends."
+  - pt: "Concordo em parte."
+    en: "I partly agree."
+  - pt: "O que te parece?"
+    en: "What do you make of it?"
+  - pt: "Duvido."
+    en: "I doubt it."
+  - pt: "Achas que vale a pena?"
+    en: "Do you think it's worth it?"
+  - pt: "Concordo contigo."
+    en: "I agree with you."
+  - pt: "Sinceramente, não gostei."
+    en: "Honestly, I didn't like it."
+  - pt: "O filme é aborrecido."
+    en: "The film is boring."
+  - pt: "É uma boa ideia."
+    en: "It's a good idea."
+  - pt: "Não me parece."
+    en: "I don't think so."
+    note: "After não, the pronoun goes before the verb."
+  - pt: "Achei o livro muito interessante."
+    en: "I found the book very interesting."
+  - pt: "Não faz sentido."
+    en: "It doesn't make sense."
+  - pt: "Estou aborrecido."
+    en: "I'm bored."
+    note: "Ser aborrecido = boring. Estar aborrecido = bored (or annoyed)."
+  - pt: "Isso é verdade."
+    en: "That's true."
+  - pt: "Estás a brincar?"
+    en: "Are you kidding?"
+  - pt: "Se calhar tens razão."
+    en: "Maybe you're right."
+  - pt: "Parece-me que vai chover."
+    en: "I think it's going to rain."
+  - pt: "A sopa está ótima."
+    en: "The soup tastes great."
+    note: "Estar bom/ótimo for food = tastes good."
+  - pt: "Ele é muito boa pessoa."
+    en: "He's a really good person."
+  - pt: "Vale mesmo a pena."
+    en: "It's really worth it."
+  - pt: "Prefiro o outro."
+    en: "I prefer the other one."
+  - pt: "Nem por isso."
+    en: "Not really."
+  - pt: "Estou de acordo consigo."
+    en: "I agree with you. (to a stranger)"
+    note: "Consigo = with you, in polite speech."
+dialogue:
+  title: "After the cinema"
+  lines:
+    - { who: "Inês", pt: "Então, o que achaste do filme?", en: "So, what did you think of the film?" }
+    - { who: "Lucas", pt: "Sinceramente, achei um bocado aborrecido.", en: "Honestly, I found it a bit boring." }
+    - { who: "Inês", pt: "A sério? Eu gostei imenso!", en: "Really? I loved it!" }
+    - { who: "Lucas", pt: "Na minha opinião, a história não faz sentido.", en: "In my opinion, the story doesn't make sense." }
+    - { who: "Inês", pt: "Não concordo. Parece-me que estavas cansado.", en: "I don't agree. I think you were tired." }
+    - { who: "Lucas", pt: "Se calhar tens razão. Estava mesmo cansado.", en: "Maybe you're right. I was really tired." }
+    - { who: "Inês", pt: "E o restaurante novo? O que te parece?", en: "And the new restaurant? What do you think?" }
+    - { who: "Lucas", pt: "Parece-me bem. Acho que a comida é ótima.", en: "Sounds good. I think the food is great." }
+listening:
+  - pt: "Acho que o filme é aborrecido, mas a música é ótima."
+    question: "What does the speaker think?"
+    options: ["The film is great, the music is boring", "Both are boring", "The film is boring, the music is great"]
+    answer: 2
+  - pt: "Não concordo contigo. Esse restaurante é muito caro."
+    question: "Why does the speaker disagree?"
+    options: ["The food is bad", "The restaurant is very expensive", "It's too far away"]
+    answer: 1
+  - pt: "Estou aborrecido. Não há nada para fazer em casa."
+    question: "How does the speaker feel?"
+    options: ["Bored", "Tired", "Happy"]
+    answer: 0
+  - pt: "Parece-me que vai chover. Se calhar é melhor levar o casaco."
+    question: "What does the speaker suggest?"
+    options: ["Staying at home", "Going by car", "Taking a jacket"]
+    answer: 2
+  - pt: "Achas que vale a pena ir ao Porto só por um dia?"
+    question: "What is the speaker asking?"
+    options: ["How to get to Porto", "If a day trip to Porto is worth it", "When the train to Porto leaves"]
+    answer: 1
+speaking:
+  tutor_role: "Rita, a Portuguese friend chatting about a film and a new restaurant"
+  task: "Give your opinion on a film and a restaurant, agree or disagree with your friend, and ask what she thinks."
+  checklist:
+    - "Gives an opinion with Acho que… or Parece-me que…"
+    - "Agrees or disagrees (Concordo / Não concordo)"
+    - "Asks O que achas? or O que te parece?"
+    - "Uses ser/estar correctly with aborrecido or bom"

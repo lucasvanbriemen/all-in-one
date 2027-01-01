@@ -1,0 +1,127 @@
+number: 17
+title: "Likes & hobbies"
+goal: "Say what you like, love, hate and prefer, and ask others."
+intro: "You'll talk about what you like doing in your free time. This is the easiest way to make friends. It's also a great topic for small talk."
+sound:
+  title: "The disappearing middle e"
+  explain: "An unstressed e in the middle of a word often disappears. 'Telefone' sounds like 'tlfon'. 'Pequeno' sounds like 'pkenoe'. Don't try to say every vowel."
+  examples:
+    - { pt: "telefone", en: "phone" }
+    - { pt: "pequeno", en: "small" }
+    - { pt: "preferes", en: "you prefer" }
+    - { pt: "desporto", en: "sport" }
+    - { pt: "semana", en: "week" }
+grammar:
+  title: "Gostar de + do/da; preferir"
+  explain: "Gostar always takes de. De + o = do, de + a = da: gosto do mar, gosto da praia. Before a verb, just de: gosto de ler. Preferir: prefiro, preferes, prefere, preferimos, preferem."
+  examples:
+    - { pt: "Gosto de ler.", en: "I like reading." }
+    - { pt: "Gosto da tua camisola.", en: "I like your sweater." }
+    - { pt: "Gosto dos filmes portugueses.", en: "I like Portuguese films." }
+    - { pt: "Prefiro ficar em casa.", en: "I prefer to stay home." }
+phrases:
+  - pt: "O que gostas de fazer?"
+    en: "What do you like doing?"
+  - pt: "Gosto muito de música."
+    en: "I really like music."
+  - pt: "Gostas de viajar?"
+    en: "Do you like travelling?"
+  - pt: "Sim, gosto muito."
+    en: "Yes, I love it."
+  - pt: "Não gosto de futebol."
+    en: "I don't like football."
+  - pt: "Gosto de ler."
+    en: "I like reading."
+  - pt: "Adoro cozinhar."
+    en: "I love cooking."
+  - pt: "Que fixe!"
+    en: "How cool!"
+  - pt: "Eu também."
+    en: "Me too."
+  - pt: "Prefiro ficar em casa."
+    en: "I prefer to stay home."
+  - pt: "Qual preferes, praia ou campo?"
+    en: "Which do you prefer, beach or countryside?"
+  - pt: "Nos tempos livres, jogo ténis."
+    en: "In my free time, I play tennis."
+  - pt: "Gosto da tua camisola."
+    en: "I like your sweater."
+  - pt: "Detesto acordar cedo."
+    en: "I hate waking up early."
+  - pt: "Vamos ao cinema?"
+    en: "Shall we go to the cinema?"
+  - pt: "Qual é o teu passatempo preferido?"
+    en: "What's your favourite hobby?"
+  - pt: "Faço natação duas vezes por semana."
+    en: "I swim twice a week."
+  - pt: "Não gosto nada de frio."
+    en: "I really don't like the cold."
+  - pt: "Toco guitarra."
+    en: "I play the guitar."
+  - pt: "Prefiro o mar à montanha."
+    en: "I prefer the sea to the mountains."
+  - pt: "Adoro fado."
+    en: "I love fado."
+  - pt: "Isso é uma seca."
+    en: "That's so boring."
+  - pt: "Eu também não."
+    en: "Me neither."
+  - pt: "Sou do Benfica."
+    en: "I support Benfica."
+    note: "Football clubs matter here: Benfica, Sporting, Porto."
+  - pt: "Interesso-me por arte."
+    en: "I'm interested in art."
+  - pt: "Corro ao fim de semana."
+    en: "I go running at the weekend."
+  - pt: "Estou a aprender a tocar piano."
+    en: "I'm learning to play the piano."
+  - pt: "Não tenho muito tempo livre."
+    en: "I don't have much free time."
+  - pt: "Gostam de dançar?"
+    en: "Do you (all) like dancing?"
+  - pt: "Gosto dos filmes portugueses."
+    en: "I like Portuguese films."
+  - pt: "Faço caminhadas ao domingo."
+    en: "I go hiking on Sundays."
+  - pt: "A minha irmã adora pintar."
+    en: "My sister loves painting."
+dialogue:
+  title: "Getting to know Rita"
+  lines:
+    - { who: "Rita", pt: "Então, Lucas, o que gostas de fazer?", en: "So, Lucas, what do you like doing?" }
+    - { who: "Lucas", pt: "Gosto muito de música e adoro cozinhar.", en: "I really like music and I love cooking." }
+    - { who: "Rita", pt: "Que fixe! Eu também. Gostas de fado?", en: "Cool! Me too. Do you like fado?" }
+    - { who: "Lucas", pt: "Adoro! E tu, o que fazes nos tempos livres?", en: "I love it! And you, what do you do in your free time?" }
+    - { who: "Rita", pt: "Jogo ténis e faço caminhadas ao domingo.", en: "I play tennis and go hiking on Sundays." }
+    - { who: "Lucas", pt: "Eu não gosto de acordar cedo ao domingo!", en: "I don't like getting up early on Sundays!" }
+    - { who: "Rita", pt: "Então preferes ficar em casa?", en: "So you prefer to stay home?" }
+    - { who: "Lucas", pt: "Prefiro ir ao cinema. Vamos no sábado?", en: "I prefer going to the cinema. Shall we go on Saturday?" }
+listening:
+  - pt: "Gosto muito de ler, mas não gosto de ver televisão."
+    question: "What does the speaker NOT like?"
+    options: ["Reading", "Music", "Watching TV"]
+    answer: 2
+  - pt: "Prefiro a praia ao campo."
+    question: "What does the speaker prefer?"
+    options: ["The beach", "The countryside", "The mountains"]
+    answer: 0
+  - pt: "Faço natação às terças e às quintas."
+    question: "When does the speaker swim?"
+    options: ["Mondays and Wednesdays", "Tuesdays and Thursdays", "Only at weekends"]
+    answer: 1
+  - pt: "O meu irmão adora futebol e é do Sporting."
+    question: "What do we learn about the brother?"
+    options: ["He hates football", "He supports Benfica", "He supports Sporting"]
+    answer: 2
+  - pt: "Não tenho muito tempo livre, mas toco guitarra à noite."
+    question: "What does the speaker do in the evening?"
+    options: ["Plays the guitar", "Plays tennis", "Goes to the cinema"]
+    answer: 0
+speaking:
+  tutor_role: "Rita, a Portuguese person you've just met at a party"
+  task: "Tell Rita what you like and don't like doing, ask about her hobbies, and suggest doing something together."
+  checklist:
+    - "Uses gosto de / gosto do / gosto da correctly"
+    - "Says something he doesn't like (não gosto de…)"
+    - "Uses prefiro… once"
+    - "Asks about her hobbies (O que gostas de fazer?)"

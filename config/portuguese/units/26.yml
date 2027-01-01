@@ -1,0 +1,128 @@
+number: 26
+title: "Last weekend"
+goal: "Tell someone where you went and what you did last weekend."
+intro: "This unit adds the -er and -ir verbs in the past, plus 'fui' (I went / I was). With these you can tell the story of a weekend or a trip."
+sound:
+  title: "The endings -eu and -iu"
+  explain: "These are two vowels glided together. -eu is like 'e' then a quick 'oe' (Dutch 'oe'). -iu is 'ie' then a quick 'oe'. Say them as one syllable: comeu = 'co-meoe'."
+  examples:
+    - { pt: "comeu", en: "he/she ate" }
+    - { pt: "bebeu", en: "he/she drank" }
+    - { pt: "saiu", en: "he/she went out" }
+    - { pt: "partiu", en: "he/she broke / left" }
+    - { pt: "viu", en: "he/she saw" }
+grammar:
+  title: "Past of -er/-ir verbs, and fui"
+  explain: "-er verbs: comi, comeste, comeu, comemos, comeram. -ir verbs: parti, partiste, partiu, partimos, partiram. Ir and ser share one past: fui, foste, foi, fomos, foram. So 'foi' can mean 'went' or 'was'."
+  examples:
+    - { pt: "Comi muito bem.", en: "I ate really well." }
+    - { pt: "A que horas saíste?", en: "What time did you leave?" }
+    - { pt: "Fomos à praia.", en: "We went to the beach." }
+    - { pt: "Foi ótimo!", en: "It was great!" }
+phrases:
+  - pt: "Como foi o fim de semana?"
+    en: "How was your weekend?"
+  - pt: "Foi ótimo!"
+    en: "It was great!"
+  - pt: "Onde foste?"
+    en: "Where did you go?"
+  - pt: "Fui ao Porto com uns amigos."
+    en: "I went to Porto with some friends."
+  - pt: "Saí com amigos."
+    en: "I went out with friends."
+  - pt: "Comi muito bem."
+    en: "I ate really well."
+  - pt: "Dormiste bem?"
+    en: "Did you sleep well?"
+  - pt: "Dormi mal."
+    en: "I slept badly."
+  - pt: "Fomos à praia."
+    en: "We went to the beach."
+  - pt: "Não percebi."
+    en: "I didn't understand."
+  - pt: "Vi um filme ótimo."
+    en: "I saw a great film."
+  - pt: "Bebemos vinho verde."
+    en: "We drank vinho verde."
+  - pt: "Foi muito divertido."
+    en: "It was a lot of fun."
+  - pt: "Perdi o comboio."
+    en: "I missed the train."
+  - pt: "Esqueci-me da carteira."
+    en: "I forgot my wallet."
+  - pt: "Já foste aos Açores?"
+    en: "Have you ever been to the Azores?"
+  - pt: "Nunca fui a Madrid."
+    en: "I've never been to Madrid."
+  - pt: "A que horas saíste?"
+    en: "What time did you leave?"
+  - pt: "Conheci uma pessoa muito simpática."
+    en: "I met a really nice person."
+  - pt: "Escolhi o peixe."
+    en: "I chose the fish."
+  - pt: "Choveu o dia todo."
+    en: "It rained all day."
+  - pt: "Recebi um presente."
+    en: "I got a present."
+  - pt: "O jantar foi caro."
+    en: "Dinner was expensive."
+  - pt: "Subimos ao miradouro."
+    en: "We went up to the viewpoint."
+    note: "A miradouro is a viewpoint; Lisbon has many."
+  - pt: "Ele partiu o braço."
+    en: "He broke his arm."
+  - pt: "Aprendi muito."
+    en: "I learned a lot."
+  - pt: "Decidimos ficar mais um dia."
+    en: "We decided to stay one more day."
+  - pt: "Abriu um restaurante novo na minha rua."
+    en: "A new restaurant opened on my street."
+  - pt: "Conheceste os pais dela?"
+    en: "Did you meet her parents?"
+  - pt: "Foi a primeira vez."
+    en: "It was the first time."
+  - pt: "Saímos às onze."
+    en: "We left at eleven."
+  - pt: "Correu tudo bem."
+    en: "Everything went well."
+dialogue:
+  title: "Back at work on Monday"
+  lines:
+    - { who: "João", pt: "Olá, Lucas! Como foi o fim de semana?", en: "Hi, Lucas! How was your weekend?" }
+    - { who: "Lucas", pt: "Foi ótimo! Fui ao Porto com uns amigos.", en: "It was great! I went to Porto with some friends." }
+    - { who: "João", pt: "Que giro! Onde comeram?", en: "How nice! Where did you eat?" }
+    - { who: "Lucas", pt: "Comemos na Ribeira e bebemos vinho do Porto.", en: "We ate in Ribeira and drank port wine." }
+    - { who: "João", pt: "E o tempo?", en: "And the weather?" }
+    - { who: "Lucas", pt: "No sábado choveu o dia todo, mas no domingo fomos à praia.", en: "On Saturday it rained all day, but on Sunday we went to the beach." }
+    - { who: "João", pt: "A que horas voltaste?", en: "What time did you get back?" }
+    - { who: "Lucas", pt: "Saímos às oito, mas perdi o comboio! Cheguei à meia-noite.", en: "We left at eight, but I missed the train! I got back at midnight." }
+    - { who: "João", pt: "Então dormiste pouco!", en: "So you didn't sleep much!" }
+listening:
+  - pt: "No sábado fui ao cinema e no domingo fiquei em casa."
+    question: "What did the speaker do on Sunday?"
+    options: ["Went to the cinema", "Stayed at home", "Went to the beach"]
+    answer: 1
+  - pt: "Comemos bacalhau e bebemos vinho tinto."
+    question: "What did they drink?"
+    options: ["Red wine", "White wine", "Beer"]
+    answer: 0
+  - pt: "Saí de casa às nove, mas perdi o autocarro."
+    question: "What went wrong?"
+    options: ["They lost their keys", "They got up late", "They missed the bus"]
+    answer: 2
+  - pt: "O meu irmão caiu da bicicleta e partiu a perna."
+    question: "What happened to the brother?"
+    options: ["He broke his arm", "He broke his leg", "He lost his bike"]
+    answer: 1
+  - pt: "Esqueci-me do telemóvel no restaurante."
+    question: "Where did the speaker forget their phone?"
+    options: ["At the restaurant", "On the train", "At work"]
+    answer: 0
+speaking:
+  tutor_role: "a Portuguese friend, Inês, asking about your weekend over a coffee"
+  task: "Tell Inês where you went last weekend, what you ate and did, and how it was. Ask her about her weekend too."
+  checklist:
+    - "Uses fui or fomos to say where he went"
+    - "Uses at least two -er/-ir past forms (comi, saí, bebi…)"
+    - "Says how it was with foi"
+    - "Asks Inês a past question (foste, saíste, comeste…)"

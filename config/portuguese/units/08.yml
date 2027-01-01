@@ -1,0 +1,132 @@
+number: 8
+title: "Family"
+goal: "Talk about your family and ask about someone else's."
+intro: "You'll talk about parents, brothers, sisters and children. Family matters a lot in Portugal, and people ask about it early. You'll learn the verb ter, 'to have'."
+sound:
+  title: "Linking s: 'z' before a vowel"
+  explain: "A final s normally sounds like 'sh'. But when the next word starts with a vowel, it links and sounds like 'z'. So 'os irmãos' sounds like 'oo-zir-MÃOSH'. Say the two words as one."
+  examples:
+    - { pt: "os irmãos", en: "the brothers / siblings" }
+    - { pt: "os avós", en: "the grandparents" }
+    - { pt: "dois irmãos", en: "two brothers" }
+    - { pt: "as irmãs", en: "the sisters" }
+    - { pt: "três anos", en: "three years" }
+grammar:
+  title: "Ter, and the article before my/your"
+  explain: "Ter means 'to have': tenho, tens, tem, temos, têm. In Portugal, 'my' and 'your' need o/a in front: o meu pai, a minha mãe. Plural: os meus filhos, as minhas irmãs. Most plurals just add -s."
+  examples:
+    - { pt: "Tenho uma irmã.", en: "I have a sister." }
+    - { pt: "O meu pai chama-se Pedro.", en: "My father's name is Pedro." }
+    - { pt: "A tua mãe é portuguesa?", en: "Is your mother Portuguese?" }
+    - { pt: "Os meus pais moram no Porto.", en: "My parents live in Porto." }
+    - { pt: "Eles têm três filhos.", en: "They have three children." }
+phrases:
+  - pt: "Tens irmãos?"
+    en: "Do you have any brothers or sisters?"
+    note: "Irmãos = brothers, or siblings in general."
+  - pt: "Tenho uma irmã."
+    en: "I have a sister."
+  - pt: "Tens filhos?"
+    en: "Do you have children?"
+  - pt: "Tenho dois filhos."
+    en: "I have two children."
+    note: "Filhos = sons, or children in general."
+  - pt: "Não tenho irmãos."
+    en: "I don't have any siblings."
+  - pt: "O meu pai chama-se Pedro."
+    en: "My father's name is Pedro."
+  - pt: "A minha mãe é professora."
+    en: "My mother is a teacher."
+  - pt: "Esta é a minha família."
+    en: "This is my family."
+  - pt: "Tem filhos?"
+    en: "Do you have children? (polite)"
+  - pt: "Os meus pais moram na Holanda."
+    en: "My parents live in the Netherlands."
+  - pt: "Os miúdos estão na escola."
+    en: "The kids are at school."
+    note: "Miúdos = kids. Very common in Portugal."
+  - pt: "És casado?"
+    en: "Are you married?"
+  - pt: "Tenho dois irmãos."
+    en: "I have two brothers."
+  - pt: "Que idade têm os miúdos?"
+    en: "How old are the kids?"
+  - pt: "O meu irmão mais velho."
+    en: "My older brother."
+  - pt: "A minha irmã mais nova."
+    en: "My younger sister."
+  - pt: "Tens uma família grande?"
+    en: "Do you have a big family?"
+  - pt: "A minha família é pequena."
+    en: "My family is small."
+  - pt: "Como se chama a tua mãe?"
+    en: "What's your mother's name?"
+  - pt: "A minha mulher é portuguesa."
+    en: "My wife is Portuguese."
+  - pt: "O teu marido é holandês?"
+    en: "Is your husband Dutch?"
+  - pt: "Temos um cão."
+    en: "We have a dog."
+  - pt: "O meu avô tem oitenta anos."
+    en: "My grandfather is eighty."
+  - pt: "A minha avó mora connosco."
+    en: "My grandmother lives with us."
+  - pt: "Os meus tios moram no Porto."
+    en: "My aunt and uncle live in Porto."
+  - pt: "A Rita é a minha prima."
+    en: "Rita is my cousin."
+  - pt: "Eles têm três filhos."
+    en: "They have three children."
+  - pt: "São gémeos."
+    en: "They're twins."
+  - pt: "Ele é o meu sobrinho."
+    en: "He's my nephew."
+  - pt: "Tenho saudades da minha família."
+    en: "I miss my family."
+    note: "Saudades: a famous Portuguese word for missing someone."
+  - pt: "Tens fotografias?"
+    en: "Do you have any photos?"
+  - pt: "Quantos anos tem o teu filho?"
+    en: "How old is your son?"
+dialogue:
+  title: "Family photos"
+  lines:
+    - { who: "Tiago", pt: "Lucas, tens irmãos?", en: "Lucas, do you have any brothers or sisters?" }
+    - { who: "Lucas", pt: "Tenho uma irmã. Ela mora na Holanda.", en: "I have a sister. She lives in the Netherlands." }
+    - { who: "Tiago", pt: "Eu tenho dois irmãos. E tens filhos?", en: "I have two brothers. And do you have children?" }
+    - { who: "Lucas", pt: "Não, não tenho. E tu?", en: "No, I don't. And you?" }
+    - { who: "Tiago", pt: "Tenho dois filhos. Olha, tenho uma fotografia aqui.", en: "I have two kids. Look, I have a photo here." }
+    - { who: "Lucas", pt: "Que idade têm os miúdos?", en: "How old are the kids?" }
+    - { who: "Tiago", pt: "O mais velho tem oito anos e a mais nova tem cinco.", en: "The older one is eight and the younger one is five." }
+    - { who: "Lucas", pt: "E os teus pais moram em Lisboa?", en: "And do your parents live in Lisbon?" }
+    - { who: "Tiago", pt: "Sim, e a minha avó mora connosco.", en: "Yes, and my grandmother lives with us." }
+listening:
+  - pt: "Tenho dois filhos e uma filha."
+    question: "How many children does the speaker have?"
+    options: ["Two", "Three", "Four"]
+    answer: 1
+  - pt: "Os meus pais moram no Porto."
+    question: "Where do the speaker's parents live?"
+    options: ["Porto", "Lisbon", "The Netherlands"]
+    answer: 0
+  - pt: "A minha irmã mais nova é médica."
+    question: "Who is a doctor?"
+    options: ["The older sister", "The mother", "The younger sister"]
+    answer: 2
+  - pt: "Não tenho irmãos, mas tenho muitos primos."
+    question: "What family does the speaker have?"
+    options: ["Many brothers, no cousins", "No siblings, many cousins", "One brother, many cousins"]
+    answer: 1
+  - pt: "O meu avô tem noventa anos."
+    question: "How old is the grandfather?"
+    options: ["Nineteen", "Nine", "Ninety"]
+    answer: 2
+speaking:
+  tutor_role: "a Portuguese colleague showing you family photos on their phone"
+  task: "Ask about their family, answer questions about yours, and ask the children's ages."
+  checklist:
+    - "Asks 'Tens irmãos?' or 'Tens filhos?'"
+    - "Uses ter correctly (tenho / tens / tem)"
+    - "Uses the article with possessives (o meu…, a minha…)"
+    - "Asks an age with 'Quantos anos tem…?' or 'Que idade têm…?'"

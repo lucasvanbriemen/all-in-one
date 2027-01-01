@@ -1,0 +1,132 @@
+number: 40
+title: "Lately…"
+goal: "Say what you've been doing lately and catch up with a friend."
+intro: "When you bump into a friend, the first question is often 'O que tens feito?'. You'll learn to talk about what has been going on lately. In Portugal this tense means 'again and again, recently'."
+sound:
+  title: "The nh sound"
+  explain: "nh sounds like 'ny' in English 'canyon', or 'nj' in Dutch 'oranje'. Keep it soft and quick. Tenho sounds roughly like 'TUH-nyu'."
+  examples:
+    - { pt: "tenho", en: "I have" }
+    - { pt: "venho", en: "I come" }
+    - { pt: "sozinho", en: "alone" }
+    - { pt: "vinho", en: "wine" }
+    - { pt: "amanhã", en: "tomorrow" }
+    - { pt: "cozinha", en: "kitchen" }
+grammar:
+  title: "Tenho feito – what you've been doing lately"
+  explain: "Use ter (present) + past participle: tenho feito, tenho andado, tem chovido. In Portugal this means something repeated or ongoing lately, not one single event. For one finished action use the simple past: Fiz exercício ontem."
+  examples:
+    - { pt: "Tenho andado muito cansado.", en: "I've been very tired lately." }
+    - { pt: "Tem chovido muito.", en: "It's been raining a lot." }
+    - { pt: "Não tenho dormido bem.", en: "I haven't been sleeping well." }
+    - { pt: "Ontem fiz exercício.", en: "I exercised yesterday. (once)" }
+    - { pt: "Tenho feito exercício.", en: "I've been exercising lately." }
+phrases:
+  - pt: "O que tens feito?"
+    en: "What have you been up to?"
+  - pt: "Há quanto tempo!"
+    en: "Long time no see!"
+  - pt: "Tenho andado muito ocupado."
+    en: "I've been very busy."
+  - pt: "Ultimamente tenho dormido mal."
+    en: "Lately I've been sleeping badly."
+  - pt: "Tem chovido muito."
+    en: "It's been raining a lot."
+  - pt: "Não tenho tido tempo."
+    en: "I haven't had time."
+  - pt: "Como têm corrido as coisas?"
+    en: "How have things been going?"
+  - pt: "Têm corrido bem, obrigado."
+    en: "They've been going well, thanks."
+  - pt: "Tenho trabalhado imenso."
+    en: "I've been working loads."
+  - pt: "Não te tenho visto."
+    en: "I haven't seen you around."
+    note: "After não, te goes before the verb."
+  - pt: "Tens feito exercício?"
+    en: "Have you been exercising?"
+  - pt: "Tenho ido ao ginásio."
+    en: "I've been going to the gym."
+  - pt: "Tudo na mesma."
+    en: "Same as ever."
+  - pt: "Tenho andado stressado."
+    en: "I've been stressed."
+    note: "Portuguese spelling: stressado."
+  - pt: "Tenho aprendido português."
+    en: "I've been learning Portuguese."
+  - pt: "Tens falado com a Rita?"
+    en: "Have you been talking to Rita?"
+  - pt: "Ela tem estado doente."
+    en: "She's been ill."
+  - pt: "Não me tenho sentido bem."
+    en: "I haven't been feeling well."
+  - pt: "Tenho lido muito."
+    en: "I've been reading a lot."
+  - pt: "Tenho andado a pensar nisso."
+    en: "I've been thinking about it."
+    note: "Andar a + verb = keep doing something lately."
+  - pt: "Não tenho saído muito."
+    en: "I haven't been going out much."
+  - pt: "O trânsito tem estado horrível."
+    en: "The traffic has been awful."
+  - pt: "Temos visto muitas séries."
+    en: "We've been watching lots of series."
+  - pt: "Tenho comido melhor."
+    en: "I've been eating better."
+  - pt: "Tenho tido dores de cabeça."
+    en: "I've been having headaches."
+  - pt: "Cada vez melhor."
+    en: "Better and better."
+  - pt: "Tenho pensado em ti."
+    en: "I've been thinking of you."
+  - pt: "Tem sido uma semana difícil."
+    en: "It's been a tough week."
+  - pt: "Tenho tentado."
+    en: "I've been trying."
+  - pt: "Esta semana tenho saído tarde do trabalho."
+    en: "This week I've been leaving work late."
+  - pt: "O tempo tem estado ótimo."
+    en: "The weather has been great."
+  - pt: "Nunca te vejo!"
+    en: "I never see you!"
+dialogue:
+  title: "Bumping into a friend"
+  lines:
+    - { who: "Tiago", pt: "Lucas! Há quanto tempo! O que tens feito?", en: "Lucas! Long time no see! What have you been up to?" }
+    - { who: "Lucas", pt: "Olá, Tiago! Tenho andado muito ocupado com o trabalho.", en: "Hi, Tiago! I've been very busy with work." }
+    - { who: "Tiago", pt: "Pois, não te tenho visto no café.", en: "Right, I haven't seen you at the café." }
+    - { who: "Lucas", pt: "Ultimamente tenho trabalhado até tarde. E tu, como têm corrido as coisas?", en: "Lately I've been working late. And you, how are things?" }
+    - { who: "Tiago", pt: "Bem. Tenho ido ao ginásio e tenho comido melhor.", en: "Good. I've been going to the gym and eating better." }
+    - { who: "Lucas", pt: "Que bom! Eu não tenho tido tempo para nada.", en: "Great! I haven't had time for anything." }
+    - { who: "Tiago", pt: "E o português? Tens estudado?", en: "And your Portuguese? Have you been studying?" }
+    - { who: "Lucas", pt: "Tenho, sim! Todos os dias um bocadinho.", en: "Yes, I have! A little bit every day." }
+    - { who: "Tiago", pt: "Nota-se! Falas muito bem.", en: "It shows! You speak very well." }
+listening:
+  - pt: "Ultimamente tenho dormido muito mal por causa do barulho."
+    question: "Why has the speaker been sleeping badly?"
+    options: ["Because of stress", "Because of the noise", "Because of the heat"]
+    answer: 1
+  - pt: "Tem chovido muito, por isso não tenho saído de casa."
+    question: "What has the speaker been doing?"
+    options: ["Staying at home", "Going to the gym", "Travelling"]
+    answer: 0
+  - pt: "A Ana tem estado doente. Não tem ido trabalhar."
+    question: "What's going on with Ana?"
+    options: ["She's been on holiday", "She's been working late", "She's been ill"]
+    answer: 2
+  - pt: "Tenho andado a pensar em mudar de casa."
+    question: "What has the speaker been thinking about?"
+    options: ["Changing jobs", "Moving house", "Buying a car"]
+    answer: 1
+  - pt: "Ontem fui ao ginásio, mas normalmente não tenho tido tempo."
+    question: "What is true?"
+    options: ["They go to the gym every day", "They've never been to a gym", "They went to the gym yesterday"]
+    answer: 2
+speaking:
+  tutor_role: "Tiago, an old friend Lucas meets by chance in the street"
+  task: "Catch up: say what you've been doing lately, ask what your friend has been doing, and mention one problem you've had lately."
+  checklist:
+    - "Greets with Há quanto tempo! or similar"
+    - "Uses tenho + participle at least twice (tenho andado, tenho trabalhado…)"
+    - "Asks O que tens feito? or Como têm corrido as coisas?"
+    - "Uses ultimamente or esta semana"

@@ -1,0 +1,129 @@
+number: 27
+title: "What happened?"
+goal: "Say what happened, where you were and what you had to do, using common irregular past forms."
+intro: "The most common verbs have irregular past forms. This unit gives you the ones you need every day, so you can explain what happened and why."
+sound:
+  title: "Open and closed o"
+  explain: "Portuguese has an open o (like 'o' in English 'hot') and a closed o (like Dutch 'oo' in 'boot', but short). The accent shows it: ó is open, ô is closed. Pode (can) is open; pôde (could, in the past) is closed."
+  examples:
+    - { pt: "pode", en: "he/she can" }
+    - { pt: "pôde", en: "he/she could (past)" }
+    - { pt: "avó", en: "grandmother" }
+    - { pt: "avô", en: "grandfather" }
+    - { pt: "porta", en: "door" }
+    - { pt: "todo", en: "all / whole" }
+grammar:
+  title: "Irregular past: estive, tive, fiz, pude, vim, disse"
+  explain: "Learn these as words. I / he-she: estive / esteve (was), tive / teve (had), fiz / fez (did), pude / pôde (could), vim / veio (came), disse / disse (said). The 'you' (tu) form adds -ste: estiveste, tiveste, fizeste."
+  examples:
+    - { pt: "Onde estiveste?", en: "Where were you?" }
+    - { pt: "Tive muito trabalho.", en: "I had a lot of work." }
+    - { pt: "O que fizeste no fim de semana?", en: "What did you do at the weekend?" }
+    - { pt: "Não pude ir.", en: "I couldn't go." }
+    - { pt: "O Tiago não veio.", en: "Tiago didn't come." }
+phrases:
+  - pt: "O que aconteceu?"
+    en: "What happened?"
+  - pt: "O que fizeste no fim de semana?"
+    en: "What did you do at the weekend?"
+  - pt: "Tive muito trabalho."
+    en: "I had a lot of work."
+  - pt: "Não pude ir."
+    en: "I couldn't go."
+  - pt: "Onde estiveste?"
+    en: "Where were you?"
+  - pt: "Estive em casa o dia todo."
+    en: "I was at home all day."
+  - pt: "Vim de comboio."
+    en: "I came by train."
+  - pt: "O que disseste?"
+    en: "What did you say?"
+  - pt: "Não fiz nada."
+    en: "I didn't do anything."
+  - pt: "Houve um problema."
+    en: "There was a problem."
+  - pt: "Porque é que não vieste?"
+    en: "Why didn't you come?"
+  - pt: "Estive doente."
+    en: "I was ill."
+  - pt: "Já te disse!"
+    en: "I already told you!"
+  - pt: "Fez muito calor."
+    en: "It was very hot."
+  - pt: "Tive um acidente."
+    en: "I had an accident."
+  - pt: "Quem fez isto?"
+    en: "Who did this?"
+  - pt: "Tiveste sorte."
+    en: "You were lucky."
+  - pt: "Ele disse que sim."
+    en: "He said yes."
+  - pt: "Fizemos uma festa."
+    en: "We had a party."
+  - pt: "Tive saudades tuas."
+    en: "I missed you."
+    note: "Saudades = missing someone; a very Portuguese word."
+  - pt: "Tive de sair cedo."
+    en: "I had to leave early."
+  - pt: "Esteve bom tempo."
+    en: "The weather was nice."
+  - pt: "O Tiago não veio."
+    en: "Tiago didn't come."
+  - pt: "Vieram muitas pessoas."
+    en: "Lots of people came."
+  - pt: "Trouxe-te uma coisa."
+    en: "I brought you something."
+  - pt: "Estivemos à tua espera."
+    en: "We were waiting for you."
+  - pt: "Fiz anos ontem."
+    en: "It was my birthday yesterday."
+  - pt: "Demos um passeio junto ao rio."
+    en: "We went for a walk by the river."
+  - pt: "Não disse nada a ninguém."
+    en: "I didn't tell anyone."
+  - pt: "Pude descansar um bocado."
+    en: "I was able to rest a bit."
+  - pt: "Fiz o que pude."
+    en: "I did what I could."
+  - pt: "Foi sem querer."
+    en: "It was an accident. / I didn't mean to."
+dialogue:
+  title: "Why didn't you come?"
+  lines:
+    - { who: "Rita", pt: "Lucas! Porque é que não vieste ao jantar ontem?", en: "Lucas! Why didn't you come to dinner yesterday?" }
+    - { who: "Lucas", pt: "Desculpa, Rita. Não pude ir. Tive um problema com o carro.", en: "Sorry, Rita. I couldn't go. I had a problem with the car." }
+    - { who: "Rita", pt: "A sério? O que aconteceu?", en: "Really? What happened?" }
+    - { who: "Lucas", pt: "Houve um acidente na ponte e estive duas horas parado.", en: "There was an accident on the bridge and I was stuck for two hours." }
+    - { who: "Rita", pt: "Que azar! Estivemos à tua espera.", en: "What bad luck! We were waiting for you." }
+    - { who: "Lucas", pt: "Eu sei. Mandei-te uma mensagem. Vieram muitas pessoas?", en: "I know. I sent you a message. Did lots of people come?" }
+    - { who: "Rita", pt: "Vieram todos. O Tiago fez um bolo enorme.", en: "Everyone came. Tiago made a huge cake." }
+    - { who: "Lucas", pt: "Que pena! Olha, trouxe-te uma coisa. Para pedir desculpa.", en: "What a shame! Look, I brought you something. To say sorry." }
+listening:
+  - pt: "Ontem não pude ir trabalhar porque estive doente."
+    question: "Why didn't the speaker go to work?"
+    options: ["They were ill", "Their car broke down", "They overslept"]
+    answer: 0
+  - pt: "A minha irmã veio de Amesterdão de avião."
+    question: "How did the sister come?"
+    options: ["By train", "By plane", "By car"]
+    answer: 1
+  - pt: "Fizemos um jantar em casa e vieram dez pessoas."
+    question: "How many people came?"
+    options: ["Two", "Twelve", "Ten"]
+    answer: 2
+  - pt: "Onde estiveste? Estive no supermercado."
+    question: "Where was the person?"
+    options: ["At home", "At the supermarket", "At the doctor's"]
+    answer: 1
+  - pt: "O Miguel disse que não pode vir amanhã."
+    question: "What did Miguel say?"
+    options: ["He can come today", "He's coming tomorrow", "He can't come tomorrow"]
+    answer: 2
+speaking:
+  tutor_role: "a Portuguese friend who is a bit upset that you missed their birthday party"
+  task: "Apologise for missing the party, explain what happened and why you couldn't come, and ask how the party went."
+  checklist:
+    - "Apologises (Desculpa)"
+    - "Explains with at least two irregular past forms (tive, estive, não pude…)"
+    - "Asks what happened or who came at the party"
+    - "Uses fizeste, vieram or disse correctly in a question or answer"

@@ -1,0 +1,129 @@
+number: 34
+title: "Where the little words go"
+goal: "Put me, te, se and lhe in the right place after não, já, question words and more."
+intro: "In Portugal, small words like me and te usually come after the verb: lembro-me. But some words pull them to the front: não me lembro. In this unit you practise these 'magnet' words until they feel natural."
+sound:
+  title: "Weak me, te, se"
+  explain: "In speech, the e in me, te, se, lhe is almost silent. 'Já te disse' sounds like 'já t'disse'. 'Não me lembro' sounds like 'não m'lembro'. Don't stress these words; glue them to the verb."
+  examples:
+    - { pt: "já te disse", en: "I already told you" }
+    - { pt: "não me lembro", en: "I don't remember" }
+    - { pt: "onde te sentaste?", en: "where did you sit?" }
+    - { pt: "também se diz", en: "you can also say" }
+    - { pt: "lembras-te?", en: "do you remember?" }
+grammar:
+  title: "Magnet words pull the pronoun forward"
+  explain: "Normal sentence: pronoun after the verb (lembro-me, diz-me). These words pull it before the verb: não, já, também, ainda, só, nunca, sempre, ninguém, alguém, question words (onde, quando, o que…) and que. Yes/no questions without a question word keep it after: Lembras-te?"
+  examples:
+    - { pt: "Já te disse.", en: "I already told you." }
+    - { pt: "Onde te sentaste?", en: "Where did you sit?" }
+    - { pt: "Nunca me esqueço de uma cara.", en: "I never forget a face." }
+    - { pt: "Acho que te conheço.", en: "I think I know you." }
+    - { pt: "Lembras-te de mim?", en: "Do you remember me?" }
+phrases:
+  - pt: "Já te disse isso."
+    en: "I already told you that."
+  - pt: "Não me lembro do nome dele."
+    en: "I don't remember his name."
+  - pt: "Lembras-te de mim?"
+    en: "Do you remember me?"
+    note: "Yes/no question: the pronoun stays after the verb."
+  - pt: "Também te vi na festa."
+    en: "I saw you at the party too."
+  - pt: "Acho que te conheço."
+    en: "I think I know you."
+  - pt: "Onde te sentaste?"
+    en: "Where did you sit?"
+  - pt: "O que te aconteceu?"
+    en: "What happened to you?"
+  - pt: "Quem te contou?"
+    en: "Who told you?"
+  - pt: "Quando te mudaste para Lisboa?"
+    en: "When did you move to Lisbon?"
+  - pt: "Ainda não me ligaste."
+    en: "You still haven't called me."
+  - pt: "Ainda me lembro desse dia."
+    en: "I still remember that day."
+  - pt: "Só te peço uma coisa."
+    en: "I'm only asking you one thing."
+  - pt: "Nunca me esqueço de uma cara."
+    en: "I never forget a face."
+  - pt: "Também me esqueci."
+    en: "I forgot too."
+  - pt: "Sempre te disse a verdade."
+    en: "I've always told you the truth."
+  - pt: "Alguém me ligou?"
+    en: "Did anyone call me?"
+  - pt: "Ninguém me avisou."
+    en: "Nobody warned me."
+  - pt: "Diz-me uma coisa."
+    en: "Tell me something."
+    note: "No magnet word, so the pronoun goes after."
+  - pt: "Não te preocupes."
+    en: "Don't worry."
+  - pt: "Porque não me disseste?"
+    en: "Why didn't you tell me?"
+  - pt: "Porque te levantaste tão cedo?"
+    en: "Why did you get up so early?"
+  - pt: "Só me deitei às duas."
+    en: "I didn't go to bed until two."
+  - pt: "Como te correu o exame?"
+    en: "How did the exam go?"
+  - pt: "Nunca te vi tão contente."
+    en: "I've never seen you so happy."
+  - pt: "Já se foi embora."
+    en: "He's already left."
+  - pt: "O meu avô também se chamava Lucas."
+    en: "My grandfather was also called Lucas."
+  - pt: "Ainda não se decidiu."
+    en: "She hasn't decided yet."
+  - pt: "Onde se compra o bilhete?"
+    en: "Where do you buy the ticket?"
+  - pt: "Ele disse que me ligava."
+    en: "He said he'd call me."
+  - pt: "Já te mando uma mensagem."
+    en: "I'll text you right now."
+  - pt: "Não te esqueças!"
+    en: "Don't forget!"
+  - pt: "Espero que te divirtas!"
+    en: "Have fun!"
+dialogue:
+  title: "Bumping into Ana"
+  lines:
+    - { who: "Ana", pt: "Lucas! Lembras-te de mim?", en: "Lucas! Do you remember me?" }
+    - { who: "Lucas", pt: "Claro! Já nos conhecemos na festa da Rita.", en: "Of course! We met at Rita's party." }
+    - { who: "Ana", pt: "Isso! Onde te sentaste no jantar? Não te vi.", en: "That's it! Where did you sit at dinner? I didn't see you." }
+    - { who: "Lucas", pt: "Sentei-me ao pé do Tiago, lá atrás.", en: "I sat next to Tiago, at the back." }
+    - { who: "Ana", pt: "Ah, por isso! E ainda não me deste o teu número.", en: "Ah, that's why! And you still haven't given me your number." }
+    - { who: "Lucas", pt: "Tens razão. Já te mando uma mensagem.", en: "You're right. I'll text you right now." }
+    - { who: "Ana", pt: "Ótimo. Não te esqueças!", en: "Great. Don't forget!" }
+    - { who: "Lucas", pt: "Não me esqueço, prometo.", en: "I won't forget, I promise." }
+listening:
+  - pt: "Já te disse: o jantar é às oito."
+    question: "When is dinner?"
+    options: ["At seven", "At eight", "At nine"]
+    answer: 1
+  - pt: "Ainda não me ligaste por causa do bilhete."
+    question: "What is she complaining about?"
+    options: ["You haven't called her about the ticket", "You lost the ticket", "You were late"]
+    answer: 0
+  - pt: "Onde te sentaste no comboio? Não te vi."
+    question: "What does she say?"
+    options: ["She sat next to you on the train", "She didn't see you on the train", "She missed the train"]
+    answer: 1
+  - pt: "Só me deitei às três, por isso estou cansado."
+    question: "Why is he tired?"
+    options: ["He got up at five", "He worked late", "He went to bed at three"]
+    answer: 2
+  - pt: "Nunca me lembro do nome da tua irmã."
+    question: "What does he never remember?"
+    options: ["Your sister's name", "Your birthday", "Your address"]
+    answer: 0
+speaking:
+  tutor_role: "an acquaintance you bump into on the street in Lisbon"
+  task: "Catch up with someone you met before: ask if they remember you, ask what's new, and promise to stay in touch."
+  checklist:
+    - "Asks a yes/no question with the pronoun after (e.g. Lembras-te de mim?)"
+    - "Uses já, ainda or nunca with the pronoun before the verb"
+    - "Asks a question-word question with a pronoun (e.g. Quando te mudaste…?)"
+    - "Promises to get in touch (e.g. Já te mando uma mensagem)"

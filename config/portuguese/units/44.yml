@@ -1,0 +1,131 @@
+number: 44
+title: "My trip"
+goal: "Tell the story of a trip: where, what happened and what it was like."
+intro: "Everyone asks 'Como correu a viagem?' after a holiday. You'll put the past tenses together to tell a short story. You'll say what happened, what it was like, and what was going on."
+sound:
+  title: "The dark l"
+  explain: "At the end of a syllable, l is 'dark', like the l in English 'full' or Dutch 'vol'. Don't turn it into a 'w' sound. Portugal ends in a full, heavy l."
+  examples:
+    - { pt: "Portugal", en: "Portugal" }
+    - { pt: "hotel", en: "hotel" }
+    - { pt: "sol", en: "sun" }
+    - { pt: "Algarve", en: "the Algarve" }
+    - { pt: "azul", en: "blue" }
+    - { pt: "mal", en: "badly" }
+grammar:
+  title: "Telling a story in the past"
+  explain: "Use the perfeito for events: fui, chegámos, vimos. Use the imperfeito to describe: estava calor, o hotel era giro. Use estava a + verb for what was going on when something happened. Note: chegámos = we arrived; chegamos = we arrive."
+  examples:
+    - { pt: "Fomos aos Açores.", en: "We went to the Azores." }
+    - { pt: "O hotel era muito giro.", en: "The hotel was really nice." }
+    - { pt: "Estava a chover quando chegámos.", en: "It was raining when we arrived." }
+    - { pt: "Estávamos a jantar quando começou a trovejar.", en: "We were having dinner when it started to thunder." }
+phrases:
+  - pt: "Como correu a viagem?"
+    en: "How was the trip?"
+  - pt: "Correu muito bem!"
+    en: "It went really well!"
+  - pt: "O que fizeste nas férias?"
+    en: "What did you do on holiday?"
+  - pt: "No verão passado fui aos Açores."
+    en: "Last summer I went to the Azores."
+  - pt: "Onde ficaste?"
+    en: "Where did you stay?"
+  - pt: "Fiquei num hotel perto do mar."
+    en: "I stayed in a hotel near the sea."
+  - pt: "Quanto tempo lá estiveste?"
+    en: "How long were you there?"
+  - pt: "Estive lá uma semana."
+    en: "I was there for a week."
+  - pt: "Estava a chover quando chegámos."
+    en: "It was raining when we arrived."
+  - pt: "O voo atrasou-se duas horas."
+    en: "The flight was two hours late."
+  - pt: "Alugámos um carro."
+    en: "We rented a car."
+  - pt: "A comida era ótima."
+    en: "The food was great."
+  - pt: "Tirei imensas fotografias."
+    en: "I took loads of photos."
+  - pt: "Vimos baleias!"
+    en: "We saw whales!"
+  - pt: "Enquanto estávamos a jantar, começou a trovejar."
+    en: "While we were having dinner, it started to thunder."
+  - pt: "Conhecemos pessoas muito simpáticas."
+    en: "We met some really nice people."
+  - pt: "Foi a melhor viagem da minha vida."
+    en: "It was the best trip of my life."
+  - pt: "Perderam-me a mala no aeroporto."
+    en: "They lost my suitcase at the airport."
+  - pt: "O hotel era um bocado barulhento."
+    en: "The hotel was a bit noisy."
+  - pt: "Tive saudades de casa."
+    en: "I missed home."
+  - pt: "Quando cheguei, o quarto ainda não estava pronto."
+    en: "When I arrived, the room wasn't ready yet."
+  - pt: "Andámos de barco."
+    en: "We went on a boat trip."
+  - pt: "Subimos ao Pico."
+    en: "We climbed Mount Pico."
+    note: "Pico, in the Azores, is Portugal's highest mountain."
+  - pt: "Tomámos banho no mar."
+    en: "We swam in the sea."
+    note: "Tomar banho no mar = go for a swim."
+  - pt: "Estava imenso calor."
+    en: "It was really hot."
+  - pt: "Foi um bocado cansativo."
+    en: "It was a bit tiring."
+  - pt: "Íamos à praia todas as manhãs."
+    en: "We went to the beach every morning."
+  - pt: "Fizemos uma caminhada incrível."
+    en: "We did an amazing hike."
+  - pt: "Valeu a pena cada euro."
+    en: "It was worth every euro."
+  - pt: "Não correu nada bem."
+    en: "It didn't go well at all."
+  - pt: "Gostava de voltar."
+    en: "I'd like to go back."
+  - pt: "Da próxima vez vou à Madeira."
+    en: "Next time I'm going to Madeira."
+dialogue:
+  title: "Back from the Azores"
+  lines:
+    - { who: "Ana", pt: "Olá, Lucas! Como correu a viagem aos Açores?", en: "Hi, Lucas! How was the trip to the Azores?" }
+    - { who: "Lucas", pt: "Correu muito bem! Mas o voo atrasou-se duas horas.", en: "It went really well! But the flight was two hours late." }
+    - { who: "Ana", pt: "Que chatice! Onde ficaste?", en: "What a pain! Where did you stay?" }
+    - { who: "Lucas", pt: "Fiquei num hotel pequeno em São Miguel. Era muito giro.", en: "I stayed in a small hotel on São Miguel. It was really nice." }
+    - { who: "Ana", pt: "E o tempo?", en: "And the weather?" }
+    - { who: "Lucas", pt: "Estava a chover quando chegámos, mas depois fez sempre sol.", en: "It was raining when we arrived, but then it was sunny the whole time." }
+    - { who: "Ana", pt: "O que fizeram?", en: "What did you do?" }
+    - { who: "Lucas", pt: "Alugámos um carro e andámos de barco. Vimos baleias!", en: "We rented a car and went on a boat trip. We saw whales!" }
+    - { who: "Ana", pt: "A sério? Que inveja!", en: "Really? I'm so jealous!" }
+    - { who: "Lucas", pt: "Foi a melhor viagem da minha vida. Gostava de voltar.", en: "It was the best trip of my life. I'd like to go back." }
+listening:
+  - pt: "Quando chegámos ao hotel, o quarto ainda não estava pronto."
+    question: "What was the problem?"
+    options: ["The room wasn't ready", "The hotel was full", "The room was dirty"]
+    answer: 0
+  - pt: "Estávamos a jantar na esplanada quando começou a chover."
+    question: "What were they doing when it started to rain?"
+    options: ["Walking on the beach", "Having dinner on a terrace", "Driving"]
+    answer: 1
+  - pt: "Fiquei lá dez dias e fui à praia quase todos os dias."
+    question: "How long did the speaker stay?"
+    options: ["Two days", "A week", "Ten days"]
+    answer: 2
+  - pt: "O voo atrasou-se e perdi o comboio para o Porto."
+    question: "What happened?"
+    options: ["They missed the train to Porto", "They lost their suitcase", "The train was cancelled"]
+    answer: 0
+  - pt: "A comida era ótima, mas o hotel era muito barulhento."
+    question: "What didn't the speaker like?"
+    options: ["The food", "The noise at the hotel", "The weather"]
+    answer: 1
+speaking:
+  tutor_role: "a friend who wants to hear all about Lucas's last trip"
+  task: "Tell the story of a trip: where you went, where you stayed, what happened and what it was like. Answer your friend's questions."
+  checklist:
+    - "Uses the perfeito for events (fui, fiquei, vimos…)"
+    - "Uses the imperfeito to describe (era, estava…)"
+    - "Uses estava a… quando… at least once"
+    - "Gives an overall opinion (Foi ótimo / Valeu a pena)"

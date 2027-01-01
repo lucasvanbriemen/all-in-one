@@ -1,0 +1,130 @@
+number: 4
+title: "Who I am"
+goal: "Say where you're from and what you do, and ask others the same."
+intro: "You'll say your nationality, your job and where people come from. These are the first questions Portuguese people ask a newcomer. You'll also learn that words are masculine or feminine."
+sound:
+  title: "lh and nh"
+  explain: "Lh sounds like 'lj' in Dutch 'miljoen'. Nh sounds like 'nj' in Dutch 'oranje', or Spanish ñ. Say them as one soft sound, not two."
+  examples:
+    - { pt: "espanhol", en: "Spanish" }
+    - { pt: "Espanha", en: "Spain" }
+    - { pt: "senhor", en: "sir / Mr" }
+    - { pt: "senhora", en: "madam / Mrs" }
+    - { pt: "mulher", en: "woman / wife" }
+grammar:
+  title: "Ser: to be (who you are)"
+  explain: "Ser is for identity: nationality, job, origin. Forms: eu sou, tu és, ele/ela é, nós somos, eles são. Words for people change for gender: holandês → holandesa, professor → professora. O/um are masculine, a/uma feminine."
+  examples:
+    - { pt: "Sou holandês.", en: "I'm Dutch." }
+    - { pt: "A Ana é portuguesa.", en: "Ana is Portuguese." }
+    - { pt: "És professor?", en: "Are you a teacher?" }
+    - { pt: "Somos amigos.", en: "We're friends." }
+    - { pt: "Ela é uma colega.", en: "She's a colleague." }
+phrases:
+  - pt: "Sou holandês."
+    en: "I'm Dutch."
+    note: "A woman says 'holandesa'."
+  - pt: "De onde és?"
+    en: "Where are you from?"
+  - pt: "Sou da Holanda."
+    en: "I'm from the Netherlands."
+    note: "Officially 'os Países Baixos', but Holanda is common."
+  - pt: "O que fazes?"
+    en: "What do you do?"
+  - pt: "Sou estudante."
+    en: "I'm a student."
+  - pt: "De onde é?"
+    en: "Where are you from? (polite)"
+  - pt: "Em que trabalha?"
+    en: "What do you do for work? (polite)"
+  - pt: "És português?"
+    en: "Are you Portuguese?"
+  - pt: "Não, não sou português."
+    en: "No, I'm not Portuguese."
+  - pt: "Ela é do Porto."
+    en: "She's from Porto."
+  - pt: "Sou professor."
+    en: "I'm a teacher."
+  - pt: "O senhor é daqui?"
+    en: "Are you from here, sir?"
+  - pt: "Não sou daqui."
+    en: "I'm not from here."
+  - pt: "Ela é médica."
+    en: "She's a doctor."
+  - pt: "Quem é ela?"
+    en: "Who is she?"
+  - pt: "É uma colega."
+    en: "She's a colleague."
+  - pt: "A Ana é portuguesa."
+    en: "Ana is Portuguese."
+  - pt: "Somos amigos."
+    en: "We're friends."
+  - pt: "Eles são ingleses."
+    en: "They're English."
+  - pt: "Ele é espanhol."
+    en: "He's Spanish."
+  - pt: "É um rapaz ou uma rapariga?"
+    en: "Is it a boy or a girl?"
+    note: "Rapariga is the normal word for girl in Portugal."
+  - pt: "Ela é alemã."
+    en: "She's German."
+  - pt: "Sou empregado de mesa."
+    en: "I'm a waiter."
+  - pt: "Quem é?"
+    en: "Who is it?"
+  - pt: "É o senhor Costa."
+    en: "It's Mr Costa."
+  - pt: "Ela é enfermeira."
+    en: "She's a nurse."
+  - pt: "Lisboa é uma cidade bonita."
+    en: "Lisbon is a beautiful city."
+  - pt: "É verdade."
+    en: "That's true."
+  - pt: "Sou o novo colega."
+    en: "I'm the new colleague."
+  - pt: "Que bom!"
+    en: "How nice!"
+  - pt: "Ele é casado."
+    en: "He's married."
+  - pt: "Ele é engenheiro."
+    en: "He's an engineer."
+dialogue:
+  title: "A new neighbour"
+  lines:
+    - { who: "Miguel", pt: "Olá! És português?", en: "Hi! Are you Portuguese?" }
+    - { who: "Lucas", pt: "Não, não sou português. Sou holandês.", en: "No, I'm not Portuguese. I'm Dutch." }
+    - { who: "Miguel", pt: "Ah, holandês! E tu, o que fazes?", en: "Oh, Dutch! And what do you do?" }
+    - { who: "Lucas", pt: "Sou estudante de português! E tu, és daqui?", en: "I'm a student of Portuguese! And you, are you from here?" }
+    - { who: "Miguel", pt: "Não sou daqui. Sou do Porto.", en: "I'm not from here. I'm from Porto." }
+    - { who: "Lucas", pt: "O Porto é uma cidade bonita!", en: "Porto is a beautiful city!" }
+    - { who: "Miguel", pt: "É verdade. Sou professor aqui em Lisboa.", en: "That's true. I'm a teacher here in Lisbon." }
+    - { who: "Lucas", pt: "Que bom! Muito prazer, Miguel.", en: "How nice! Nice to meet you, Miguel." }
+listening:
+  - pt: "Sou espanhola, de Madrid."
+    question: "Where is she from?"
+    options: ["Portugal", "Spain", "Brazil"]
+    answer: 1
+  - pt: "O Tiago é médico."
+    question: "What is Tiago's job?"
+    options: ["Doctor", "Teacher", "Student"]
+    answer: 0
+  - pt: "Não sou daqui, sou do Porto."
+    question: "Where is the speaker from?"
+    options: ["Lisbon", "Madrid", "Porto"]
+    answer: 2
+  - pt: "Somos holandeses."
+    question: "Who is Dutch?"
+    options: ["Only the speaker", "The speaker and others", "A friend of the speaker"]
+    answer: 1
+  - pt: "A Ana é professora, não é estudante."
+    question: "What is Ana?"
+    options: ["A student", "A doctor", "A teacher"]
+    answer: 2
+speaking:
+  tutor_role: "a curious Portuguese neighbour meeting you on the stairs"
+  task: "Say your nationality and what you do, and ask where the neighbour is from and what they do."
+  checklist:
+    - "Says 'Sou holandês' (masculine form)"
+    - "Asks 'De onde és?' or 'De onde é?'"
+    - "Says what he does with 'Sou…'"
+    - "Asks the neighbour's job"

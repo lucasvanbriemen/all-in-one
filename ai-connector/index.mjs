@@ -6,6 +6,7 @@
 //                or {type: "error", error}
 //                mode: "chat" (the app's AI page), "voice" (the speaker) or "announce"
 //                (greetings and read-outs: spoken, and no tools, since it reads other people's messages)
+//                or "portuguese" (the Portuguese tutor: talks only, no tools)
 //   POST /reset  { conversation }           -> forgets that conversation
 //   GET  /health
 //
@@ -24,7 +25,9 @@ const MODEL = process.env.AI_MODEL || null; // null: Claude Code's own default m
 // A conversation nobody has used for this long is closed, and its Claude Code process with it.
 const IDLE_MS = 30 * 60_000;
 const MAX_CONVERSATIONS = 6;
-const MODES = ["chat", "voice", "announce"];
+const MODES = ["chat", "voice", "announce", "portuguese"];
+// Modes that only talk: no tools into the app.
+const TALK_ONLY = ["announce", "portuguese"];
 
 // Without a secret it keeps running (so `foreman start` doesn't stop everything) but turns every chat down.
 if (!SECRET) console.warn("AI_CONNECTOR_SECRET is not set: the AI is off until it's in .env (Rails needs the same value).");
@@ -41,7 +44,7 @@ function sessionFor(id, mode, appToken) {
       oldest.session.close();
       conversations.delete(oldestId);
     }
-    const session = new ClaudeSession({ systemPrompt: systemPrompt(mode), model: MODEL, appToken, tools: mode !== "announce" });
+    const session = new ClaudeSession({ systemPrompt: systemPrompt(mode), model: MODEL, appToken, tools: !TALK_ONLY.includes(mode) });
     conversation = { session, mode, usedAt: Date.now() };
     conversations.set(id, conversation);
   }

@@ -1,0 +1,129 @@
+number: 33
+title: "Travel in Portugal"
+goal: "Book a room, ask about trips, and sort out problems at a hotel."
+intro: "From Porto to the Algarve, the Azores and Madeira, Portugal is great to explore. In this unit you book a hotel room, ask for travel tips, and sort out small problems. Queria + a verb makes every request polite."
+sound:
+  title: "Unstressed o sounds like 'u'"
+  explain: "When o is not stressed, it usually sounds like 'oe' in Dutch 'boek' or 'oo' in English 'book'. This is very common at the end of words. So Porto sounds like 'Portu' and quarto like 'quartu'."
+  examples:
+    - { pt: "Porto", en: "Porto" }
+    - { pt: "quarto", en: "room" }
+    - { pt: "duplo", en: "double" }
+    - { pt: "obrigado", en: "thank you" }
+    - { pt: "pequeno-almoço", en: "breakfast" }
+grammar:
+  title: "Queria + infinitive"
+  explain: "Queria + a verb in the infinitive is the polite way to say what you want to do. Queria reservar = I'd like to book. It works for booking, renting, cancelling and asking: Queria saber…"
+  examples:
+    - { pt: "Queria reservar um quarto duplo.", en: "I'd like to book a double room." }
+    - { pt: "Queria alugar um carro por uma semana.", en: "I'd like to rent a car for a week." }
+    - { pt: "Queria cancelar a minha reserva.", en: "I'd like to cancel my booking." }
+    - { pt: "Queria saber o horário dos autocarros.", en: "I'd like to know the bus times." }
+phrases:
+  - pt: "Queria reservar um quarto duplo."
+    en: "I'd like to book a double room."
+  - pt: "Para quantas noites?"
+    en: "For how many nights?"
+  - pt: "Para três noites, de sexta a segunda."
+    en: "For three nights, Friday to Monday."
+  - pt: "Tem quartos livres para este fim de semana?"
+    en: "Do you have rooms free this weekend?"
+  - pt: "O pequeno-almoço está incluído?"
+    en: "Is breakfast included?"
+  - pt: "A que horas é o check-out?"
+    en: "What time is check-out?"
+  - pt: "Tenho uma reserva. O meu nome é Lucas."
+    en: "I have a booking. My name is Lucas."
+  - pt: "Queria um quarto com vista para o mar."
+    en: "I'd like a room with a sea view."
+  - pt: "Há wi-fi no quarto?"
+    en: "Is there wi-fi in the room?"
+  - pt: "O ar condicionado não funciona."
+    en: "The air conditioning doesn't work."
+  - pt: "Pode guardar a minha mala até às cinco?"
+    en: "Could you keep my suitcase until five?"
+  - pt: "Pode chamar-me um táxi?"
+    en: "Could you call me a taxi?"
+  - pt: "Queria cancelar a minha reserva."
+    en: "I'd like to cancel my booking."
+  - pt: "Queria alugar um carro por uma semana."
+    en: "I'd like to rent a car for a week."
+  - pt: "Quanto tempo demora de Lisboa ao Porto?"
+    en: "How long does it take from Lisbon to Porto?"
+  - pt: "Um bilhete para Coimbra, no comboio das dez."
+    en: "A ticket to Coimbra, on the ten o'clock train."
+  - pt: "Queria saber o horário dos autocarros."
+    en: "I'd like to know the bus times."
+  - pt: "Onde posso apanhar o barco para Cacilhas?"
+    en: "Where can I catch the boat to Cacilhas?"
+    note: "Cacilhas is across the river from Lisbon."
+  - pt: "Há voos diretos para a Madeira?"
+    en: "Are there direct flights to Madeira?"
+  - pt: "Vale a pena visitar Sintra?"
+    en: "Is Sintra worth visiting?"
+  - pt: "O que recomenda ver no Porto?"
+    en: "What do you recommend seeing in Porto?"
+  - pt: "Vamos passar uma semana no Algarve."
+    en: "We're spending a week in the Algarve."
+  - pt: "Nunca fui aos Açores."
+    en: "I've never been to the Azores."
+  - pt: "A Madeira é linda na primavera."
+    en: "Madeira is beautiful in spring."
+  - pt: "É preciso reservar com antecedência?"
+    en: "Do you need to book in advance?"
+  - pt: "Fica perto da praia?"
+    en: "Is it near the beach?"
+  - pt: "É a primeira vez que venho ao Porto."
+    en: "It's my first time in Porto."
+  - pt: "Precisamos de uma cama extra."
+    en: "We need an extra bed."
+  - pt: "Pode dar-me um mapa da cidade?"
+    en: "Could you give me a city map?"
+  - pt: "Onde fica o posto de turismo?"
+    en: "Where's the tourist office?"
+  - pt: "Fizemos uma viagem pelo Alentejo."
+    en: "We did a trip around the Alentejo."
+  - pt: "Há estacionamento no hotel?"
+    en: "Is there parking at the hotel?"
+dialogue:
+  title: "A hotel in Porto"
+  lines:
+    - { who: "Rececionista", pt: "Boa tarde. Em que posso ajudar?", en: "Good afternoon. How can I help?" }
+    - { who: "Lucas", pt: "Boa tarde. Queria reservar um quarto duplo.", en: "Good afternoon. I'd like to book a double room." }
+    - { who: "Rececionista", pt: "Para quantas noites?", en: "For how many nights?" }
+    - { who: "Lucas", pt: "Para duas noites, sexta e sábado.", en: "For two nights, Friday and Saturday." }
+    - { who: "Rececionista", pt: "Temos um quarto com vista para o rio. São noventa euros por noite.", en: "We have a room with a river view. It's ninety euros a night." }
+    - { who: "Lucas", pt: "O pequeno-almoço está incluído?", en: "Is breakfast included?" }
+    - { who: "Rececionista", pt: "Está, sim. Das sete às dez.", en: "Yes, it is. From seven to ten." }
+    - { who: "Lucas", pt: "Ótimo. E a que horas é o check-out?", en: "Great. And what time is check-out?" }
+    - { who: "Rececionista", pt: "Até ao meio-dia.", en: "By noon." }
+    - { who: "Lucas", pt: "Perfeito. Fico com ele.", en: "Perfect. I'll take it." }
+listening:
+  - pt: "Queria reservar um quarto duplo para quatro noites."
+    question: "How many nights does she want?"
+    options: ["Two", "Four", "Fourteen"]
+    answer: 1
+  - pt: "O pequeno-almoço não está incluído; custa dez euros."
+    question: "What about breakfast?"
+    options: ["It's free", "There is no breakfast", "It costs €10 extra"]
+    answer: 2
+  - pt: "O comboio para o Porto sai às oito e um quarto."
+    question: "When does the train to Porto leave?"
+    options: ["8:15", "8:45", "7:15"]
+    answer: 0
+  - pt: "Nunca fui à Madeira, mas já fui duas vezes aos Açores."
+    question: "Where has she never been?"
+    options: ["The Azores", "Madeira", "The Algarve"]
+    answer: 1
+  - pt: "Desculpe, o ar condicionado do quarto não funciona."
+    question: "What is the problem?"
+    options: ["The air conditioning", "The shower", "The wi-fi"]
+    answer: 0
+speaking:
+  tutor_role: "a receptionist at a small hotel in Porto"
+  task: "Book a room: say what kind of room and for how many nights, and ask about breakfast and check-out."
+  checklist:
+    - "Uses Queria reservar…"
+    - "Says the room type and number of nights"
+    - "Asks if breakfast is included"
+    - "Asks one practical question (check-out, wi-fi, or price)"

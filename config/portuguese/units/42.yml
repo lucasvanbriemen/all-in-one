@@ -1,0 +1,136 @@
+number: 42
+title: "Festivals and customs"
+goal: "Talk about holidays, festivals and what people usually do."
+intro: "Portugal has big festivals: Christmas, the June Santos Populares, Carnival. You'll learn to say what people usually do and to ask about traditions. You can also compare them with the Netherlands."
+sound:
+  title: "The ei sound"
+  explain: "In Lisbon, ei sounds close to the Dutch 'ij' in 'mijn'. In the north it sounds more like English 'ay' in 'day'. Both are fine. Just don't say a plain 'e'."
+  examples:
+    - { pt: "feira", en: "fair, market" }
+    - { pt: "janeiro", en: "January" }
+    - { pt: "primeiro", en: "first" }
+    - { pt: "queijo", en: "cheese" }
+    - { pt: "beijinhos", en: "kisses (goodbye)" }
+grammar:
+  title: "Costumar + verb (usually do)"
+  explain: "Costumar + the basic verb means 'usually do': Costumo ir = I usually go. It's the most natural way to talk about habits and traditions. For impersonal customs, use se: Come-se bacalhau, comem-se sardinhas."
+  examples:
+    - { pt: "Costumo ir a casa dos meus pais.", en: "I usually go to my parents' house." }
+    - { pt: "O que costumas fazer no Natal?", en: "What do you usually do at Christmas?" }
+    - { pt: "Costumamos jantar tarde.", en: "We usually have dinner late." }
+    - { pt: "Nos arraiais comem-se sardinhas.", en: "At the street parties people eat sardines." }
+phrases:
+  - pt: "O que costumas fazer no Natal?"
+    en: "What do you usually do at Christmas?"
+  - pt: "Feliz Natal!"
+    en: "Merry Christmas!"
+  - pt: "Costumo ir a casa dos meus pais."
+    en: "I usually go to my parents' house."
+  - pt: "Boas festas!"
+    en: "Happy holidays!"
+  - pt: "Amanhã é feriado."
+    en: "Tomorrow is a public holiday."
+  - pt: "Bom Ano!"
+    en: "Happy New Year!"
+    note: "Also: Feliz Ano Novo!"
+  - pt: "Costumamos comer bacalhau na consoada."
+    en: "We usually eat salt cod on Christmas Eve."
+    note: "Consoada = the big family dinner on Christmas Eve."
+  - pt: "Vamos aos Santos Populares?"
+    en: "Shall we go to the Santos Populares?"
+    note: "June street festivals with sardines, music and dancing."
+  - pt: "Nos arraiais comem-se sardinhas."
+    en: "At the street parties people eat sardines."
+  - pt: "Não costumo fazer nada de especial."
+    en: "I don't usually do anything special."
+  - pt: "Adoro o cheiro a sardinha assada."
+    en: "I love the smell of grilled sardines."
+  - pt: "O Santo António é em junho."
+    en: "Saint Anthony's festival is in June."
+    note: "Lisbon's big party night is 12 June."
+  - pt: "No Porto festeja-se o São João."
+    en: "In Porto they celebrate São João."
+  - pt: "Vais mascarar-te no Carnaval?"
+    en: "Are you dressing up for Carnival?"
+  - pt: "De que te vais mascarar?"
+    en: "What are you going to dress up as?"
+  - pt: "É uma tradição muito antiga."
+    en: "It's a very old tradition."
+  - pt: "Abrimos as prendas à meia-noite."
+    en: "We open the presents at midnight."
+  - pt: "Costuma haver muita gente."
+    en: "There are usually lots of people."
+  - pt: "Quem encontra a fava paga o próximo bolo-rei."
+    en: "Whoever finds the bean buys the next king cake."
+    note: "Bolo-rei = the round Christmas 'king cake'."
+  - pt: "Na passagem de ano comem-se doze passas."
+    en: "On New Year's Eve people eat twelve raisins."
+  - pt: "Na Páscoa costumamos comer folar."
+    en: "At Easter we usually eat folar."
+    note: "Folar = Easter bread, sometimes with egg or meat."
+  - pt: "Segunda-feira vou fazer ponte."
+    en: "I'm taking Monday off for a long weekend."
+    note: "Fazer ponte = take the day between a holiday and the weekend."
+  - pt: "As ruas estão todas enfeitadas."
+    en: "The streets are all decorated."
+  - pt: "Comprei um manjerico."
+    en: "I bought a little basil pot."
+    note: "Manjerico = small basil pot, a typical June gift."
+  - pt: "Há fogo de artifício à meia-noite."
+    en: "There are fireworks at midnight."
+  - pt: "Passamos o Natal em família."
+    en: "We spend Christmas with the family."
+  - pt: "O que se come no Natal na Holanda?"
+    en: "What do people eat at Christmas in the Netherlands?"
+  - pt: "Na Holanda festejamos o São Nicolau."
+    en: "In the Netherlands we celebrate Sinterklaas."
+  - pt: "No Carnaval há desfiles em Torres Vedras."
+    en: "At Carnival there are parades in Torres Vedras."
+  - pt: "Costumava ir à missa do galo."
+    en: "I used to go to Midnight Mass."
+  - pt: "Este ano vamos passar o Ano Novo na Madeira."
+    en: "This year we're spending New Year in Madeira."
+  - pt: "O 25 de Abril é feriado nacional."
+    en: "The 25th of April is a national holiday."
+    note: "It celebrates the 1974 Carnation Revolution."
+dialogue:
+  title: "Santos Populares"
+  lines:
+    - { who: "Rita", pt: "Lucas, vens aos Santos Populares no sábado?", en: "Lucas, are you coming to the Santos Populares on Saturday?" }
+    - { who: "Lucas", pt: "O que é que se costuma fazer?", en: "What do people usually do?" }
+    - { who: "Rita", pt: "Costuma haver música na rua, e nos arraiais comem-se sardinhas.", en: "There's usually music in the street, and people eat sardines at the parties." }
+    - { who: "Lucas", pt: "Adoro sardinhas! E o que se bebe?", en: "I love sardines! And what do people drink?" }
+    - { who: "Rita", pt: "Sangria ou cerveja. E compra-se um manjerico.", en: "Sangria or beer. And you buy a basil pot." }
+    - { who: "Lucas", pt: "Um manjerico? O que é isso?", en: "A manjerico? What's that?" }
+    - { who: "Rita", pt: "É um vaso pequeno de manjericão. É uma tradição muito antiga.", en: "It's a small pot of basil. It's a very old tradition." }
+    - { who: "Lucas", pt: "Que giro! Na Holanda não temos nada assim.", en: "How lovely! We have nothing like that in the Netherlands." }
+    - { who: "Rita", pt: "Então combinado. Encontramo-nos às nove em Alfama!", en: "Deal, then. Let's meet at nine in Alfama!" }
+listening:
+  - pt: "No Natal costumamos jantar em casa da minha avó."
+    question: "Where does the speaker usually have Christmas dinner?"
+    options: ["At a restaurant", "At their parents' house", "At their grandmother's house"]
+    answer: 2
+  - pt: "Quinta-feira é feriado, por isso vou fazer ponte na sexta."
+    question: "What will the speaker do?"
+    options: ["Take Friday off too", "Work on the holiday", "Go away for a week"]
+    answer: 0
+  - pt: "Nos Santos Populares as ruas estão cheias de gente e cheira a sardinha."
+    question: "What are the streets like?"
+    options: ["Quiet and empty", "Crowded and smelling of sardines", "Rainy and cold"]
+    answer: 1
+  - pt: "Não costumo ir ao Carnaval, mas este ano vou a Torres Vedras."
+    question: "What's different this year?"
+    options: ["They're going to Carnival", "They're staying at home", "They're working"]
+    answer: 0
+  - pt: "À meia-noite comemos doze passas e pedimos desejos."
+    question: "What happens at midnight?"
+    options: ["They open presents", "They go to Mass", "They eat raisins and make wishes"]
+    answer: 2
+speaking:
+  tutor_role: "a Portuguese friend curious about holidays and traditions"
+  task: "Describe what you usually do at Christmas and New Year in the Netherlands, ask about a Portuguese festival, and react to the answer."
+  checklist:
+    - "Uses costumo or costumamos + verb at least twice"
+    - "Names a festival or holiday"
+    - "Asks a question about a Portuguese tradition"
+    - "Reacts (Que giro! / A sério?)"

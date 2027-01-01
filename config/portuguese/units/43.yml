@@ -1,0 +1,127 @@
+number: 43
+title: "News and reports"
+goal: "Understand simple news and pass on what someone said."
+intro: "Strikes, traffic, weather warnings: news affects your day in Portugal. You'll learn to talk about the news and report what people said. You'll use disse que… a lot."
+sound:
+  title: "Two kinds of r"
+  explain: "At the start of a word, or written rr, r is a throaty sound at the back, like a soft Dutch 'g' or French 'r'. Between vowels, one r is a quick tap of the tongue. So caro (expensive) and carro (car) sound different."
+  examples:
+    - { pt: "rua", en: "street" }
+    - { pt: "rádio", en: "radio" }
+    - { pt: "carro", en: "car" }
+    - { pt: "caro", en: "expensive" }
+    - { pt: "agora", en: "now" }
+    - { pt: "greve", en: "strike" }
+grammar:
+  title: "Disse que… (reported speech)"
+  explain: "To report what someone said, use disse que + the sentence. The verb moves one step back: vou → ia, está → estava, vem → vinha, pode → podia. For questions, use perguntou se…"
+  examples:
+    - { pt: "Disse que ia chegar tarde.", en: "He said he'd be late. (He said: Vou chegar tarde.)" }
+    - { pt: "Disse que estava cansada.", en: "She said she was tired. (She said: Estou cansada.)" }
+    - { pt: "Disse que não podia vir.", en: "She said she couldn't come. (She said: Não posso vir.)" }
+    - { pt: "Perguntou se eu queria ir.", en: "He asked if I wanted to go." }
+phrases:
+  - pt: "Viste as notícias?"
+    en: "Did you see the news?"
+  - pt: "O que é que aconteceu?"
+    en: "What happened?"
+  - pt: "Disse que ia chegar tarde."
+    en: "She said she'd be late."
+  - pt: "Ouvi dizer que vai haver greve."
+    en: "I heard there's going to be a strike."
+  - pt: "Amanhã há greve dos comboios."
+    en: "There's a train strike tomorrow."
+  - pt: "Não acredito!"
+    en: "I can't believe it!"
+  - pt: "Houve um acidente na autoestrada."
+    en: "There was an accident on the motorway."
+  - pt: "Segundo as notícias, vai chover."
+    en: "According to the news, it's going to rain."
+  - pt: "Ela disse que estava cansada."
+    en: "She said she was tired."
+  - pt: "Perguntou se eu queria ir."
+    en: "He asked if I wanted to go."
+  - pt: "O João disse que vinha mais tarde."
+    en: "João said he'd come later."
+  - pt: "Disse-me que não podia vir."
+    en: "She told me she couldn't come."
+  - pt: "Que alívio!"
+    en: "What a relief!"
+  - pt: "Dizem que a gasolina vai subir."
+    en: "They say petrol prices are going up."
+  - pt: "Li no jornal que as rendas subiram."
+    en: "I read in the paper that rents went up."
+  - pt: "A ponte está fechada por causa do vento."
+    en: "The bridge is closed because of the wind."
+  - pt: "O metro está a funcionar normalmente."
+    en: "The metro is running normally."
+  - pt: "Ninguém se magoou."
+    en: "Nobody got hurt."
+  - pt: "Que horror!"
+    en: "How awful!"
+  - pt: "Há muito trânsito na ponte."
+    en: "There's heavy traffic on the bridge."
+  - pt: "Há aviso amarelo por causa da chuva."
+    en: "There's a yellow warning because of the rain."
+  - pt: "Que boa notícia!"
+    en: "What good news!"
+  - pt: "Ela pediu-me para ligar mais tarde."
+    en: "She asked me to call later."
+  - pt: "Perguntou-me onde eu morava."
+    en: "He asked me where I lived."
+  - pt: "O primeiro-ministro disse que ia baixar os impostos."
+    en: "The prime minister said he'd cut taxes."
+  - pt: "A minha mãe diz que está tudo bem."
+    en: "My mum says everything's fine."
+  - pt: "Não sabia!"
+    en: "I didn't know!"
+  - pt: "Onde é que leste isso?"
+    en: "Where did you read that?"
+  - pt: "Vi isso na televisão."
+    en: "I saw that on TV."
+  - pt: "O médico disse que não era nada grave."
+    en: "The doctor said it was nothing serious."
+  - pt: "Os bombeiros já apagaram o incêndio."
+    en: "The firefighters have put the fire out."
+  - pt: "Perguntei-lhe se estava tudo bem."
+    en: "I asked her if everything was OK."
+dialogue:
+  title: "Morning news at work"
+  lines:
+    - { who: "Miguel", pt: "Bom dia, Lucas. Viste as notícias?", en: "Morning, Lucas. Did you see the news?" }
+    - { who: "Lucas", pt: "Não. O que é que aconteceu?", en: "No. What happened?" }
+    - { who: "Miguel", pt: "Amanhã há greve dos comboios. Disseram que ia durar o dia todo.", en: "There's a train strike tomorrow. They said it would last all day." }
+    - { who: "Lucas", pt: "Não acredito! Como é que vou para o escritório?", en: "I can't believe it! How do I get to the office?" }
+    - { who: "Miguel", pt: "Segundo a rádio, o metro está a funcionar normalmente.", en: "According to the radio, the metro is running normally." }
+    - { who: "Lucas", pt: "Ainda bem. E a Ana? Vem à reunião?", en: "Thank goodness. And Ana? Is she coming to the meeting?" }
+    - { who: "Miguel", pt: "Disse-me que não podia vir. Está doente.", en: "She told me she couldn't come. She's ill." }
+    - { who: "Lucas", pt: "Que pena. Então eu digo ao chefe que ela não vem.", en: "What a shame. Then I'll tell the boss she isn't coming." }
+listening:
+  - pt: "A Rita disse que ia chegar às dez, mas ainda não chegou."
+    question: "What did Rita say?"
+    options: ["She'd arrive at ten", "She couldn't come", "She'd arrive at two"]
+    answer: 0
+  - pt: "Segundo as notícias, amanhã vai haver greve dos autocarros."
+    question: "What's happening tomorrow?"
+    options: ["A train strike", "A bus strike", "A metro strike"]
+    answer: 1
+  - pt: "Houve um acidente na ponte, mas ninguém se magoou."
+    question: "What happened?"
+    options: ["An accident with injuries", "A fire on the bridge", "An accident where nobody was hurt"]
+    answer: 2
+  - pt: "O Tiago perguntou se eu queria jantar com ele no sábado."
+    question: "What did Tiago ask?"
+    options: ["Where the speaker lives", "If the speaker wanted dinner on Saturday", "If the speaker could work on Saturday"]
+    answer: 1
+  - pt: "O médico disse que não era nada grave, só uma constipação."
+    question: "What did the doctor say?"
+    options: ["It's the flu", "It's serious", "It's just a cold"]
+    answer: 2
+speaking:
+  tutor_role: "a colleague chatting about the morning news over coffee"
+  task: "Tell your colleague two pieces of news you heard, pass on what someone told you, and react to their news."
+  checklist:
+    - "Uses disse que… with a changed verb (ia, estava, vinha, podia)"
+    - "Uses Ouvi dizer que… or Segundo…"
+    - "Reacts to news (Não acredito! / Ainda bem. / Que horror!)"
+    - "Asks O que é que aconteceu?"

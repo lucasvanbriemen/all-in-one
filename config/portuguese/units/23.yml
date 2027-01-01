@@ -1,0 +1,127 @@
+number: 23
+title: "Describing people"
+goal: "Describe what someone looks like and what they're like, and compare people."
+intro: "In this unit you learn to describe people: looks, character, age. You also learn to compare, so you can say who is taller, older or nicer."
+sound:
+  title: "The almost silent e"
+  explain: "An unstressed e is often almost not heard in Portugal. 'Pequeno' sounds like 'p'keno'. At the end of a word, e is very short or gone: 'verde' sounds like 'verd'."
+  examples:
+    - { pt: "pequeno", en: "small" }
+    - { pt: "telefone", en: "telephone" }
+    - { pt: "verde", en: "green" }
+    - { pt: "alegre", en: "cheerful" }
+    - { pt: "elegante", en: "elegant" }
+grammar:
+  title: "Comparing: mais… do que, tão… como"
+  explain: "More … than: mais + adjective + do que. As … as: tão + adjective + como. Some words are special: bom becomes melhor (better), mau becomes pior (worse), grande becomes maior (bigger)."
+  examples:
+    - { pt: "O meu irmão é mais alto do que eu.", en: "My brother is taller than me." }
+    - { pt: "Ela é tão simpática como a mãe.", en: "She's as nice as her mother." }
+    - { pt: "Este café é melhor do que aquele.", en: "This café is better than that one." }
+    - { pt: "A casa dela é maior do que a minha.", en: "Her house is bigger than mine." }
+phrases:
+  - pt: "Como é ele?"
+    en: "What's he like?"
+  - pt: "É muito simpático."
+    en: "He's very nice."
+  - pt: "Ela é alta e morena."
+    en: "She's tall and dark-haired."
+  - pt: "O meu irmão é mais alto do que eu."
+    en: "My brother is taller than me."
+  - pt: "Tem olhos azuis."
+    en: "He has blue eyes."
+  - pt: "Usa óculos."
+    en: "She wears glasses."
+  - pt: "Quantos anos tem?"
+    en: "How old is he?"
+  - pt: "Tem uns trinta anos."
+    en: "She's about thirty."
+  - pt: "É mais novo do que eu."
+    en: "He's younger than me."
+  - pt: "Tem o cabelo comprido e louro."
+    en: "She has long blond hair."
+  - pt: "É um bocado tímido."
+    en: "He's a bit shy."
+  - pt: "Quem é mais velho?"
+    en: "Who is older?"
+  - pt: "Ela é tão simpática como a mãe."
+    en: "She's as nice as her mother."
+  - pt: "Tem barba."
+    en: "He has a beard."
+  - pt: "É aquela rapariga ali."
+    en: "It's that girl over there."
+  - pt: "É o rapaz de camisola azul."
+    en: "It's the boy in the blue jumper."
+  - pt: "Ela é muito engraçada."
+    en: "She's very funny."
+  - pt: "Este café é melhor do que aquele."
+    en: "This café is better than that one."
+  - pt: "És igual à tua mãe."
+    en: "You look just like your mother."
+  - pt: "Sou mais baixo do que o meu pai."
+    en: "I'm shorter than my dad."
+  - pt: "Tem o cabelo curto."
+    en: "He has short hair."
+  - pt: "É uma pessoa muito calma."
+    en: "She's a very calm person."
+  - pt: "Como é a tua namorada?"
+    en: "What's your girlfriend like?"
+  - pt: "É giro, não é?"
+    en: "He's good-looking, isn't he?"
+    note: "Giro/gira = cute, good-looking; also used for nice things."
+  - pt: "Não é muito paciente."
+    en: "He's not very patient."
+  - pt: "A casa dela é maior do que a minha."
+    en: "Her house is bigger than mine."
+  - pt: "Ela é magra e muito elegante."
+    en: "She's slim and very elegant."
+  - pt: "Hoje está pior."
+    en: "Today it's worse."
+  - pt: "É o mais alto da turma."
+    en: "He's the tallest in the class."
+  - pt: "É muito trabalhador."
+    en: "He's very hard-working."
+  - pt: "Dá-se bem com toda a gente."
+    en: "He gets on well with everyone."
+  - pt: "Parece cansado."
+    en: "He looks tired."
+dialogue:
+  title: "Who's who at the party"
+  lines:
+    - { who: "Inês", pt: "Conheces o meu irmão?", en: "Do you know my brother?" }
+    - { who: "Lucas", pt: "Não. Como é ele?", en: "No. What's he like?" }
+    - { who: "Inês", pt: "É alto, tem barba e usa óculos. É o rapaz de camisola azul.", en: "He's tall, has a beard and wears glasses. The boy in the blue jumper." }
+    - { who: "Lucas", pt: "Ah, ali! É mais velho do que tu?", en: "Ah, there! Is he older than you?" }
+    - { who: "Inês", pt: "Não, é mais novo. Tem vinte e cinco anos.", en: "No, he's younger. He's twenty-five." }
+    - { who: "Lucas", pt: "E é tão simpático como tu?", en: "And is he as nice as you?" }
+    - { who: "Inês", pt: "É um bocado tímido, mas é muito engraçado.", en: "He's a bit shy, but he's very funny." }
+    - { who: "Lucas", pt: "Então vamos falar com ele!", en: "Then let's go and talk to him!" }
+listening:
+  - pt: "A minha irmã é mais alta do que eu e tem o cabelo comprido."
+    question: "What is true about the sister?"
+    options: ["She is shorter and has short hair", "She is taller and has long hair", "She wears glasses"]
+    answer: 1
+  - pt: "O professor novo tem uns quarenta anos e usa óculos."
+    question: "What does the new teacher look like?"
+    options: ["About forty, with glasses", "About thirty, with a beard", "Young, with blond hair"]
+    answer: 0
+  - pt: "O Miguel é simpático, mas é um bocado tímido."
+    question: "What is Miguel like?"
+    options: ["Rude and loud", "Funny and lazy", "Nice but a bit shy"]
+    answer: 2
+  - pt: "Este restaurante é melhor do que o outro, e é mais barato."
+    question: "What does the speaker say about this restaurant?"
+    options: ["It's worse and more expensive", "It's better and cheaper", "It's as good as the other one"]
+    answer: 1
+  - pt: "A Rita é a rapariga de casaco vermelho, ao lado da porta."
+    question: "Which one is Rita?"
+    options: ["The girl in the red jacket", "The girl in the blue jumper", "The woman by the window"]
+    answer: 0
+speaking:
+  tutor_role: "a Portuguese friend who is looking for someone you know at a busy party"
+  task: "Describe a friend or family member so your friend can find them: looks, age and character. Compare them with yourself."
+  checklist:
+    - "Describes looks (hair, eyes, height or glasses)"
+    - "Describes character with an adjective like simpático or tímido"
+    - "Makes a comparison with mais… do que or tão… como"
+    - "Says roughly how old the person is"

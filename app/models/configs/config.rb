@@ -6,7 +6,8 @@ module Config
     money: MoneyConfig::GROUPS,
     messages: MessagesConfig::GROUPS,
     lights: LightsConfig::GROUPS,
-    ai: AiConfig::GROUPS
+    ai: AiConfig::GROUPS,
+    portuguese: PortugueseConfig::GROUPS
   }.freeze
 
   ALLOWED_PLATFORMS = {
@@ -16,6 +17,7 @@ module Config
     money: MoneyConfig::ALLOWED_PLATFORMS,
     messages: MessagesConfig::ALLOWED_PLATFORMS,
     lights: LightsConfig::ALLOWED_PLATFORMS,
-    ai: AiConfig::ALLOWED_PLATFORMS
+    ai: AiConfig::ALLOWED_PLATFORMS,
+    portuguese: PortugueseConfig::ALLOWED_PLATFORMS
   }.freeze
 end

@@ -1,0 +1,127 @@
+number: 15
+title: "Transport"
+goal: "Buy a ticket and get around by bus, train, metro and tram."
+intro: "You'll buy tickets and ask about times and platforms. You'll also say how you travel. Lisbon has trams, metro and trains. Porto has a metro too."
+sound:
+  title: "Two kinds of r"
+  explain: "One r between vowels is a quick tap, like Dutch 'r' in 'rood' said fast. Rr, and r at the start of a word, is deep in the throat, a bit like Dutch 'g'. Caro (expensive) and carro (car) sound different."
+  examples:
+    - { pt: "caro", en: "expensive" }
+    - { pt: "carro", en: "car" }
+    - { pt: "rua", en: "street" }
+    - { pt: "Rossio", en: "Rossio (Lisbon square)" }
+    - { pt: "para", en: "for, to" }
+    - { pt: "elétrico", en: "tram" }
+grammar:
+  title: "Ir and vir"
+  explain: "Ir (to go): vou, vais, vai, vamos, vão. Vir (to come): venho, vens, vem, vimos, vêm. Travel by: de + transport. Vou de comboio. But on foot: a pé."
+  examples:
+    - { pt: "Vou de metro.", en: "I go by metro." }
+    - { pt: "Como vens para o trabalho?", en: "How do you get to work?" }
+    - { pt: "Eles vêm de carro.", en: "They're coming by car." }
+    - { pt: "Vou a pé.", en: "I walk." }
+phrases:
+  - pt: "Um bilhete para o Porto, se faz favor."
+    en: "A ticket to Porto, please."
+  - pt: "Ida e volta, por favor."
+    en: "Return, please."
+  - pt: "Só de ida."
+    en: "One way only."
+  - pt: "A que horas parte o comboio?"
+    en: "What time does the train leave?"
+  - pt: "De que linha parte?"
+    en: "Which platform does it leave from?"
+  - pt: "Este autocarro vai para o centro?"
+    en: "Does this bus go to the centre?"
+  - pt: "Vou de metro."
+    en: "I go by metro."
+  - pt: "Como vens para o trabalho?"
+    en: "How do you get to work?"
+  - pt: "Vou a pé."
+    en: "I walk."
+  - pt: "Onde compro o bilhete?"
+    en: "Where do I buy the ticket?"
+  - pt: "Quanto é o bilhete?"
+    en: "How much is the ticket?"
+  - pt: "O comboio está atrasado."
+    en: "The train is late."
+  - pt: "Quanto tempo demora?"
+    en: "How long does it take?"
+  - pt: "Demora uma hora de comboio."
+    en: "It's an hour by train."
+  - pt: "É preciso mudar?"
+    en: "Do I need to change?"
+  - pt: "Em que estação saio?"
+    en: "Which station do I get off at?"
+  - pt: "O próximo comboio é às dez."
+    en: "The next train is at ten."
+  - pt: "Onde apanho o elétrico 28?"
+    en: "Where do I catch tram 28?"
+  - pt: "Próxima paragem: Rossio."
+    en: "Next stop: Rossio."
+  - pt: "Este lugar está livre?"
+    en: "Is this seat free?"
+  - pt: "Vai sair na próxima?"
+    en: "Are you getting off at the next stop?"
+  - pt: "Preciso de carregar o cartão."
+    en: "I need to top up my card."
+  - pt: "Venho de comboio."
+    en: "I'm coming by train."
+  - pt: "Vamos de táxi?"
+    en: "Shall we take a taxi?"
+  - pt: "Leve-me a esta morada, por favor."
+    en: "Take me to this address, please."
+  - pt: "O aeroporto fica longe?"
+    en: "Is the airport far?"
+  - pt: "Eles vêm de carro."
+    en: "They're coming by car."
+  - pt: "O metro fecha à uma."
+    en: "The metro closes at one."
+  - pt: "Vou de bicicleta."
+    en: "I go by bike."
+  - pt: "Vens comigo?"
+    en: "Are you coming with me?"
+  - pt: "Vimos de Amesterdão."
+    en: "We come from Amsterdam."
+  - pt: "Vão de autocarro ou de comboio?"
+    en: "Are you going by bus or by train?"
+dialogue:
+  title: "At Santa Apolónia station"
+  lines:
+    - { who: "Lucas", pt: "Bom dia. Um bilhete para o Porto, se faz favor.", en: "Good morning. A ticket to Porto, please." }
+    - { who: "Funcionária", pt: "Só de ida ou ida e volta?", en: "One way or return?" }
+    - { who: "Lucas", pt: "Ida e volta, por favor. Quanto é?", en: "Return, please. How much is it?" }
+    - { who: "Funcionária", pt: "São cinquenta euros.", en: "That's fifty euros." }
+    - { who: "Lucas", pt: "A que horas parte o próximo comboio?", en: "What time does the next train leave?" }
+    - { who: "Funcionária", pt: "Às dez e meia, da linha três.", en: "At half past ten, from platform three." }
+    - { who: "Lucas", pt: "E quanto tempo demora?", en: "And how long does it take?" }
+    - { who: "Funcionária", pt: "Cerca de três horas. Boa viagem!", en: "About three hours. Have a good trip!" }
+listening:
+  - pt: "Um bilhete de ida e volta para Coimbra, se faz favor."
+    question: "What ticket does the speaker want?"
+    options: ["One way to Coimbra", "Return to Porto", "Return to Coimbra"]
+    answer: 2
+  - pt: "O comboio para Faro parte às nove, da linha dois."
+    question: "Which platform does the train leave from?"
+    options: ["Platform two", "Platform nine", "Platform ten"]
+    answer: 0
+  - pt: "Normalmente vou de metro, mas hoje vou a pé."
+    question: "How is the speaker travelling today?"
+    options: ["By metro", "On foot", "By bus"]
+    answer: 1
+  - pt: "Desculpe, o comboio está atrasado vinte minutos."
+    question: "What's the news?"
+    options: ["The train is cancelled", "The train leaves in twenty minutes", "The train is twenty minutes late"]
+    answer: 2
+  - pt: "Os meus pais vêm de carro e eu venho de comboio."
+    question: "How are the parents coming?"
+    options: ["By car", "By train", "By plane"]
+    answer: 0
+speaking:
+  tutor_role: "a ticket clerk at a Lisbon train station"
+  task: "Buy a train ticket to another city: choose one way or return, ask the price, the departure time and the platform."
+  checklist:
+    - "Asks for a ticket to a city (Um bilhete para…)"
+    - "Chooses só de ida or ida e volta"
+    - "Asks what time the train leaves"
+    - "Asks which platform (De que linha parte?)"

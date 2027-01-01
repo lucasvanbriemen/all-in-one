@@ -1,0 +1,128 @@
+number: 10
+title: "Meals"
+goal: "Talk about what you eat and drink at breakfast, lunch and dinner."
+intro: "You'll say what you eat and drink, and when. Meals matter a lot in Portugal. Lunch is often long, and soup comes first."
+sound:
+  title: "The almost silent final -e"
+  explain: "An unstressed e at the end of a word is very weak. Often you hear almost nothing. 'Leite' sounds like 'leit'. 'Come' sounds like 'com'."
+  examples:
+    - { pt: "leite", en: "milk" }
+    - { pt: "come", en: "he eats" }
+    - { pt: "bebe", en: "she drinks" }
+    - { pt: "fome", en: "hunger" }
+    - { pt: "sede", en: "thirst" }
+    - { pt: "noite", en: "night" }
+grammar:
+  title: "Present tense of -er and -ir verbs"
+  explain: "Comer (to eat): como, comes, come, comemos, comem. Abrir (to open): abro, abres, abre, abrimos, abrem. The endings are the same. Only 'we' is different: -emos or -imos."
+  examples:
+    - { pt: "Como pão ao pequeno-almoço.", en: "I eat bread for breakfast." }
+    - { pt: "Bebes café?", en: "Do you drink coffee?" }
+    - { pt: "Comemos às oito.", en: "We eat at eight." }
+    - { pt: "Quem abre o vinho?", en: "Who's opening the wine?" }
+phrases:
+  - pt: "Tenho fome."
+    en: "I'm hungry."
+  - pt: "O que comes ao pequeno-almoço?"
+    en: "What do you eat for breakfast?"
+  - pt: "Como pão com manteiga."
+    en: "I eat bread and butter."
+  - pt: "Bebo um café com leite."
+    en: "I drink a coffee with milk."
+  - pt: "A que horas almoças?"
+    en: "What time do you have lunch?"
+  - pt: "Almoço à uma."
+    en: "I have lunch at one."
+  - pt: "Jantamos às oito."
+    en: "We have dinner at eight."
+  - pt: "Tenho sede."
+    en: "I'm thirsty."
+  - pt: "Bebo um copo de leite ao pequeno-almoço."
+    en: "I drink a glass of milk at breakfast."
+  - pt: "Bom apetite!"
+    en: "Enjoy your meal!"
+  - pt: "Está muito bom!"
+    en: "It's very good!"
+  - pt: "Não como carne."
+    en: "I don't eat meat."
+  - pt: "Sou vegetariano."
+    en: "I'm vegetarian."
+  - pt: "O jantar está pronto!"
+    en: "Dinner's ready!"
+  - pt: "Bebes água ou vinho?"
+    en: "Do you drink water or wine?"
+  - pt: "Um copo de água, se faz favor."
+    en: "A glass of water, please."
+  - pt: "Passa-me o sal, por favor."
+    en: "Pass me the salt, please."
+  - pt: "Comes peixe?"
+    en: "Do you eat fish?"
+  - pt: "Mais um bocadinho?"
+    en: "A little more?"
+  - pt: "Já chega, obrigado."
+    en: "That's enough, thanks."
+  - pt: "Estou cheio."
+    en: "I'm full."
+  - pt: "Sabe muito bem!"
+    en: "It tastes really good!"
+  - pt: "Comemos em casa hoje?"
+    en: "Shall we eat at home today?"
+  - pt: "Como muita fruta."
+    en: "I eat a lot of fruit."
+  - pt: "Quem abre o vinho?"
+    en: "Who's opening the wine?"
+  - pt: "Às cinco, lanchamos."
+    en: "At five, we have a snack."
+    note: "O lanche = the afternoon snack, a real meal in Portugal."
+  - pt: "Os miúdos comem sopa."
+    en: "The kids eat soup."
+  - pt: "Em Portugal, come-se sopa todos os dias."
+    en: "In Portugal, people eat soup every day."
+  - pt: "Só bebo água."
+    en: "I only drink water."
+  - pt: "O pão é fresco?"
+    en: "Is the bread fresh?"
+  - pt: "Ao domingo, almoçamos com a família."
+    en: "On Sundays, we have lunch with the family."
+  - pt: "Não bebo leite."
+    en: "I don't drink milk."
+dialogue:
+  title: "Breakfast at Inês's place"
+  lines:
+    - { who: "Inês", pt: "Bom dia, Lucas! Tens fome?", en: "Morning, Lucas! Are you hungry?" }
+    - { who: "Lucas", pt: "Bom dia! Tenho, sim.", en: "Morning! Yes, I am." }
+    - { who: "Inês", pt: "O que comes ao pequeno-almoço?", en: "What do you eat for breakfast?" }
+    - { who: "Lucas", pt: "Normalmente, como pão com manteiga.", en: "Usually I eat bread and butter." }
+    - { who: "Inês", pt: "E bebes café ou sumo?", en: "And do you drink coffee or juice?" }
+    - { who: "Lucas", pt: "Bebo um café com leite, se faz favor.", en: "I'll have a coffee with milk, please." }
+    - { who: "Inês", pt: "Aqui está. Bom apetite!", en: "Here you go. Enjoy!" }
+    - { who: "Lucas", pt: "Obrigado. Está muito bom!", en: "Thanks. It's very good!" }
+listening:
+  - pt: "Ao pequeno-almoço, bebo um sumo de laranja e como fruta."
+    question: "What does the speaker have for breakfast?"
+    options: ["Coffee and bread", "Orange juice and fruit", "Milk and toast"]
+    answer: 1
+  - pt: "Almoçamos à uma e jantamos às oito."
+    question: "What time is dinner?"
+    options: ["At eight", "At one", "At nine"]
+    answer: 0
+  - pt: "Não como carne, mas como peixe."
+    question: "What does the speaker eat?"
+    options: ["Meat but not fish", "Neither meat nor fish", "Fish but not meat"]
+    answer: 2
+  - pt: "Tenho muita sede. Um copo de água, se faz favor."
+    question: "What does the speaker want?"
+    options: ["A glass of wine", "A glass of water", "Some soup"]
+    answer: 1
+  - pt: "Já chega, obrigado. Estou cheio."
+    question: "What does the speaker mean?"
+    options: ["He is full", "He wants more", "He is hungry"]
+    answer: 0
+speaking:
+  tutor_role: "Rita, a Portuguese friend who invites you for dinner"
+  task: "Tell Rita what you eat at breakfast and lunch, say what you don't eat, and react to the food."
+  checklist:
+    - "Says what he eats or drinks at breakfast (como…, bebo…)"
+    - "Says what time he has lunch or dinner"
+    - "Says one thing he doesn't eat or drink (não como…)"
+    - "Compliments the food (Está muito bom! / Sabe muito bem!)"

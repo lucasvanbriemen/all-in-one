@@ -3,7 +3,6 @@ import {ScrollView, StyleSheet} from 'react-native';
 import {useBottomInset} from '../useCompactLayout';
 
 import {ChannelListItem} from './ChannelListItem';
-import {HiddenOrnament} from '../seasonal/Grinch';
 import {useChannel} from '../cable';
 
 export function ChannelListing({type}) {
@@ -21,7 +20,6 @@ export function ChannelListing({type}) {
       {channels.map(channel => (
         <ChannelListItem key={channel.id} channel={channel} />
       ))}
-      <HiddenOrnament spot="messages" style={styles.ornament} />
     </ScrollView>
   );
 }
@@ -30,5 +28,4 @@ const createStyles = () => StyleSheet.create({
   channelListing: {
     flexGrow: 1,
   },
-  ornament: {alignSelf: 'flex-end', margin: 12},
 });

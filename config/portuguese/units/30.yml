@@ -1,0 +1,127 @@
+number: 30
+title: "Telling stories"
+goal: "Tell a short story about something that happened to you."
+intro: "A good story needs a background and an event. In this unit you learn to set the scene, say what suddenly happened, and how it ended. This is how people share news over coffee."
+sound:
+  title: "The nh sound"
+  explain: "Portuguese nh sounds like 'ny' in English 'canyon'. It is the same as Spanish ñ. Press the middle of your tongue against the roof of your mouth. Dutch has it in 'oranje' for many speakers."
+  examples:
+    - { pt: "sozinho", en: "alone" }
+    - { pt: "tinha", en: "I had" }
+    - { pt: "vizinho", en: "neighbour" }
+    - { pt: "caminho", en: "way, path" }
+    - { pt: "manhã", en: "morning" }
+grammar:
+  title: "Background vs event: estava a… quando…"
+  explain: "Use the imperfeito for the background: what was going on, the weather, the time. Use the perfeito for the event that happened. A very common pattern: estava a + infinitive, then quando + perfeito."
+  examples:
+    - { pt: "Estava a dormir quando o telemóvel tocou.", en: "I was sleeping when the phone rang." }
+    - { pt: "Chovia muito quando saí do trabalho.", en: "It was raining hard when I left work." }
+    - { pt: "Era tarde e estava escuro.", en: "It was late and it was dark." }
+    - { pt: "De repente, o comboio parou.", en: "Suddenly, the train stopped." }
+phrases:
+  - pt: "Adivinha o que aconteceu!"
+    en: "Guess what happened!"
+  - pt: "Sabes o que me aconteceu ontem?"
+    en: "Do you know what happened to me yesterday?"
+  - pt: "Conta lá!"
+    en: "Go on, tell me!"
+  - pt: "Estava a dormir quando o telemóvel tocou."
+    en: "I was sleeping when the phone rang."
+  - pt: "De repente, começou a chover."
+    en: "Suddenly, it started raining."
+  - pt: "Entretanto, o meu amigo chegou."
+    en: "Meanwhile, my friend arrived."
+  - pt: "Estava a caminho do trabalho."
+    en: "I was on my way to work."
+  - pt: "Era tarde e estava escuro."
+    en: "It was late and it was dark."
+  - pt: "Estava muito frio nesse dia."
+    en: "It was very cold that day."
+  - pt: "Perdi a carteira no comboio."
+    en: "I lost my wallet on the train."
+  - pt: "Não acreditei!"
+    en: "I couldn't believe it!"
+  - pt: "Fiquei muito nervoso."
+    en: "I got really nervous."
+  - pt: "Eu não sabia o que fazer."
+    en: "I didn't know what to do."
+  - pt: "Havia muita gente na rua."
+    en: "There were lots of people in the street."
+  - pt: "Primeiro, liguei à minha irmã."
+    en: "First, I called my sister."
+  - pt: "Depois, fui à esquadra."
+    en: "Then I went to the police station."
+    note: "Esquadra = police station in Portugal."
+  - pt: "No fim, correu tudo bem."
+    en: "In the end, everything went fine."
+  - pt: "Felizmente, ninguém se magoou."
+    en: "Luckily, nobody got hurt."
+  - pt: "Enquanto esperava, li um livro."
+    en: "While I was waiting, I read a book."
+  - pt: "Ia a sair de casa quando me lembrei."
+    en: "I was leaving home when I remembered."
+  - pt: "Estávamos a jantar quando a luz foi abaixo."
+    en: "We were having dinner when the power went out."
+  - pt: "Quando cheguei, já não estava lá ninguém."
+    en: "When I arrived, nobody was there anymore."
+  - pt: "Que susto!"
+    en: "What a fright!"
+  - pt: "A sério? E depois?"
+    en: "Really? And then?"
+  - pt: "O comboio estava atrasado."
+    en: "The train was late."
+  - pt: "Chovia muito quando saí do trabalho."
+    en: "It was raining hard when I left work."
+  - pt: "Estava sozinho em casa."
+    en: "I was home alone."
+  - pt: "O vizinho bateu à porta."
+    en: "The neighbour knocked on the door."
+  - pt: "Foi muito engraçado."
+    en: "It was really funny."
+  - pt: "Foi uma noite incrível."
+    en: "It was an amazing night."
+  - pt: "Era uma vez…"
+    en: "Once upon a time…"
+  - pt: "Nunca mais me esqueço disso."
+    en: "I'll never forget that."
+dialogue:
+  title: "A dark Saturday night"
+  lines:
+    - { who: "Tiago", pt: "Então, Lucas, como foi o fim de semana?", en: "So, Lucas, how was the weekend?" }
+    - { who: "Lucas", pt: "Sabes o que me aconteceu no sábado?", en: "Do you know what happened to me on Saturday?" }
+    - { who: "Tiago", pt: "Não. Conta lá!", en: "No. Go on, tell me!" }
+    - { who: "Lucas", pt: "Estava a jantar com a Inês quando a luz foi abaixo.", en: "I was having dinner with Inês when the power went out." }
+    - { who: "Tiago", pt: "A sério? E depois?", en: "Really? And then?" }
+    - { who: "Lucas", pt: "Estava tudo escuro e não sabíamos o que fazer.", en: "Everything was dark and we didn't know what to do." }
+    - { who: "Tiago", pt: "Que susto!", en: "What a fright!" }
+    - { who: "Lucas", pt: "Entretanto, o vizinho bateu à porta com velas. No fim, correu tudo bem.", en: "Meanwhile, the neighbour knocked with candles. In the end, all went fine." }
+listening:
+  - pt: "Estava a tomar banho quando o telemóvel tocou."
+    question: "What was he doing when the phone rang?"
+    options: ["Cooking", "Having a shower", "Sleeping"]
+    answer: 1
+  - pt: "De repente, começou a chover e fiquei todo molhado."
+    question: "What happened suddenly?"
+    options: ["It started raining", "The bus left", "The lights went out"]
+    answer: 0
+  - pt: "Perdi a carteira no elétrico, mas um senhor encontrou-a."
+    question: "Where did he lose his wallet?"
+    options: ["On the train", "In a café", "On the tram"]
+    answer: 2
+  - pt: "Era muito tarde e não havia autocarros."
+    question: "What was the problem?"
+    options: ["There were no buses", "It was raining", "The metro was full"]
+    answer: 0
+  - pt: "Quando cheguei à festa, já estavam todos a dançar."
+    question: "What were people doing when he arrived?"
+    options: ["Eating", "Leaving", "Dancing"]
+    answer: 2
+speaking:
+  tutor_role: "a Portuguese friend who loves a good story"
+  task: "Tell a short story about something that happened to you: set the scene, say what happened, and how it ended."
+  checklist:
+    - "Sets the scene in the imperfeito (Era…, Estava…)"
+    - "Uses estava a … quando …"
+    - "Uses de repente or entretanto"
+    - "Says how it ended (e.g. No fim, correu tudo bem)"

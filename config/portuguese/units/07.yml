@@ -1,0 +1,130 @@
+number: 7
+title: "Where I live"
+goal: "Say where you live and work, and ask others about it."
+intro: "You'll talk about where you live, where you work and which languages you speak. You'll learn your first regular verbs. With one pattern you can use hundreds of verbs."
+sound:
+  title: "Final o sounds like 'oe'"
+  explain: "An o at the end of a word is not 'o'. It sounds like a short Dutch 'oe'. So 'moro' sounds like 'MO-roe', and 'falo' like 'FA-loe'. The stressed o stays open."
+  examples:
+    - { pt: "moro", en: "I live" }
+    - { pt: "falo", en: "I speak" }
+    - { pt: "trabalho", en: "I work" }
+    - { pt: "centro", en: "centre" }
+    - { pt: "perto", en: "near" }
+grammar:
+  title: "Present tense of -ar verbs"
+  explain: "Take the -ar off the verb and add an ending. Falar: falo, falas, fala, falamos, falam. Morar and trabalhar work the same. To ask a question, just raise your voice at the end."
+  examples:
+    - { pt: "Moro em Lisboa.", en: "I live in Lisbon." }
+    - { pt: "Onde moras?", en: "Where do you live?" }
+    - { pt: "Ela trabalha no centro.", en: "She works in the centre." }
+    - { pt: "Falamos inglês.", en: "We speak English." }
+    - { pt: "Eles moram no Porto.", en: "They live in Porto." }
+phrases:
+  - pt: "Onde moras?"
+    en: "Where do you live?"
+  - pt: "Moro em Lisboa."
+    en: "I live in Lisbon."
+  - pt: "Trabalho em casa."
+    en: "I work from home."
+  - pt: "Onde trabalhas?"
+    en: "Where do you work?"
+  - pt: "Falo um pouco de português."
+    en: "I speak a little Portuguese."
+  - pt: "Que línguas falas?"
+    en: "Which languages do you speak?"
+  - pt: "Moro perto do centro."
+    en: "I live near the centre."
+  - pt: "Onde mora?"
+    en: "Where do you live? (polite)"
+  - pt: "Falo holandês e inglês."
+    en: "I speak Dutch and English."
+  - pt: "Trabalhas ou estudas?"
+    en: "Do you work or study?"
+  - pt: "Estudo português todos os dias."
+    en: "I study Portuguese every day."
+  - pt: "É longe?"
+    en: "Is it far?"
+  - pt: "Não, é perto."
+    en: "No, it's close."
+  - pt: "Moro sozinho."
+    en: "I live alone."
+  - pt: "Em que bairro moras?"
+    en: "Which neighbourhood do you live in?"
+  - pt: "Moro com amigos."
+    en: "I live with friends."
+  - pt: "Onde fica?"
+    en: "Where is it?"
+  - pt: "Fica perto do metro."
+    en: "It's near the metro."
+  - pt: "Moro num apartamento."
+    en: "I live in a flat."
+  - pt: "Tu falas muito bem!"
+    en: "You speak really well!"
+  - pt: "Nós moramos em Alfama."
+    en: "We live in Alfama."
+  - pt: "Eles trabalham juntos."
+    en: "They work together."
+  - pt: "Procuro um apartamento."
+    en: "I'm looking for a flat."
+  - pt: "Não moro aqui."
+    en: "I don't live here."
+  - pt: "O que estudas?"
+    en: "What do you study?"
+  - pt: "Qual é a tua morada?"
+    en: "What's your address?"
+    note: "Morada = address."
+  - pt: "Moro no terceiro andar."
+    en: "I live on the third floor."
+  - pt: "Fica ao lado do café."
+    en: "It's next to the café."
+  - pt: "Ele mora em frente."
+    en: "He lives opposite."
+  - pt: "Trabalho com computadores."
+    en: "I work with computers."
+  - pt: "Ando sempre a pé."
+    en: "I always walk."
+  - pt: "Falamos português?"
+    en: "Shall we speak Portuguese?"
+dialogue:
+  title: "Getting to know Ana"
+  lines:
+    - { who: "Ana", pt: "Lucas, onde moras?", en: "Lucas, where do you live?" }
+    - { who: "Lucas", pt: "Moro em Lisboa, perto do centro. E tu?", en: "I live in Lisbon, near the centre. And you?" }
+    - { who: "Ana", pt: "Moro em Alfama. Trabalhas ou estudas?", en: "I live in Alfama. Do you work or study?" }
+    - { who: "Lucas", pt: "Trabalho em casa, com computadores.", en: "I work from home, with computers." }
+    - { who: "Ana", pt: "E falas muito bem português!", en: "And you speak Portuguese really well!" }
+    - { who: "Lucas", pt: "Obrigado! Estudo português todos os dias.", en: "Thanks! I study Portuguese every day." }
+    - { who: "Ana", pt: "Moras sozinho?", en: "Do you live alone?" }
+    - { who: "Lucas", pt: "Sim, moro sozinho num apartamento.", en: "Yes, I live alone in a flat." }
+    - { who: "Ana", pt: "É longe daqui?", en: "Is it far from here?" }
+    - { who: "Lucas", pt: "Não, é perto. Fica ao lado do metro.", en: "No, it's close. It's next to the metro." }
+listening:
+  - pt: "Moro no Porto, mas trabalho em Lisboa."
+    question: "Where does the speaker work?"
+    options: ["Porto", "Lisbon", "At home"]
+    answer: 1
+  - pt: "Falo inglês e um pouco de português."
+    question: "Which languages does the speaker speak?"
+    options: ["English and some Portuguese", "Only Portuguese", "Dutch and English"]
+    answer: 0
+  - pt: "Moro sozinho num apartamento pequeno."
+    question: "How does the speaker live?"
+    options: ["With friends in a big flat", "Alone in a house", "Alone in a small flat"]
+    answer: 2
+  - pt: "Trabalho em casa, não trabalho num escritório."
+    question: "Where does the speaker work?"
+    options: ["In an office", "At home", "In a café"]
+    answer: 1
+  - pt: "A minha casa fica perto do metro."
+    question: "Where is the speaker's home?"
+    options: ["Near the metro", "Far from the centre", "Next to a café"]
+    answer: 0
+speaking:
+  tutor_role: "a Portuguese person you meet at a language exchange in Lisbon"
+  task: "Say where you live and work and which languages you speak, and ask the same questions back."
+  checklist:
+    - "Says 'Moro em…'"
+    - "Says where or how he works with 'Trabalho…'"
+    - "Asks 'Onde moras?' or 'Onde trabalhas?'"
+    - "Uses at least two different -ar verbs correctly"

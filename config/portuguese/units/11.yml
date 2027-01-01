@@ -1,0 +1,126 @@
+number: 11
+title: "Daily routine"
+goal: "Describe your day from getting up to going to bed."
+intro: "You'll talk about your normal day. You'll learn verbs like 'get up' and 'go to bed'. In Portuguese, a small word like 'me' goes after the verb."
+sound:
+  title: "Final s sounds like 'sj'"
+  explain: "At the end of a word, or before a consonant, s sounds like 'sj' in Dutch 'sjaal'. Before a vowel it sounds like z. 'Depois' sounds like 'depoisj'."
+  examples:
+    - { pt: "depois", en: "after, then" }
+    - { pt: "mais tarde", en: "later" }
+    - { pt: "às duas", en: "at two" }
+    - { pt: "todos os dias", en: "every day" }
+    - { pt: "às três", en: "at three" }
+grammar:
+  title: "Reflexive verbs: levanto-me / não me levanto"
+  explain: "Some verbs need 'me', 'te', 'se', 'nos'. In a normal sentence it goes after the verb with a dash: levanto-me. After 'não', 'nunca' or a question word it goes before: não me levanto. For 'we', drop the s: levantamo-nos."
+  examples:
+    - { pt: "Levanto-me às sete.", en: "I get up at seven." }
+    - { pt: "A que horas te deitas?", en: "What time do you go to bed?" }
+    - { pt: "Não me levanto cedo.", en: "I don't get up early." }
+    - { pt: "Sentamo-nos à mesa às oito.", en: "We sit down at the table at eight." }
+phrases:
+  - pt: "Levanto-me às sete."
+    en: "I get up at seven."
+  - pt: "A que horas te levantas?"
+    en: "What time do you get up?"
+  - pt: "Deito-me às onze."
+    en: "I go to bed at eleven."
+  - pt: "Não me levanto cedo."
+    en: "I don't get up early."
+  - pt: "Tomo um duche de manhã."
+    en: "I take a shower in the morning."
+  - pt: "Primeiro, tomo o pequeno-almoço."
+    en: "First, I have breakfast."
+  - pt: "Depois, saio de casa."
+    en: "Then I leave the house."
+  - pt: "Chego ao trabalho às nove."
+    en: "I get to work at nine."
+  - pt: "Trabalho das nove às cinco."
+    en: "I work from nine to five."
+  - pt: "Volto para casa às seis."
+    en: "I get home at six."
+  - pt: "A que horas te deitas?"
+    en: "What time do you go to bed?"
+  - pt: "Saio de casa às oito."
+    en: "I leave home at eight."
+  - pt: "Despacha-te!"
+    en: "Hurry up!"
+  - pt: "Visto-me depressa."
+    en: "I get dressed quickly."
+  - pt: "Lavo os dentes."
+    en: "I brush my teeth."
+  - pt: "Acordo sempre muito cedo."
+    en: "I always wake up very early."
+  - pt: "Sinto-me cansado."
+    en: "I feel tired."
+  - pt: "Tenho sono."
+    en: "I'm sleepy."
+  - pt: "Nunca me deito antes da meia-noite."
+    en: "I never go to bed before midnight."
+  - pt: "Preparo o jantar."
+    en: "I make dinner."
+  - pt: "Esqueço-me sempre das chaves."
+    en: "I always forget my keys."
+  - pt: "Não me lembro."
+    en: "I don't remember."
+  - pt: "Arranjo-me em dez minutos."
+    en: "I get ready in ten minutes."
+  - pt: "Demoro meia hora."
+    en: "It takes me half an hour."
+  - pt: "Faço a barba."
+    en: "I shave."
+  - pt: "Os miúdos deitam-se às nove."
+    en: "The kids go to bed at nine."
+  - pt: "Sentamo-nos à mesa às oito."
+    en: "We sit down at the table at eight."
+  - pt: "À noite, vejo televisão."
+    en: "In the evening, I watch TV."
+  - pt: "Durmo oito horas."
+    en: "I sleep eight hours."
+  - pt: "Ao fim de semana, descanso."
+    en: "At the weekend, I rest."
+  - pt: "Como é o teu dia?"
+    en: "What's your day like?"
+  - pt: "Os dias são todos iguais."
+    en: "Every day is the same."
+dialogue:
+  title: "A normal day"
+  lines:
+    - { who: "Tiago", pt: "Lucas, como é o teu dia?", en: "Lucas, what's your day like?" }
+    - { who: "Lucas", pt: "Levanto-me às sete e tomo um duche.", en: "I get up at seven and take a shower." }
+    - { who: "Tiago", pt: "Às sete? Eu não me levanto cedo!", en: "At seven? I don't get up early!" }
+    - { who: "Lucas", pt: "Depois, tomo o pequeno-almoço e saio de casa.", en: "Then I have breakfast and leave the house." }
+    - { who: "Tiago", pt: "E a que horas te deitas?", en: "And what time do you go to bed?" }
+    - { who: "Lucas", pt: "Deito-me às onze. Tenho sempre sono.", en: "I go to bed at eleven. I'm always sleepy." }
+    - { who: "Tiago", pt: "Eu nunca me deito antes da meia-noite.", en: "I never go to bed before midnight." }
+    - { who: "Lucas", pt: "Por isso não te levantas cedo!", en: "That's why you don't get up early!" }
+listening:
+  - pt: "Levanto-me às seis e meia e tomo um duche."
+    question: "What time does the speaker get up?"
+    options: ["At seven", "At half past six", "At six"]
+    answer: 1
+  - pt: "Nunca me deito antes da uma."
+    question: "When does the speaker go to bed?"
+    options: ["Before one", "At eleven", "After one"]
+    answer: 2
+  - pt: "Chego ao trabalho às nove e volto para casa às seis."
+    question: "When does the speaker get home?"
+    options: ["At six", "At nine", "At five"]
+    answer: 0
+  - pt: "Ao fim de semana, não me levanto cedo."
+    question: "What happens at the weekend?"
+    options: ["He gets up early", "He doesn't get up early", "He goes to work"]
+    answer: 1
+  - pt: "Despacha-te! Estamos atrasados."
+    question: "What's the problem?"
+    options: ["They are tired", "They are hungry", "They are late"]
+    answer: 2
+speaking:
+  tutor_role: "João, a new Portuguese colleague curious about your routine"
+  task: "Describe your normal weekday from getting up to going to bed, with times."
+  checklist:
+    - "Says when he gets up (levanto-me às…)"
+    - "Uses at least two reflexive verbs with the pronoun after the verb"
+    - "Uses não me… or nunca me… correctly"
+    - "Says when he goes to bed (deito-me às…)"

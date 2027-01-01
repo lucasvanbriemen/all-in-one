@@ -1,0 +1,18 @@
+number: 1
+title: "Lesson 1"
+goal: "Goal 1"
+intro: "Intro"
+sound: { title: "Sound", explain: "Explain", examples: [ { pt: "pão", en: "bread" } ] }
+grammar: { title: "Grammar 1", explain: "Explain", examples: [ { pt: "Chamo-me Lucas.", en: "I'm Lucas." } ] }
+phrases:
+  - { pt: "Frase 1 um", en: "Phrase 1 one" }
+  - { pt: "Frase 1 dois", en: "Phrase 1 two" }
+  - { pt: "Frase 1 três", en: "Phrase 1 three" }
+  - { pt: "Frase 1 quatro", en: "Phrase 1 four" }
+dialogue: { title: "Dialogue", lines: [ { who: "Rita", pt: "Olá!", en: "Hi!" } ] }
+listening:
+  - { pt: "Olá", question: "What?", options: [ "Hi", "Bye", "Thanks" ], answer: 0 }
+speaking:
+  tutor_role: "a friend"
+  task: "Say hello"
+  checklist: [ "Greets", "Says their name" ]

@@ -1,0 +1,132 @@
+number: 9
+title: "Time and days"
+goal: "Ask and tell the time, and arrange a day and time to meet."
+intro: "You'll ask the time, name the days of the week and make a plan. Shops, buses and friends all run on times. After this unit you can set up a meeting."
+sound:
+  title: "The ei sound"
+  explain: "In Lisbon, ei sounds like 'ai', close to Dutch 'ij' in 'mijn'. So 'seis' sounds like 'saish', and 'feira' like 'FAI-ra'. You'll hear it in most weekdays."
+  examples:
+    - { pt: "seis", en: "six" }
+    - { pt: "segunda-feira", en: "Monday" }
+    - { pt: "terça-feira", en: "Tuesday" }
+    - { pt: "dezasseis", en: "sixteen" }
+    - { pt: "primeiro", en: "first" }
+grammar:
+  title: "É uma hora / São duas horas"
+  explain: "For one o'clock, say 'é uma hora'. For all other hours, use 'são': são duas, são três horas. To say 'at', use à for one (à uma) and às for the rest (às duas, às cinco)."
+  examples:
+    - { pt: "É uma hora.", en: "It's one o'clock." }
+    - { pt: "São quatro horas.", en: "It's four o'clock." }
+    - { pt: "À uma e meia.", en: "At half past one." }
+    - { pt: "Às sete da tarde.", en: "At seven in the evening." }
+    - { pt: "A aula é às seis.", en: "The lesson is at six." }
+phrases:
+  - pt: "Que horas são?"
+    en: "What time is it?"
+  - pt: "São três horas."
+    en: "It's three o'clock."
+  - pt: "A que horas?"
+    en: "At what time?"
+  - pt: "É uma hora."
+    en: "It's one o'clock."
+    note: "One o'clock uses é, not são."
+  - pt: "Que dia é hoje?"
+    en: "What day is it today?"
+  - pt: "Hoje é segunda-feira."
+    en: "Today is Monday."
+    note: "Segunda, terça, quarta, quinta, sexta, sábado, domingo."
+  - pt: "Às cinco e meia."
+    en: "At half past five."
+  - pt: "À uma."
+    en: "At one."
+  - pt: "É meio-dia."
+    en: "It's noon."
+  - pt: "De manhã."
+    en: "In the morning."
+  - pt: "À tarde."
+    en: "In the afternoon."
+  - pt: "À noite."
+    en: "In the evening. / At night."
+  - pt: "Amanhã é sábado."
+    en: "Tomorrow is Saturday."
+  - pt: "São dez e um quarto."
+    en: "It's quarter past ten."
+  - pt: "A que horas abre?"
+    en: "What time does it open?"
+  - pt: "Fecha às sete."
+    en: "It closes at seven."
+  - pt: "Estou atrasado."
+    en: "I'm late."
+  - pt: "Trabalho de segunda a sexta."
+    en: "I work Monday to Friday."
+  - pt: "Até segunda!"
+    en: "See you on Monday!"
+  - pt: "Ao fim de semana não trabalho."
+    en: "I don't work at weekends."
+  - pt: "São oito menos um quarto."
+    en: "It's quarter to eight."
+  - pt: "É cedo."
+    en: "It's early."
+  - pt: "É meia-noite."
+    en: "It's midnight."
+  - pt: "Tens tempo hoje?"
+    en: "Do you have time today?"
+  - pt: "Às oito da noite."
+    en: "At eight in the evening."
+  - pt: "Que dia dá jeito?"
+    en: "Which day suits you?"
+    note: "Dar jeito = to suit you. Very Portuguese."
+  - pt: "É tarde."
+    en: "It's late."
+  - pt: "Às dez da manhã."
+    en: "At ten in the morning."
+  - pt: "À quarta-feira tenho aula de português."
+    en: "On Wednesdays I have a Portuguese lesson."
+    note: "À quarta = on Wednesdays, every week."
+  - pt: "No domingo estou em casa."
+    en: "On Sunday I'm at home."
+  - pt: "São quase nove."
+    en: "It's almost nine."
+  - pt: "Às terças e quintas."
+    en: "On Tuesdays and Thursdays."
+dialogue:
+  title: "Making a plan"
+  lines:
+    - { who: "Rita", pt: "Lucas, tens tempo esta semana?", en: "Lucas, do you have time this week?" }
+    - { who: "Lucas", pt: "Sim. Que dia dá jeito?", en: "Yes. Which day suits you?" }
+    - { who: "Rita", pt: "Quinta-feira, à tarde?", en: "Thursday afternoon?" }
+    - { who: "Lucas", pt: "Na quinta trabalho até às cinco.", en: "On Thursday I work until five." }
+    - { who: "Rita", pt: "Então às seis e meia?", en: "Then at half past six?" }
+    - { who: "Lucas", pt: "Está bem. Onde?", en: "OK. Where?" }
+    - { who: "Rita", pt: "No café ao lado do metro.", en: "At the café next to the metro." }
+    - { who: "Lucas", pt: "Perfeito. Até quinta!", en: "Perfect. See you Thursday!" }
+    - { who: "Rita", pt: "Até quinta! Não chegues atrasado!", en: "See you Thursday! Don't be late!" }
+listening:
+  - pt: "São onze e meia."
+    question: "What time is it?"
+    options: ["12:30", "11:30", "11:15"]
+    answer: 1
+  - pt: "A farmácia fecha às sete da tarde."
+    question: "When does the pharmacy close?"
+    options: ["7 pm", "7 am", "11 pm"]
+    answer: 0
+  - pt: "Hoje é terça-feira, amanhã é quarta."
+    question: "What day is it today?"
+    options: ["Wednesday", "Thursday", "Tuesday"]
+    answer: 2
+  - pt: "A aula de português é à uma."
+    question: "When is the Portuguese lesson?"
+    options: ["At noon", "At one", "At two"]
+    answer: 1
+  - pt: "Trabalho de segunda a sexta, de manhã."
+    question: "When does the speaker work?"
+    options: ["Weekends, in the evening", "Weekdays, in the afternoon", "Weekdays, in the morning"]
+    answer: 2
+speaking:
+  tutor_role: "a Portuguese friend who wants to meet up this week"
+  task: "Agree on a day, a time and a place to meet."
+  checklist:
+    - "Asks 'Que dia dá jeito?' or suggests a day of the week"
+    - "Gives a time with às… (or à uma)"
+    - "Uses de manhã / à tarde / à noite"
+    - "Confirms the plan and says 'Até…'"

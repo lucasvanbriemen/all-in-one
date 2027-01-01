@@ -1,0 +1,132 @@
+number: 28
+title: "At the restaurant"
+goal: "Order a full meal, ask for things politely, and complain if something is wrong."
+intro: "Eating out is a big part of life in Portugal. In this unit you order a meal, ask the waiter for things, and complain politely. You also learn what the couvert is, so you only pay for what you want."
+sound:
+  title: "The lh sound"
+  explain: "Portuguese lh sounds like the 'lli' in English 'million'. Press the middle of your tongue flat against the roof of your mouth. Say it as one sound, not 'l' plus 'h'. Dutch has no exact match: think of a soft 'lj'."
+  examples:
+    - { pt: "bacalhau", en: "salt cod" }
+    - { pt: "olhe", en: "look (polite)" }
+    - { pt: "trabalho", en: "work" }
+    - { pt: "toalha", en: "towel, tablecloth" }
+    - { pt: "mulher", en: "woman, wife" }
+grammar:
+  title: "Traga-me… (polite commands)"
+  explain: "To tell a stranger politely what to do, use the formal command. Take the 'eu' form and drop the -o. Then -ar verbs get -e, and -er/-ir verbs get -a. So trago becomes traga, and falo becomes fale. A pronoun goes after it with a hyphen: traga-me."
+  examples:
+    - { pt: "Traga-me mais pão, se faz favor.", en: "Bring me more bread, please." }
+    - { pt: "Diga-me uma coisa.", en: "Tell me something." }
+    - { pt: "Desculpe, olhe!", en: "Excuse me, look!" }
+    - { pt: "Fique com o troco.", en: "Keep the change." }
+phrases:
+  - pt: "Uma mesa para dois, se faz favor."
+    en: "A table for two, please."
+  - pt: "Pode trazer-me a ementa, se faz favor?"
+    en: "Could you bring me the menu, please?"
+    note: "Ementa = the menu. 'Menu' often means a set meal."
+  - pt: "Qual é o prato do dia?"
+    en: "What's the dish of the day?"
+  - pt: "O que recomenda?"
+    en: "What do you recommend?"
+  - pt: "Para mim, o bacalhau à Brás."
+    en: "For me, the bacalhau à Brás."
+    note: "Shredded salt cod with egg, onion and thin fries."
+  - pt: "Uma imperial, se faz favor."
+    en: "A small draught beer, please."
+    note: "Imperial in Lisbon; in Porto ask for 'um fino'."
+  - pt: "E para beber?"
+    en: "And to drink?"
+  - pt: "Um copo de vinho tinto."
+    en: "A glass of red wine."
+  - pt: "Uma garrafa de água sem gás."
+    en: "A bottle of still water."
+  - pt: "Com gás ou sem gás?"
+    en: "Sparkling or still?"
+  - pt: "Já escolheu?"
+    en: "Have you decided?"
+  - pt: "Ainda não. Pode dar-me mais um minuto?"
+    en: "Not yet. Could you give me another minute?"
+  - pt: "Traga-me mais pão, se faz favor."
+    en: "Bring me more bread, please."
+  - pt: "Quanto custa o couvert?"
+    en: "How much is the couvert?"
+    note: "Couvert = bread, butter, olives on the table. You pay only if you eat it."
+  - pt: "Não queremos o couvert, obrigado."
+    en: "We don't want the couvert, thanks."
+  - pt: "Sou vegetariano. Tem pratos sem carne?"
+    en: "I'm vegetarian. Do you have dishes without meat?"
+  - pt: "Tenho alergia a marisco."
+    en: "I'm allergic to seafood."
+  - pt: "Bem passado, se faz favor."
+    en: "Well done, please."
+  - pt: "Desculpe, não pedi isto."
+    en: "Sorry, I didn't order this."
+  - pt: "A sopa está fria."
+    en: "The soup is cold."
+  - pt: "Estamos à espera há muito tempo."
+    en: "We've been waiting a long time."
+  - pt: "Desculpe, falta um garfo."
+    en: "Excuse me, there's a fork missing."
+  - pt: "Traga-me outra faca, se faz favor."
+    en: "Bring me another knife, please."
+  - pt: "O peixe não está bem cozinhado."
+    en: "The fish isn't cooked properly."
+  - pt: "Posso falar com o gerente?"
+    en: "Can I speak to the manager?"
+  - pt: "O que há de sobremesa?"
+    en: "What is there for dessert?"
+  - pt: "Pode levar isto, se faz favor."
+    en: "You can take this away, please."
+  - pt: "Estava tudo ótimo."
+    en: "Everything was great."
+  - pt: "Posso levar o resto para casa?"
+    en: "Can I take the rest home?"
+  - pt: "Aceitam cartão?"
+    en: "Do you take cards?"
+  - pt: "Dividimos a conta?"
+    en: "Shall we split the bill?"
+  - pt: "Fique com o troco."
+    en: "Keep the change."
+dialogue:
+  title: "Dinner in the Baixa"
+  lines:
+    - { who: "Empregado", pt: "Boa noite. Mesa para quantas pessoas?", en: "Good evening. A table for how many?" }
+    - { who: "Lucas", pt: "Uma mesa para dois, se faz favor.", en: "A table for two, please." }
+    - { who: "Empregado", pt: "Aqui tem a ementa. Já escolheram?", en: "Here's the menu. Have you decided?" }
+    - { who: "Lucas", pt: "Qual é o prato do dia?", en: "What's the dish of the day?" }
+    - { who: "Empregado", pt: "Hoje é bacalhau com natas.", en: "Today it's cod with cream." }
+    - { who: "Lucas", pt: "Ótimo. Para mim, o bacalhau. E traga-me uma imperial, se faz favor.", en: "Great. The cod for me. And bring me a small beer, please." }
+    - { who: "Empregado", pt: "Com certeza.", en: "Certainly." }
+    - { who: "Lucas", pt: "Desculpe, a sopa está fria.", en: "Excuse me, the soup is cold." }
+    - { who: "Empregado", pt: "Peço desculpa. Troco já.", en: "I'm sorry. I'll change it right away." }
+    - { who: "Lucas", pt: "Obrigado. Estava tudo ótimo. A conta, se faz favor.", en: "Thanks. Everything was great. The bill, please." }
+listening:
+  - pt: "Hoje o prato do dia é bacalhau com natas."
+    question: "What is the dish of the day?"
+    options: ["Grilled sardines", "Cod with cream", "Chicken soup"]
+    answer: 1
+  - pt: "Desculpe, mas a sopa está fria."
+    question: "What is the complaint?"
+    options: ["The soup is too salty", "The soup is late", "The soup is cold"]
+    answer: 2
+  - pt: "Traga-me uma imperial e uma garrafa de água sem gás."
+    question: "What does he ask for?"
+    options: ["A small beer and still water", "Red wine and sparkling water", "Two small beers"]
+    answer: 0
+  - pt: "O couvert custa três euros e cinquenta."
+    question: "How much is the couvert?"
+    options: ["€2.50", "€3.50", "€13.50"]
+    answer: 1
+  - pt: "Estamos à espera há meia hora. Pode ver o que se passa?"
+    question: "How long have they been waiting?"
+    options: ["Ten minutes", "An hour", "Half an hour"]
+    answer: 2
+speaking:
+  tutor_role: "a waiter in a traditional restaurant in Lisbon"
+  task: "Ask for a table, order a main dish and a drink, complain politely about one problem, and ask for the bill."
+  checklist:
+    - "Asks for a table for a number of people"
+    - "Orders with Traga-me… or Queria…"
+    - "Makes one polite complaint (e.g. A sopa está fria)"
+    - "Asks for the bill"

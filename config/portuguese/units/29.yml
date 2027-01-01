@@ -1,0 +1,130 @@
+number: 29
+title: "When I was little"
+goal: "Talk about where you lived and what you used to do as a child."
+intro: "Portuguese people love to talk about the past, often with a bit of saudade. In this unit you describe your childhood: where you lived and what you used to do. You learn the imperfeito, the past tense for habits."
+sound:
+  title: "Stress in -ava and -ia"
+  explain: "In the imperfeito, the stress falls on the a of -ava: brinCAva, moRAva. In -er/-ir verbs it falls on the i of -ia: coMIa. In the 'we' form the stress stays in the same place, so it gets an accent: brinCÁvamos, coMÍamos."
+  examples:
+    - { pt: "brincava", en: "I used to play" }
+    - { pt: "morava", en: "I used to live" }
+    - { pt: "comia", en: "I used to eat" }
+    - { pt: "brincávamos", en: "we used to play" }
+    - { pt: "tínhamos", en: "we used to have" }
+    - { pt: "éramos", en: "we were" }
+grammar:
+  title: "The imperfeito for habits"
+  explain: "Use the imperfeito for things you used to do, or how things were. -ar verbs: brincava, brincavas, brincava, brincávamos, brincavam. -er/-ir verbs: comia, comias, comia, comíamos, comiam. Only four are irregular: era (ser), tinha (ter), vinha (vir), punha (pôr). Costumava + infinitive also means 'used to'."
+  examples:
+    - { pt: "Quando era miúdo, morava no campo.", en: "When I was a kid, I lived in the countryside." }
+    - { pt: "Jogávamos futebol todos os dias.", en: "We played football every day." }
+    - { pt: "A minha avó tinha um gato.", en: "My grandmother had a cat." }
+    - { pt: "Costumava ir à praia com o meu pai.", en: "I used to go to the beach with my dad." }
+phrases:
+  - pt: "Quando era miúdo, morava no campo."
+    en: "When I was a kid, I lived in the countryside."
+  - pt: "Onde moravas quando eras pequeno?"
+    en: "Where did you live when you were little?"
+  - pt: "Costumava brincar na rua."
+    en: "I used to play in the street."
+  - pt: "Costumavas ver muita televisão?"
+    en: "Did you use to watch a lot of TV?"
+  - pt: "Eu era muito tímido."
+    en: "I was very shy."
+  - pt: "Quantos anos tinhas?"
+    en: "How old were you?"
+  - pt: "Tinha uns dez anos."
+    en: "I was about ten."
+  - pt: "Tinha um cão chamado Max."
+    en: "I had a dog called Max."
+  - pt: "Os meus avós viviam perto de nós."
+    en: "My grandparents lived near us."
+  - pt: "Ia para a escola de bicicleta."
+    en: "I went to school by bike."
+  - pt: "No verão, íamos à praia."
+    en: "In summer, we went to the beach."
+  - pt: "A minha mãe fazia sopa todos os dias."
+    en: "My mum made soup every day."
+  - pt: "O meu pai trabalhava muito."
+    en: "My dad worked a lot."
+  - pt: "Tinha medo do escuro."
+    en: "I was afraid of the dark."
+  - pt: "Não gostava de legumes."
+    en: "I didn't like vegetables."
+  - pt: "Adorava ver desenhos animados."
+    en: "I loved watching cartoons."
+  - pt: "Brincávamos às escondidas."
+    en: "We played hide-and-seek."
+  - pt: "Aos sábados, jogava futebol."
+    en: "On Saturdays, I played football."
+  - pt: "Antigamente, não havia telemóveis."
+    en: "In the old days, there were no mobile phones."
+  - pt: "Era um bom aluno."
+    en: "I was a good student."
+  - pt: "A minha professora era muito simpática."
+    en: "My teacher was very nice."
+  - pt: "O meu melhor amigo chamava-se Pieter."
+    en: "My best friend was called Pieter."
+  - pt: "Passava as férias em casa dos meus avós."
+    en: "I spent the holidays at my grandparents' house."
+  - pt: "Deitava-me às oito."
+    en: "I went to bed at eight."
+  - pt: "Lia muita banda desenhada."
+    en: "I read lots of comics."
+    note: "Banda desenhada (BD) = comics in Portugal."
+  - pt: "Andava de bicicleta todos os dias."
+    en: "I rode my bike every day."
+  - pt: "Tinha o cabelo muito loiro."
+    en: "I had very blond hair."
+  - pt: "Eu e a minha irmã discutíamos muito."
+    en: "My sister and I argued a lot."
+  - pt: "Comíamos sempre juntos ao jantar."
+    en: "We always ate dinner together."
+  - pt: "Nessa altura, eu vivia na Holanda."
+    en: "At that time, I lived in the Netherlands."
+  - pt: "Costumavas ir de férias?"
+    en: "Did you use to go on holiday?"
+  - pt: "Que saudades!"
+    en: "I really miss that!"
+    note: "Saudade = missing something fondly. Very Portuguese."
+dialogue:
+  title: "Childhood memories"
+  lines:
+    - { who: "Inês", pt: "Lucas, onde moravas quando eras miúdo?", en: "Lucas, where did you live as a kid?" }
+    - { who: "Lucas", pt: "Morava numa vila perto de Utrecht.", en: "I lived in a small town near Utrecht." }
+    - { who: "Inês", pt: "E o que costumavas fazer depois da escola?", en: "And what did you use to do after school?" }
+    - { who: "Lucas", pt: "Andava de bicicleta e jogava futebol com os meus amigos.", en: "I rode my bike and played football with my friends." }
+    - { who: "Inês", pt: "Que giro! Eu brincava na rua com os meus primos.", en: "How nice! I played in the street with my cousins." }
+    - { who: "Lucas", pt: "Eras boa aluna?", en: "Were you a good student?" }
+    - { who: "Inês", pt: "Era, mas não gostava de matemática. E tu?", en: "Yes, but I didn't like maths. And you?" }
+    - { who: "Lucas", pt: "Eu era muito tímido. Lia muita banda desenhada.", en: "I was very shy. I read lots of comics." }
+    - { who: "Inês", pt: "Que saudades desse tempo!", en: "I really miss those days!" }
+listening:
+  - pt: "Quando era miúdo, morava no Porto com os meus avós."
+    question: "Who did he live with?"
+    options: ["His parents", "His grandparents", "His aunt"]
+    answer: 1
+  - pt: "Aos domingos, íamos sempre à praia."
+    question: "What did they do on Sundays?"
+    options: ["Went to the beach", "Visited their grandparents", "Played football"]
+    answer: 0
+  - pt: "Não gostava de peixe, mas adorava sopa."
+    question: "What did he love?"
+    options: ["Fish", "Meat", "Soup"]
+    answer: 2
+  - pt: "Ia para a escola de autocarro, porque era longe."
+    question: "How did he get to school?"
+    options: ["On foot", "By bike", "By bus"]
+    answer: 2
+  - pt: "A minha irmã tinha um gato chamado Tareco."
+    question: "What did his sister have?"
+    options: ["A cat", "A dog", "A bird"]
+    answer: 0
+speaking:
+  tutor_role: "a curious Portuguese friend chatting over coffee"
+  task: "Tell your friend about your childhood: where you lived, what you used to do, and what you liked."
+  checklist:
+    - "Says where he lived with Quando era miúdo, morava…"
+    - "Describes two habits in the imperfeito (e.g. jogava, ia)"
+    - "Uses costumava + infinitive"
+    - "Asks the friend one question about their childhood"

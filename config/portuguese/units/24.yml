@@ -1,0 +1,109 @@
+number: 24
+title: "A1 checkpoint"
+goal: "Hold a short everyday conversation and keep it going when you don't understand."
+intro: "This is a review unit. You practise everything from units 1 to 23 together. You also learn 'glue' phrases that help you when you get lost in a conversation."
+sound:
+  title: "Linking words: s becomes z"
+  explain: "When a word ends in s and the next word starts with a vowel, the s sounds like 'z' and the words join. 'Os amigos' sounds like 'uzamigos'. Native speakers link words all the time."
+  examples:
+    - { pt: "os amigos", en: "the friends" }
+    - { pt: "dois euros", en: "two euros" }
+    - { pt: "três horas", en: "three o'clock" }
+    - { pt: "mais alto", en: "taller" }
+    - { pt: "as aulas", en: "the lessons" }
+grammar:
+  title: "Review: three kinds of 'to be' and 'going to'"
+  explain: "Ser is for who or what something is. Estar is for how or where it is now. Estar a + verb is what is happening now. Ir + verb is what is going to happen."
+  examples:
+    - { pt: "Sou holandês e estou em Lisboa.", en: "I'm Dutch and I'm in Lisbon." }
+    - { pt: "Estou a aprender português.", en: "I'm learning Portuguese." }
+    - { pt: "Amanhã vou ao Porto.", en: "Tomorrow I'm going to Porto." }
+    - { pt: "Dói-me a cabeça, não posso sair.", en: "I have a headache, I can't go out." }
+phrases:
+  - pt: "Pode repetir, se faz favor?"
+    en: "Can you repeat that, please?"
+  - pt: "Mais devagar, por favor."
+    en: "More slowly, please."
+  - pt: "Não percebo."
+    en: "I don't understand."
+    note: "In Portugal, perceber is the everyday word for 'understand'."
+  - pt: "O que significa esta palavra?"
+    en: "What does this word mean?"
+  - pt: "Falo só um bocadinho de português."
+    en: "I only speak a little Portuguese."
+  - pt: "Pode falar comigo em português?"
+    en: "Can you speak Portuguese with me?"
+  - pt: "Pode falar mais alto, se faz favor?"
+    en: "Could you speak up, please?"
+  - pt: "Pode dar-me um exemplo?"
+    en: "Could you give me an example?"
+  - pt: "Deixe-me pensar."
+    en: "Let me think."
+  - pt: "Não tenho a certeza."
+    en: "I'm not sure."
+  - pt: "Tem razão."
+    en: "You're right."
+  - pt: "Pois é."
+    en: "That's true. / Exactly."
+  - pt: "Já agora…"
+    en: "By the way…"
+  - pt: "Quer dizer…"
+    en: "I mean…"
+  - pt: "Espere um bocadinho."
+    en: "Wait a moment."
+  - pt: "É isso mesmo!"
+    en: "That's it exactly!"
+dialogue:
+  title: "Meeting the new neighbour"
+  lines:
+    - { who: "Ana", pt: "Olá! É o novo vizinho? Chamo-me Ana.", en: "Hi! Are you the new neighbour? I'm Ana." }
+    - { who: "Lucas", pt: "Olá, muito prazer. Chamo-me Lucas, sou holandês.", en: "Hi, nice to meet you. I'm Lucas, I'm Dutch." }
+    - { who: "Ana", pt: "Fala muito bem português! Há quanto tempo está cá?", en: "You speak Portuguese very well! How long have you been here?" }
+    - { who: "Lucas", pt: "Desculpe, não percebo. Mais devagar, por favor.", en: "Sorry, I don't understand. More slowly, please." }
+    - { who: "Ana", pt: "Claro. Mora aqui há muito tempo?", en: "Of course. Have you lived here long?" }
+    - { who: "Lucas", pt: "Não, só há dois meses. Estou a aprender português.", en: "No, only two months. I'm learning Portuguese." }
+    - { who: "Ana", pt: "Muito bem! Já agora, no sábado vamos fazer um jantar. Quer vir?", en: "Great! By the way, on Saturday we're having a dinner. Want to come?" }
+    - { who: "Lucas", pt: "Deixe-me pensar… Sim, quero! A que horas?", en: "Let me think… Yes, I'd like to! What time?" }
+    - { who: "Ana", pt: "Às oito, no terceiro andar.", en: "At eight, on the third floor." }
+    - { who: "Lucas", pt: "Ótimo. Até sábado!", en: "Great. See you Saturday!" }
+listening:
+  - pt: "Queria um galão e um pastel de nata, se faz favor."
+    question: "What does the customer order?"
+    options: ["An espresso and toast", "A milky coffee and a custard tart", "Orange juice and bread"]
+    answer: 1
+  - pt: "O comboio para o Porto sai às nove e um quarto."
+    question: "When does the train leave?"
+    options: ["At 9:15", "At 9:45", "At 10:15"]
+    answer: 0
+  - pt: "Esta camisola custa trinta e cinco euros."
+    question: "How much is the jumper?"
+    options: ["25 euros", "53 euros", "35 euros"]
+    answer: 2
+  - pt: "Moro em Lisboa com a minha mulher e dois filhos."
+    question: "Who does the speaker live with?"
+    options: ["Their parents", "Their wife and two children", "Two friends"]
+    answer: 1
+  - pt: "Hoje está a chover e faz muito frio."
+    question: "What's the weather like?"
+    options: ["Rainy and cold", "Sunny and hot", "Windy but warm"]
+    answer: 0
+  - pt: "Vire à direita e a farmácia é a segunda porta."
+    question: "Where is the pharmacy?"
+    options: ["First door on the left", "Straight on, at the end", "Turn right, second door"]
+    answer: 2
+  - pt: "Não posso ir ao cinema, dói-me muito a cabeça."
+    question: "Why can't the speaker go to the cinema?"
+    options: ["They have to work", "They have a headache", "They have no money"]
+    answer: 1
+  - pt: "Está? A Inês não está, mas liga-te às seis."
+    question: "What will Inês do?"
+    options: ["Call back at six", "Send a message now", "Come over at six"]
+    answer: 0
+speaking:
+  tutor_role: "a friendly new neighbour in your Lisbon apartment building, chatting on the stairs"
+  task: "Have a longer chat: introduce yourself, say where you're from and what you do, talk about your family and hobbies, and make a plan to meet. Use a glue phrase when you don't understand."
+  checklist:
+    - "Introduces himself and says where he's from and what he does"
+    - "Talks about family or hobbies (tenho…, gosto de…)"
+    - "Uses at least one glue phrase (Pode repetir?, Mais devagar, Não percebo)"
+    - "Makes or accepts a plan with vou + infinitive and a time"

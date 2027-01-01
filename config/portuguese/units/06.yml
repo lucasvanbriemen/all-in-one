@@ -1,0 +1,137 @@
+number: 6
+title: "At the café"
+goal: "Order a coffee and a pastry, and pay."
+intro: "You'll order at a Portuguese café, ask the price and pay. Cafés are the heart of daily life in Portugal. You'll also count from twenty to a hundred."
+sound:
+  title: "The nasal ão"
+  explain: "Ão is one of Portugal's typical sounds. Start with the 'au' of Dutch 'auto', then push it through your nose. Don't add an n at the end. It's short and closed, a bit like 'ow' with a blocked nose."
+  examples:
+    - { pt: "pão", en: "bread" }
+    - { pt: "não", en: "no" }
+    - { pt: "são", en: "they are / it's (price)" }
+    - { pt: "galão", en: "milky coffee" }
+    - { pt: "cartão", en: "card" }
+    - { pt: "limão", en: "lemon" }
+grammar:
+  title: "Queria… for polite requests"
+  explain: "Queria means 'I'd like'. It's the polite way to order. Pattern: Queria + um/uma + thing. Add 'se faz favor' at the end to be extra friendly."
+  examples:
+    - { pt: "Queria um café.", en: "I'd like a coffee." }
+    - { pt: "Queria uma torrada, se faz favor.", en: "I'd like some toast, please." }
+    - { pt: "Queria pagar.", en: "I'd like to pay." }
+    - { pt: "Queria um sumo de laranja.", en: "I'd like an orange juice." }
+phrases:
+  - pt: "Queria uma bica, se faz favor."
+    en: "I'd like an espresso, please."
+    note: "Bica = espresso in Lisbon; in Porto say 'um cimbalino' or just 'um café'."
+  - pt: "A conta, se faz favor."
+    en: "The bill, please."
+  - pt: "Quanto é?"
+    en: "How much is it?"
+  - pt: "Um pastel de nata, se faz favor."
+    en: "A custard tart, please."
+  - pt: "Mais alguma coisa?"
+    en: "Anything else?"
+  - pt: "Não, é tudo."
+    en: "No, that's all."
+  - pt: "Queria um galão."
+    en: "I'd like a milky coffee."
+    note: "A galão is milky coffee in a tall glass."
+  - pt: "São dois euros e cinquenta."
+    en: "That's two euros fifty."
+  - pt: "Posso pagar com cartão?"
+    en: "Can I pay by card?"
+  - pt: "Para beber?"
+    en: "Anything to drink?"
+  - pt: "Pode trazer-me um copo de água?"
+    en: "Could you bring me a glass of water?"
+  - pt: "Uma torrada, se faz favor."
+    en: "Some toast, please."
+    note: "Torrada = thick buttered toast, a classic café snack."
+  - pt: "É para comer aqui."
+    en: "It's to eat here."
+  - pt: "Aqui tem."
+    en: "Here you are."
+  - pt: "Para levar."
+    en: "To take away."
+  - pt: "Queria um sumo de laranja."
+    en: "I'd like an orange juice."
+  - pt: "Um chá, se faz favor."
+    en: "A tea, please."
+  - pt: "Com leite?"
+    en: "With milk?"
+  - pt: "Sem açúcar."
+    en: "Without sugar."
+  - pt: "Está livre?"
+    en: "Is this seat free?"
+    note: "Use it for a table or a chair."
+  - pt: "Uma água sem gás."
+    en: "A still water."
+    note: "Com gás = sparkling."
+  - pt: "Uma meia de leite."
+    en: "A white coffee."
+    note: "Half coffee, half milk, in a cup."
+  - pt: "Que bolos tem?"
+    en: "What cakes do you have?"
+  - pt: "Este, se faz favor."
+    en: "This one, please."
+  - pt: "Uma sandes mista."
+    en: "A ham and cheese toastie."
+    note: "Sandes = sandwich. Mista = ham and cheese."
+  - pt: "Vinte e cinco euros."
+    en: "Twenty-five euros."
+  - pt: "Trinta, quarenta, cinquenta."
+    en: "Thirty, forty, fifty."
+  - pt: "Sessenta, setenta, oitenta."
+    en: "Sixty, seventy, eighty."
+  - pt: "Noventa, cem."
+    en: "Ninety, a hundred."
+  - pt: "Fica com o troco."
+    en: "Keep the change."
+  - pt: "Está delicioso!"
+    en: "It's delicious!"
+  - pt: "Onde é o multibanco?"
+    en: "Where's the cash machine?"
+    note: "Multibanco = cash machine and card system in Portugal."
+dialogue:
+  title: "Coffee in Lisbon"
+  lines:
+    - { who: "Empregado", pt: "Bom dia! O que deseja?", en: "Good morning! What would you like?" }
+    - { who: "Lucas", pt: "Bom dia. Queria uma bica, se faz favor.", en: "Good morning. I'd like an espresso, please." }
+    - { who: "Empregado", pt: "Mais alguma coisa?", en: "Anything else?" }
+    - { who: "Lucas", pt: "Sim, um pastel de nata.", en: "Yes, a custard tart." }
+    - { who: "Empregado", pt: "É para comer aqui?", en: "Is it to eat here?" }
+    - { who: "Lucas", pt: "Sim, é para comer aqui. Quanto é?", en: "Yes, to eat here. How much is it?" }
+    - { who: "Empregado", pt: "São dois euros e dez.", en: "That's two euros ten." }
+    - { who: "Lucas", pt: "Posso pagar com cartão?", en: "Can I pay by card?" }
+    - { who: "Empregado", pt: "Com certeza. Aqui tem.", en: "Of course. Here you are." }
+    - { who: "Lucas", pt: "Obrigado!", en: "Thank you!" }
+listening:
+  - pt: "Queria um galão e uma torrada, se faz favor."
+    question: "What does the customer order?"
+    options: ["A milky coffee and toast", "An espresso and a pastry", "Orange juice and bread"]
+    answer: 0
+  - pt: "São sete euros e cinquenta."
+    question: "How much is it?"
+    options: ["€17.50", "€7.50", "€7.15"]
+    answer: 1
+  - pt: "Um chá com leite, sem açúcar."
+    question: "What does the customer want?"
+    options: ["Tea with sugar, no milk", "Coffee with milk", "Tea with milk, no sugar"]
+    answer: 2
+  - pt: "É para levar, se faz favor."
+    question: "What does the customer want?"
+    options: ["To eat inside", "To take it away", "To pay by card"]
+    answer: 1
+  - pt: "Desculpe, não aceitamos cartão."
+    question: "What is the problem?"
+    options: ["They have no cakes", "The card machine is slow", "They don't take cards"]
+    answer: 2
+speaking:
+  tutor_role: "a waiter in a busy Lisbon café"
+  task: "Order a drink and something to eat, ask how much it is, and pay."
+  checklist:
+    - "Greets the waiter"
+    - "Orders with Queria… or Pode trazer-me…"
+    - "Asks the price"
+    - "Thanks the waiter with obrigado"

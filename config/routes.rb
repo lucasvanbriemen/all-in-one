@@ -102,6 +102,21 @@ Rails.application.routes.draw do
   post "/phone/events", to: "phone_events#create", as: :phone_events
   get "/driving", to: "driving#index", as: :driving
 
+  get "/portuguese", to: "portuguese#show", as: :portuguese
+  post "/portuguese/today", to: "portuguese#today", as: :portuguese_today
+  get "/portuguese/year", to: "portuguese#year", as: :portuguese_year
+  get "/portuguese/units", to: "portuguese#units", as: :portuguese_units
+  get "/portuguese/units/:number", to: "portuguese#unit", as: :portuguese_unit, constraints: { number: /\d+/ }
+  post "/portuguese/units/:number/listening", to: "portuguese#listening", as: :portuguese_listening, constraints: { number: /\d+/ }
+  post "/portuguese/cards/:key/review", to: "portuguese#review", as: :portuguese_review
+  post "/portuguese/cards/:key/known", to: "portuguese#known", as: :portuguese_known
+  post "/portuguese/cards/:key/help", to: "portuguese#help", as: :portuguese_help
+  post "/portuguese/tutor/start", to: "portuguese#tutor_start", as: :portuguese_tutor_start
+  post "/portuguese/tutor/say", to: "portuguese#tutor_say", as: :portuguese_tutor_say
+  post "/portuguese/tutor/judge", to: "portuguese#tutor_judge", as: :portuguese_tutor_judge
+  post "/portuguese/tutor/reset", to: "portuguese#tutor_reset", as: :portuguese_tutor_reset
+  post "/portuguese/story", to: "portuguese#story", as: :portuguese_story
+
   get "/search", to: "search#index"
   post "/search/picks", to: "search_picks#create"
 end

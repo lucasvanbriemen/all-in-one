@@ -1,0 +1,127 @@
+number: 32
+title: "Work and study"
+goal: "Say what you do, where you work, and how long you've done it."
+intro: "'What do you do?' comes up fast when you meet people. In this unit you talk about your job, your studies and your working day. You also learn how to say how long something has been going on."
+sound:
+  title: "Two kinds of r"
+  explain: "At the start of a word, and as rr, Portuguese r is made in the throat, like Dutch 'g' but softer, or French r. Between vowels or after a consonant, single r is a quick tap of the tongue, like the tt in American 'better'."
+  examples:
+    - { pt: "reunião", en: "meeting" }
+    - { pt: "rua", en: "street" }
+    - { pt: "carreira", en: "career" }
+    - { pt: "empresa", en: "company" }
+    - { pt: "escritório", en: "office" }
+grammar:
+  title: "há + time (for / ago)"
+  explain: "Present tense + há + time = something started in the past and is still going. Trabalho aqui há dois anos = I've worked here for two years. Ask with Há quanto tempo…? With a past tense, há means 'ago': cheguei há uma semana."
+  examples:
+    - { pt: "Trabalho aqui há dois anos.", en: "I've worked here for two years." }
+    - { pt: "Há quanto tempo estudas português?", en: "How long have you been studying Portuguese?" }
+    - { pt: "Moro em Lisboa há seis meses.", en: "I've lived in Lisbon for six months." }
+    - { pt: "Mudei de emprego há um ano.", en: "I changed jobs a year ago." }
+phrases:
+  - pt: "Em que trabalhas?"
+    en: "What do you do for work?"
+  - pt: "Trabalho numa empresa de software."
+    en: "I work at a software company."
+  - pt: "Trabalho aqui há dois anos."
+    en: "I've worked here for two years."
+  - pt: "Há quanto tempo estudas português?"
+    en: "How long have you been studying Portuguese?"
+  - pt: "Estudo português há seis meses."
+    en: "I've been studying Portuguese for six months."
+  - pt: "Tenho uma reunião às dez."
+    en: "I have a meeting at ten."
+  - pt: "Estou numa reunião, ligo-te depois."
+    en: "I'm in a meeting, I'll call you later."
+  - pt: "O meu escritório fica no centro."
+    en: "My office is in the centre."
+  - pt: "Sou responsável pelo marketing."
+    en: "I'm in charge of marketing."
+  - pt: "Começo às nove e saio às seis."
+    en: "I start at nine and leave at six."
+  - pt: "Hoje tenho muito trabalho."
+    en: "I have a lot of work today."
+  - pt: "Faço teletrabalho às segundas e sextas."
+    en: "I work from home on Mondays and Fridays."
+  - pt: "A minha chefe é muito simpática."
+    en: "My boss is very nice."
+  - pt: "Os meus colegas são fixes."
+    en: "My colleagues are great."
+  - pt: "Almoço na cantina com os colegas."
+    en: "I have lunch in the canteen with colleagues."
+  - pt: "Trabalho a tempo inteiro."
+    en: "I work full-time."
+  - pt: "Ela trabalha a tempo parcial."
+    en: "She works part-time."
+  - pt: "A empresa tem cinquenta funcionários."
+    en: "The company has fifty employees."
+  - pt: "Onde estudaste?"
+    en: "Where did you study?"
+  - pt: "Estudei economia na universidade."
+    en: "I studied economics at university."
+  - pt: "Tirei o curso há dez anos."
+    en: "I got my degree ten years ago."
+    note: "Tirar o curso = to do/finish a university degree."
+  - pt: "Mudei de emprego há um ano."
+    en: "I changed jobs a year ago."
+  - pt: "Estou à procura de emprego."
+    en: "I'm looking for a job."
+  - pt: "Gosto muito do que faço."
+    en: "I really like what I do."
+  - pt: "Pode enviar-me o relatório?"
+    en: "Could you send me the report?"
+  - pt: "Qual é o prazo?"
+    en: "What's the deadline?"
+  - pt: "Temos de acabar isto até sexta."
+    en: "We have to finish this by Friday."
+  - pt: "A reunião foi adiada."
+    en: "The meeting has been postponed."
+  - pt: "Para a semana estou de férias."
+    en: "Next week I'm on holiday."
+  - pt: "Estou a aprender português para o trabalho."
+    en: "I'm learning Portuguese for work."
+  - pt: "Cheguei a Lisboa há três meses."
+    en: "I arrived in Lisbon three months ago."
+  - pt: "Bom trabalho!"
+    en: "Good job! / Have a good day at work!"
+dialogue:
+  title: "A new colleague"
+  lines:
+    - { who: "Rita", pt: "Olá, sou a Rita. Trabalhas aqui?", en: "Hi, I'm Rita. Do you work here?" }
+    - { who: "Lucas", pt: "Olá, Rita. Sim, trabalho no marketing.", en: "Hi, Rita. Yes, I work in marketing." }
+    - { who: "Rita", pt: "Há quanto tempo trabalhas nesta empresa?", en: "How long have you worked at this company?" }
+    - { who: "Lucas", pt: "Trabalho aqui há dois anos. E tu?", en: "I've worked here for two years. And you?" }
+    - { who: "Rita", pt: "Comecei há um mês. Sou programadora.", en: "I started a month ago. I'm a programmer." }
+    - { who: "Lucas", pt: "Que fixe! Gostas do escritório?", en: "Cool! Do you like the office?" }
+    - { who: "Rita", pt: "Gosto muito. E falas muito bem português!", en: "I like it a lot. And you speak Portuguese really well!" }
+    - { who: "Lucas", pt: "Obrigado! Estudo português há seis meses.", en: "Thanks! I've been studying Portuguese for six months." }
+listening:
+  - pt: "Trabalho nesta empresa há cinco anos."
+    question: "How long has she worked there?"
+    options: ["Five years", "Five months", "Fifteen years"]
+    answer: 0
+  - pt: "A reunião foi adiada para quinta-feira."
+    question: "When is the meeting now?"
+    options: ["Tuesday", "Thursday", "Friday"]
+    answer: 1
+  - pt: "Às segundas faço teletrabalho, e nos outros dias vou ao escritório."
+    question: "What does he do on Mondays?"
+    options: ["Goes to the office", "Has meetings all day", "Works from home"]
+    answer: 2
+  - pt: "Estudei direito em Coimbra e agora sou advogada."
+    question: "What is her job?"
+    options: ["Teacher", "Lawyer", "Doctor"]
+    answer: 1
+  - pt: "Começo às oito e meia e saio às cinco."
+    question: "When does she finish work?"
+    options: ["At 5", "At 8:30", "At 6"]
+    answer: 0
+speaking:
+  tutor_role: "a new colleague at an office in Lisbon"
+  task: "Introduce yourself at work: say what you do and how long you've worked there, then ask about your colleague's job."
+  checklist:
+    - "Says his job or department"
+    - "Uses há + time (Trabalho aqui há…)"
+    - "Asks Há quanto tempo…?"
+    - "Mentions a meeting or his working hours"

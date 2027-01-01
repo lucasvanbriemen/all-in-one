@@ -1,0 +1,128 @@
+number: 22
+title: "Phone and messages"
+goal: "Answer the phone, ask for someone, and arrange a call back."
+intro: "Phone calls are hard in a new language because you can't see faces. This unit gives you the fixed phrases Portuguese people use on the phone and in messages."
+sound:
+  title: "The strong r"
+  explain: "At the start of a word, and for rr, Portuguese has a strong r. In Lisbon it is made in the throat, a lot like the Dutch 'g' or French 'r'. A single r between vowels is a quick tap, like in Spanish 'pero'."
+  examples:
+    - { pt: "Rita", en: "Rita" }
+    - { pt: "rede", en: "network / signal" }
+    - { pt: "recado", en: "message (left for someone)" }
+    - { pt: "carregador", en: "charger" }
+    - { pt: "correio", en: "post / mail" }
+grammar:
+  title: "Him, her, it: o, a, -lo, -la"
+  explain: "Him/it is o; her/it is a. It goes after the verb with a dash: vejo-o, conheço-a. After an infinitive ending in -r, the r drops and it becomes -lo/-la: ver + o = vê-lo. After não, it goes in front: não o vejo."
+  examples:
+    - { pt: "Conheço-a bem.", en: "I know her well." }
+    - { pt: "Vou vê-lo amanhã.", en: "I'm going to see him tomorrow." }
+    - { pt: "Não o encontro.", en: "I can't find it." }
+    - { pt: "A mensagem? Vou lê-la já.", en: "The message? I'll read it now." }
+phrases:
+  - pt: "Está? Quem fala?"
+    en: "Hello? Who's speaking?"
+    note: "'Está?' is how you answer the phone in Portugal."
+  - pt: "É o Lucas."
+    en: "It's Lucas."
+  - pt: "Posso falar com o João?"
+    en: "Can I speak to João?"
+  - pt: "Liga-me mais tarde."
+    en: "Call me later."
+  - pt: "Ele não está. Quer deixar recado?"
+    en: "He's not here. Do you want to leave a message?"
+  - pt: "Mandas-me uma mensagem?"
+    en: "Will you send me a message?"
+  - pt: "Não te ouço bem."
+    en: "I can't hear you well."
+  - pt: "Estou sem rede."
+    en: "I have no signal."
+  - pt: "Um momento, vou chamá-lo."
+    en: "One moment, I'll get him."
+  - pt: "Tens o número dela?"
+    en: "Do you have her number?"
+  - pt: "Vou mandar-te a morada."
+    en: "I'll send you the address."
+  - pt: "Desculpe, é engano."
+    en: "Sorry, wrong number."
+  - pt: "Tenho pouca bateria."
+    en: "My battery is low."
+  - pt: "Não o encontro."
+    en: "I can't find it."
+  - pt: "Conheces o Tiago?"
+    en: "Do you know Tiago?"
+  - pt: "Conheço-o bem."
+    en: "I know him well."
+  - pt: "Pode esperar um momento?"
+    en: "Can you hold on a moment?"
+  - pt: "A ligação está má."
+    en: "The line is bad."
+  - pt: "Depois ligo-te."
+    en: "I'll call you later."
+  - pt: "Vejo-a amanhã."
+    en: "I'll see her tomorrow."
+  - pt: "Não atende."
+    en: "There's no answer."
+  - pt: "Manda-me uma fotografia."
+    en: "Send me a photo."
+  - pt: "Vou buscá-la à estação."
+    en: "I'll pick her up at the station."
+  - pt: "Pode soletrar, se faz favor?"
+    en: "Can you spell it, please?"
+  - pt: "Não a conheço."
+    en: "I don't know her."
+  - pt: "Vou deixar uma mensagem de voz."
+    en: "I'll leave a voicemail."
+  - pt: "Tens o meu email?"
+    en: "Do you have my email?"
+  - pt: "Onde está o carregador?"
+    en: "Where's the charger?"
+  - pt: "Atende o telefone!"
+    en: "Answer the phone!"
+  - pt: "Tenho de desligar."
+    en: "I have to hang up."
+  - pt: "Beijinhos!"
+    en: "Love! / Bye! (to friends)"
+    note: "Common friendly sign-off in messages and calls."
+  - pt: "Um abraço."
+    en: "All the best. (friendly sign-off)"
+dialogue:
+  title: "Calling a friend"
+  lines:
+    - { who: "Miguel", pt: "Está? Quem fala?", en: "Hello? Who's speaking?" }
+    - { who: "Lucas", pt: "Olá, é o Lucas. Posso falar com a Inês?", en: "Hi, it's Lucas. Can I speak to Inês?" }
+    - { who: "Miguel", pt: "Ela não está. Quer deixar recado?", en: "She's not here. Do you want to leave a message?" }
+    - { who: "Lucas", pt: "Sim. Tenho o livro dela. Vejo-a amanhã?", en: "Yes. I have her book. Will I see her tomorrow?" }
+    - { who: "Miguel", pt: "Desculpe, não o ouço bem. A ligação está má.", en: "Sorry, I can't hear you well. The line is bad." }
+    - { who: "Lucas", pt: "Eu mando-lhe uma mensagem. Tenho pouca bateria.", en: "I'll send her a message. My battery is low." }
+    - { who: "Miguel", pt: "Está bem. Ela liga-lhe mais tarde.", en: "OK. She'll call you later." }
+    - { who: "Lucas", pt: "Obrigado. Até já!", en: "Thanks. Bye!" }
+listening:
+  - pt: "Está? Fala a Ana. O Tiago está?"
+    question: "Who is the caller looking for?"
+    options: ["Ana", "Tiago", "Lucas"]
+    answer: 1
+  - pt: "Não te ouço bem, estou no metro e estou sem rede."
+    question: "What is the problem?"
+    options: ["No signal", "No battery", "Wrong number"]
+    answer: 0
+  - pt: "Ele não está. Liga-lhe depois das seis."
+    question: "When should you call back?"
+    options: ["Before six", "At noon", "After six"]
+    answer: 2
+  - pt: "Vou buscá-lo ao aeroporto amanhã de manhã."
+    question: "Where is the speaker picking him up?"
+    options: ["At the station", "At the airport", "At work"]
+    answer: 1
+  - pt: "Não encontro o meu telemóvel. Podes ligar-me?"
+    question: "Why does the speaker want a call?"
+    options: ["To find their phone", "To talk about work", "To leave a message"]
+    answer: 0
+speaking:
+  tutor_role: "the flatmate of your friend Rita, answering Rita's phone"
+  task: "Phone Rita. She isn't there. Leave a message with her flatmate and arrange for her to call you back."
+  checklist:
+    - "Answers or opens with Está? and says who he is"
+    - "Asks to speak to Rita"
+    - "Leaves a message or asks her to call back (liga-me / ligar-me)"
+    - "Uses o or a as 'him/her/it' at least once"

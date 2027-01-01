@@ -1,0 +1,130 @@
+number: 31
+title: "Giving and sending"
+goal: "Give, lend, send and show things to people, and post a parcel."
+intro: "Many everyday sentences are about giving: pass me the salt, I'll send you the photos. In this unit you learn the small words for 'to me', 'to you' and 'to him/her'. You also send a parcel at the post office."
+sound:
+  title: "Final s sounds like 'sh'"
+  explain: "At the end of a word, Portuguese s sounds like English 'sh'. So 'mandas' sounds like 'mandash'. Before a vowel in the next word it becomes a 'z': 'os amigos' sounds like 'uz amigos'."
+  examples:
+    - { pt: "lhes", en: "to them" }
+    - { pt: "mandas", en: "you send" }
+    - { pt: "depois", en: "later" }
+    - { pt: "flores", en: "flowers" }
+    - { pt: "três cartas", en: "three letters" }
+grammar:
+  title: "me, te, lhe, nos, lhes (to me, to you…)"
+  explain: "These mean 'to me', 'to you', 'to him/her/you (formal)', 'to us', 'to them'. In a plain sentence they go after the verb with a hyphen: dá-me, mando-lhe. After não, já, ainda or a question word they go before: não lhe disse, o que te deram?"
+  examples:
+    - { pt: "Mando-lhe um email amanhã.", en: "I'll send you an email tomorrow." }
+    - { pt: "Ofereci-lhe um livro.", en: "I gave her a book." }
+    - { pt: "Não lhe digas nada!", en: "Don't tell him anything!" }
+    - { pt: "O que te deram no Natal?", en: "What did they give you for Christmas?" }
+phrases:
+  - pt: "Pode dar-me o sal?"
+    en: "Could you pass me the salt?"
+  - pt: "Dá-me um minuto."
+    en: "Give me a minute."
+  - pt: "Mando-lhe um email amanhã."
+    en: "I'll send you an email tomorrow."
+    note: "Lhe = to you (formal), to him, or to her."
+  - pt: "Vou mandar-te as fotos."
+    en: "I'll send you the photos."
+  - pt: "Manda-me a morada por mensagem."
+    en: "Text me the address."
+  - pt: "Já lhe mandei a fatura."
+    en: "I've already sent you the invoice."
+  - pt: "Emprestas-me dez euros?"
+    en: "Can you lend me ten euros?"
+  - pt: "Devolvo-te o dinheiro amanhã."
+    en: "I'll give you the money back tomorrow."
+  - pt: "Ofereci-lhe um livro."
+    en: "I gave her a book."
+    note: "Oferecer = give as a present."
+  - pt: "O que te deram no Natal?"
+    en: "What did they give you for Christmas?"
+  - pt: "Deram-me uma camisola."
+    en: "They gave me a sweater."
+  - pt: "Isto é para ti."
+    en: "This is for you."
+  - pt: "Comprei-te um bolo."
+    en: "I bought you a cake."
+  - pt: "Obrigado pela prenda!"
+    en: "Thanks for the present!"
+  - pt: "Mostra-me as fotos!"
+    en: "Show me the photos!"
+  - pt: "Pode mostrar-me onde é?"
+    en: "Could you show me where it is?"
+  - pt: "Explico-te depois."
+    en: "I'll explain later."
+  - pt: "Não lhe digas nada!"
+    en: "Don't tell him anything!"
+  - pt: "Telefono-lhe à noite."
+    en: "I'll phone her tonight."
+  - pt: "Perguntei-lhe as horas."
+    en: "I asked him the time."
+  - pt: "Escrevo-lhes todas as semanas."
+    en: "I write to them every week."
+  - pt: "Deixo-te a chave na caixa do correio."
+    en: "I'll leave you the key in the letterbox."
+  - pt: "Passas-me o pão?"
+    en: "Can you pass me the bread?"
+  - pt: "Os meus pais deram-nos uma prenda."
+    en: "My parents gave us a present."
+  - pt: "Ainda não lhe paguei."
+    en: "I haven't paid him yet."
+  - pt: "Queria enviar esta encomenda para a Holanda."
+    en: "I'd like to send this parcel to the Netherlands."
+  - pt: "Quanto custa enviar esta carta?"
+    en: "How much is it to send this letter?"
+  - pt: "Normal ou registada?"
+    en: "Standard or registered?"
+  - pt: "Queria dois selos, se faz favor."
+    en: "I'd like two stamps, please."
+  - pt: "É para oferecer?"
+    en: "Is it a gift?"
+    note: "Shops ask this to offer gift wrapping."
+  - pt: "Pode embrulhar, se faz favor?"
+    en: "Could you gift-wrap it, please?"
+  - pt: "Agradeço-lhe muito."
+    en: "Thank you very much. (formal)"
+dialogue:
+  title: "At the post office"
+  lines:
+    - { who: "Funcionária", pt: "Bom dia. Diga, se faz favor.", en: "Good morning. How can I help?" }
+    - { who: "Lucas", pt: "Bom dia. Queria enviar esta encomenda para a Holanda.", en: "Good morning. I'd like to send this parcel to the Netherlands." }
+    - { who: "Funcionária", pt: "Normal ou registada?", en: "Standard or registered?" }
+    - { who: "Lucas", pt: "Normal. Quanto custa?", en: "Standard. How much is it?" }
+    - { who: "Funcionária", pt: "São nove euros e vinte.", en: "That's nine euros twenty." }
+    - { who: "Lucas", pt: "Pode dar-me também dois selos para cartas?", en: "Could you also give me two stamps for letters?" }
+    - { who: "Funcionária", pt: "Com certeza. Mais alguma coisa?", en: "Certainly. Anything else?" }
+    - { who: "Lucas", pt: "Não, obrigado. Pago-lhe com cartão.", en: "No, thanks. I'll pay you by card." }
+    - { who: "Funcionária", pt: "Aqui tem o recibo. Bom dia!", en: "Here's your receipt. Have a good day!" }
+listening:
+  - pt: "Ofereci-lhe um livro pelo aniversário."
+    question: "What did he give as a birthday present?"
+    options: ["Flowers", "A book", "A sweater"]
+    answer: 1
+  - pt: "Manda-me a morada por mensagem, se faz favor."
+    question: "What should be sent by text?"
+    options: ["A photo", "A phone number", "The address"]
+    answer: 2
+  - pt: "Ainda não lhe paguei o jantar de ontem."
+    question: "What hasn't he done yet?"
+    options: ["Paid for last night's dinner", "Cooked dinner", "Called about dinner"]
+    answer: 0
+  - pt: "Quanto custa enviar esta carta para a Alemanha?"
+    question: "Where is the letter going?"
+    options: ["The Netherlands", "Germany", "Spain"]
+    answer: 1
+  - pt: "Os meus pais deram-nos uma máquina de café."
+    question: "What did the parents give them?"
+    options: ["Money", "A TV", "A coffee machine"]
+    answer: 2
+speaking:
+  tutor_role: "a clerk at a post office in Lisbon"
+  task: "Send a parcel to the Netherlands, ask the price, and buy some stamps."
+  checklist:
+    - "Says Queria enviar…"
+    - "Asks how much it costs"
+    - "Uses a pronoun with a verb (e.g. Pode dar-me…?)"
+    - "Thanks the clerk and says goodbye"

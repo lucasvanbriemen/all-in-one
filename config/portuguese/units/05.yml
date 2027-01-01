@@ -1,0 +1,129 @@
+number: 5
+title: "How are you?"
+goal: "Ask how someone is, say how you feel, and say where you are."
+intro: "You'll ask 'how are you?' and give a real answer. You'll learn the second verb for 'to be': estar. Portuguese uses it for feelings and places, every single day."
+sound:
+  title: "The two r sounds"
+  explain: "Between vowels, r is a quick tap, like a soft Dutch rolled r. At the start of a word, or written rr, it sounds like the Dutch g in 'goed', but softer. At the end of a word, r is a light tap."
+  examples:
+    - { pt: "Rita", en: "Rita" }
+    - { pt: "rapariga", en: "girl" }
+    - { pt: "obrigado", en: "thank you" }
+    - { pt: "agora", en: "now" }
+    - { pt: "estar", en: "to be" }
+grammar:
+  title: "Estar: how and where you are now"
+  explain: "Ser is who you are: sou holandês. Estar is how or where you are right now: estou cansado, estou aqui. Forms: estou, estás, está, estamos, estão."
+  examples:
+    - { pt: "Estou cansado.", en: "I'm tired." }
+    - { pt: "Como estás?", en: "How are you?" }
+    - { pt: "A Rita está ali.", en: "Rita is over there." }
+    - { pt: "Sou holandês, mas estou em Lisboa.", en: "I'm Dutch, but I'm in Lisbon." }
+phrases:
+  - pt: "Como estás?"
+    en: "How are you?"
+  - pt: "Tudo bem?"
+    en: "All good?"
+  - pt: "Tudo bem, e tu?"
+    en: "All good, and you?"
+  - pt: "Estou bem, obrigado."
+    en: "I'm fine, thanks."
+  - pt: "Muito bem."
+    en: "Very well."
+  - pt: "Mais ou menos."
+    en: "So-so."
+  - pt: "Como está?"
+    en: "How are you? (polite)"
+  - pt: "Estou cansado."
+    en: "I'm tired."
+    note: "A woman says 'cansada'."
+  - pt: "Estou contente."
+    en: "I'm happy."
+  - pt: "Estás bem?"
+    en: "Are you OK?"
+  - pt: "Está tudo bem."
+    en: "Everything's fine."
+  - pt: "Onde estás?"
+    en: "Where are you?"
+  - pt: "Estou aqui."
+    en: "I'm here."
+  - pt: "Estou ótimo!"
+    en: "I'm great!"
+  - pt: "A Rita está ali."
+    en: "Rita is over there."
+  - pt: "Estou com fome."
+    en: "I'm hungry."
+    note: "Literally 'I'm with hunger'."
+  - pt: "Estou doente."
+    en: "I'm ill."
+  - pt: "Estou com pressa."
+    en: "I'm in a hurry."
+  - pt: "Estou com sede."
+    en: "I'm thirsty."
+  - pt: "Estou de férias."
+    en: "I'm on holiday."
+  - pt: "Estou com frio."
+    en: "I'm cold."
+  - pt: "Então, como vai?"
+    en: "So, how's it going?"
+  - pt: "E a Inês, como está?"
+    en: "And how's Inês?"
+  - pt: "Ela está cansada."
+    en: "She's tired."
+  - pt: "Não estou bem."
+    en: "I'm not well."
+  - pt: "Que pena."
+    en: "What a shame."
+  - pt: "As melhoras!"
+    en: "Get well soon!"
+  - pt: "Ainda bem!"
+    en: "Good, I'm glad!"
+  - pt: "Estou nervoso."
+    en: "I'm nervous."
+  - pt: "O João é calmo, mas hoje está triste."
+    en: "João is a calm guy, but today he's sad."
+  - pt: "Estou farto."
+    en: "I'm fed up."
+    note: "Casual."
+  - pt: "Estou aqui à tua espera."
+    en: "I'm here waiting for you."
+dialogue:
+  title: "Bumping into a friend"
+  lines:
+    - { who: "João", pt: "Olá, Lucas! Tudo bem?", en: "Hi, Lucas! All good?" }
+    - { who: "Lucas", pt: "Olá, João! Tudo bem, e tu?", en: "Hi, João! All good, and you?" }
+    - { who: "João", pt: "Mais ou menos. Estou cansado.", en: "So-so. I'm tired." }
+    - { who: "Lucas", pt: "Que pena. E a Inês, como está?", en: "What a shame. And how's Inês?" }
+    - { who: "João", pt: "Está ótima! Está ali, no café.", en: "She's great! She's over there, in the café." }
+    - { who: "Lucas", pt: "Ainda bem! Desculpa, estou com pressa.", en: "Good! Sorry, I'm in a hurry." }
+    - { who: "João", pt: "Não faz mal. Até logo!", en: "No problem. See you!" }
+    - { who: "Lucas", pt: "Até logo!", en: "See you!" }
+listening:
+  - pt: "Estou com fome e com sede."
+    question: "How does the speaker feel?"
+    options: ["Tired and cold", "Hungry and thirsty", "Happy and hungry"]
+    answer: 1
+  - pt: "A Rita não está aqui, está ali."
+    question: "Where is Rita?"
+    options: ["Over there", "Here", "At home"]
+    answer: 0
+  - pt: "Hoje não estou bem, estou doente."
+    question: "What's wrong with the speaker?"
+    options: ["They're in a hurry", "They're sad", "They're ill"]
+    answer: 2
+  - pt: "Tudo bem, obrigado. Estou de férias!"
+    question: "Why is the speaker doing well?"
+    options: ["He's back at work", "He's on holiday", "He isn't tired"]
+    answer: 1
+  - pt: "O Tiago é calmo, mas hoje está nervoso."
+    question: "How is Tiago today?"
+    options: ["Nervous", "Calm", "Tired"]
+    answer: 0
+speaking:
+  tutor_role: "a Portuguese friend you meet by chance in the street"
+  task: "Greet your friend, ask how they are, say how you feel, and react to their answer."
+  checklist:
+    - "Asks 'Como estás?' or 'Tudo bem?'"
+    - "Says how he feels with estou (masculine: cansado, contente)"
+    - "Reacts with 'Que pena' or 'Ainda bem'"
+    - "Says goodbye"

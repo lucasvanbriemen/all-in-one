@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_14_120000) do
+ActiveRecord::Schema[8.0].define(version: 2027_01_01_120000) do
   create_table "alarms", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -264,6 +264,53 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_14_120000) do
     t.datetime "updated_at", null: false
     t.boolean "silent", default: false, null: false
     t.string "sender_id"
+  end
+
+  create_table "portuguese_cards", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.string "key", null: false
+    t.integer "unit", null: false
+    t.float "stability", null: false
+    t.float "difficulty", null: false
+    t.datetime "due_at", null: false
+    t.datetime "last_review_at"
+    t.integer "reps", default: 0, null: false
+    t.integer "lapses", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["due_at"], name: "index_portuguese_cards_on_due_at"
+    t.index ["key"], name: "index_portuguese_cards_on_key", unique: true
+  end
+
+  create_table "portuguese_days", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.date "date", null: false
+    t.text "done", size: :long, collation: "utf8mb4_bin"
+    t.integer "minutes", default: 0, null: false
+    t.string "note"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["date"], name: "index_portuguese_days_on_date", unique: true
+    t.check_constraint "json_valid(`done`)", name: "done"
+  end
+
+  create_table "portuguese_reviews", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.string "card_key", null: false
+    t.integer "grade", null: false
+    t.boolean "first", default: false, null: false
+    t.integer "seconds"
+    t.datetime "reviewed_at", null: false
+    t.index ["reviewed_at"], name: "index_portuguese_reviews_on_reviewed_at"
+  end
+
+  create_table "portuguese_units", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.integer "number", null: false
+    t.datetime "started_at"
+    t.integer "listening_score"
+    t.datetime "speaking_passed_at"
+    t.text "speaking_feedback"
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["number"], name: "index_portuguese_units_on_number", unique: true
   end
 
   create_table "reminders", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|

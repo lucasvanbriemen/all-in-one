@@ -39,7 +39,6 @@ function MoneyOverview() {
             <Text>{data.counterparty}: {format.money(data.amount)}</Text>
           </View>
         ))}
-        <HiddenOrnament spot="money" style={{alignSelf: 'flex-start', margin: 16}} />
       </ScrollView>
     </View>
   );

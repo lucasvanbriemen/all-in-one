@@ -1,0 +1,110 @@
+number: 45
+title: "A2 checkpoint"
+goal: "Hold a longer conversation mixing past, present, plans and opinions."
+intro: "You've reached A2! This unit reviews everything since unit 25 and adds small 'glue' words that make you sound natural. Then you'll have a longer, mixed conversation."
+sound:
+  title: "Linking words together"
+  explain: "Portuguese words run together. A final s before a vowel sounds like 'z': os amigos sounds like 'uzamigus'. Before a consonant it sounds like 'sh': os pais. Practise saying short phrases as one word."
+  examples:
+    - { pt: "os amigos", en: "the friends" }
+    - { pt: "as aulas", en: "the classes" }
+    - { pt: "dois euros", en: "two euros" }
+    - { pt: "três horas", en: "three hours" }
+    - { pt: "os pais", en: "the parents" }
+grammar:
+  title: "Review: which tense when?"
+  explain: "Now, or usually: present (trabalho). Lately, again and again: tenho + participle (tenho trabalhado). One finished event: perfeito (trabalhei). Describing or habits in the past: imperfeito (trabalhava). Plans: ir + verb (vou trabalhar)."
+  examples:
+    - { pt: "Trabalho num escritório.", en: "I work in an office." }
+    - { pt: "Tenho trabalhado imenso.", en: "I've been working loads lately." }
+    - { pt: "Ontem trabalhei até às oito.", en: "Yesterday I worked until eight." }
+    - { pt: "Quando era miúdo, trabalhava numa loja.", en: "When I was a kid, I worked in a shop." }
+    - { pt: "Amanhã vou trabalhar em casa.", en: "Tomorrow I'm going to work from home." }
+phrases:
+  - pt: "Deixa-me pensar."
+    en: "Let me think."
+  - pt: "Não faço ideia."
+    en: "I have no idea."
+  - pt: "Como assim?"
+    en: "What do you mean?"
+  - pt: "Pelo menos tentei."
+    en: "At least I tried."
+  - pt: "Ainda por cima, está a chover."
+    en: "On top of that, it's raining."
+  - pt: "Por acaso, sabes onde fica?"
+    en: "Do you happen to know where it is?"
+  - pt: "Pelos vistos, vai chover."
+    en: "Apparently, it's going to rain."
+  - pt: "Ou seja, não vens?"
+    en: "So you're not coming?"
+  - pt: "Afinal, não é tão difícil."
+    en: "It's not that hard after all."
+  - pt: "De qualquer forma, obrigado."
+    en: "Anyway, thanks."
+  - pt: "Por falar nisso, viste a Rita?"
+    en: "Speaking of which, have you seen Rita?"
+  - pt: "Pronto, está combinado."
+    en: "OK, that's settled."
+    note: "Pronto is a very common Portuguese filler: 'OK, right'."
+  - pt: "Espera aí um bocadinho."
+    en: "Hang on a sec."
+  - pt: "Estás a ver o que quero dizer?"
+    en: "Do you see what I mean?"
+  - pt: "Aliás, é mais barato."
+    en: "Besides, it's cheaper."
+  - pt: "Em princípio, sim."
+    en: "In principle, yes."
+dialogue:
+  title: "Catching up"
+  lines:
+    - { who: "Inês", pt: "Lucas! Há quanto tempo! Como estás?", en: "Lucas! Long time no see! How are you?" }
+    - { who: "Lucas", pt: "Olá, Inês! Tenho andado ocupado, mas estou bem.", en: "Hi, Inês! I've been busy, but I'm fine." }
+    - { who: "Inês", pt: "Já agora, como correu a viagem ao Porto?", en: "By the way, how was the trip to Porto?" }
+    - { who: "Lucas", pt: "Correu muito bem. Acho que o Porto é mais bonito do que Lisboa!", en: "It went really well. I think Porto is prettier than Lisbon!" }
+    - { who: "Inês", pt: "Como assim? Não concordo nada!", en: "What do you mean? I totally disagree!" }
+    - { who: "Lucas", pt: "Quer dizer, são diferentes. Estás a ver o que quero dizer?", en: "I mean, they're different. Do you see what I mean?" }
+    - { who: "Inês", pt: "Pronto, está bem. E no sábado, vens jantar connosco?", en: "OK, fine. And on Saturday, are you coming to dinner with us?" }
+    - { who: "Lucas", pt: "Em princípio, sim. A que horas?", en: "In principle, yes. What time?" }
+    - { who: "Inês", pt: "Às oito. Pelos vistos vai chover, por isso jantamos em casa.", en: "At eight. Apparently it's going to rain, so we'll eat at home." }
+    - { who: "Lucas", pt: "De qualquer forma, eu levo o vinho!", en: "Either way, I'll bring the wine!" }
+listening:
+  - pt: "Queria uma bica e um pastel de nata, se faz favor."
+    question: "What does the customer order?"
+    options: ["An espresso and a custard tart", "A milky coffee and toast", "Tea and a cake"]
+    answer: 0
+  - pt: "O comboio para Sintra sai às dez e um quarto da linha dois."
+    question: "When does the train leave?"
+    options: ["10:45", "10:15", "2:10"]
+    answer: 1
+  - pt: "Ontem fui ao médico porque me doía muito a cabeça."
+    question: "Why did the speaker go to the doctor?"
+    options: ["A stomach ache", "A sore back", "A bad headache"]
+    answer: 2
+  - pt: "Tenho andado muito cansado porque tenho trabalhado até tarde."
+    question: "Why has the speaker been tired?"
+    options: ["Working late", "Sleeping badly because of noise", "Being ill"]
+    answer: 0
+  - pt: "A renda é de novecentos euros, com água e luz incluídas."
+    question: "What is included in the rent?"
+    options: ["Only water", "Water and electricity", "Nothing"]
+    answer: 1
+  - pt: "Quando era miúdo, costumava passar o verão em casa dos meus avós."
+    question: "What did the speaker do as a child?"
+    options: ["Went to summer camp", "Stayed at home", "Spent summers at his grandparents'"]
+    answer: 2
+  - pt: "A Rita disse que não podia vir ao jantar porque estava doente."
+    question: "Why isn't Rita coming to dinner?"
+    options: ["She's working", "She's ill", "She's travelling"]
+    answer: 1
+  - pt: "Para a semana vou ao Algarve com uns amigos. Vamos de carro."
+    question: "How are they travelling?"
+    options: ["By car", "By train", "By plane"]
+    answer: 0
+speaking:
+  tutor_role: "a Portuguese friend at a dinner party who asks about Lucas's life in Portugal"
+  task: "Have a longer chat: say what you've been doing lately, tell about a recent trip or weekend, give your opinion on life in Portugal, and make a plan to meet again."
+  checklist:
+    - "Uses tenho + participle for what's been happening lately"
+    - "Tells a past event with the perfeito and the imperfeito"
+    - "Gives an opinion with Acho que… and agrees or disagrees"
+    - "Makes a plan with vou + verb and uses at least two glue phrases (Pelos vistos, Afinal…)"

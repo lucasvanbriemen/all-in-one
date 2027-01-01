@@ -16,6 +16,7 @@ import {openSource, push} from './components/push';
 import {useCompactLayout} from './components/useCompactLayout';
 import {useKeyCommand} from './components/useKeyCommand';
 import {LightsPage} from './components/lights/LightsPage';
+import {PortuguesePage} from './components/portuguese/PortuguesePage';
 import {SearchModal} from './components/home/SearchModal';
 import {colorWithTransparency, useColor} from './components/theme';
 
@@ -27,6 +28,7 @@ const APPLICATIONS = {
   messages: MessagesPage,
   lights: LightsPage,
   ai: AiPage,
+  portuguese: PortuguesePage,
 };
 
 export default function App() {

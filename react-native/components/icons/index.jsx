@@ -80,6 +80,12 @@ const ICONS = {
   alert: AlertIcon,
   ...WEATHER_ICONS,
   logo: LogoIcon,
+  // The Portuguese course's tabs.
+  today: ClockIcon,
+  practice: CheckDoubleIcon,
+  units: FilesIcon,
+  tutor: SendIcon,
+  year: StatsIcon,
 };
 
 export function Icon({name, size, color}) {

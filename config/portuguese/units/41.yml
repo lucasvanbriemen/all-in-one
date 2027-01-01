@@ -1,0 +1,129 @@
+number: 41
+title: "At the market"
+goal: "Buy food in the right amounts at a market, butcher's or grocer's."
+intro: "Portuguese markets and small shops sell by the kilo, the dozen and the slice. You'll learn to ask for exact amounts and answer 'Mais alguma coisa?'. This makes daily shopping quick and easy."
+sound:
+  title: "The letter x"
+  explain: "The letter x usually sounds like English 'sh': peixe, caixa, baixo. In a few words it sounds like 's' (próximo). Learn those few one by one."
+  examples:
+    - { pt: "peixe", en: "fish" }
+    - { pt: "peixaria", en: "fishmonger's" }
+    - { pt: "caixa", en: "checkout" }
+    - { pt: "baixo", en: "low" }
+    - { pt: "lixo", en: "rubbish" }
+    - { pt: "próximo", en: "next" }
+grammar:
+  title: "Quantities: um quilo de…"
+  explain: "Say the amount, then de, then the food: um quilo de tomates. Meio becomes meia before a feminine word: meio quilo, meia dúzia. Containers work the same way: uma lata de atum, um pacote de leite."
+  examples:
+    - { pt: "Um quilo de tomates.", en: "A kilo of tomatoes." }
+    - { pt: "Meio quilo de cebolas.", en: "Half a kilo of onions." }
+    - { pt: "Meia dúzia de ovos.", en: "Half a dozen eggs." }
+    - { pt: "Uma lata de atum.", en: "A tin of tuna." }
+phrases:
+  - pt: "Queria um quilo de tomates."
+    en: "I'd like a kilo of tomatoes."
+  - pt: "Pode pesar isto, se faz favor?"
+    en: "Could you weigh this, please?"
+  - pt: "É tudo, obrigado."
+    en: "That's all, thanks."
+  - pt: "Meio quilo de cebolas, se faz favor."
+    en: "Half a kilo of onions, please."
+  - pt: "Meia dúzia de ovos."
+    en: "Half a dozen eggs."
+  - pt: "Quanto custa o quilo?"
+    en: "How much is it per kilo?"
+  - pt: "Cem gramas de fiambre, se faz favor."
+    en: "A hundred grams of ham, please."
+  - pt: "Precisa de saco?"
+    en: "Do you need a bag?"
+  - pt: "Uma lata de atum."
+    en: "A tin of tuna."
+  - pt: "Um pacote de leite."
+    en: "A carton of milk."
+  - pt: "Onde é o talho?"
+    en: "Where's the butcher's?"
+  - pt: "Este peixe é fresco?"
+    en: "Is this fish fresh?"
+  - pt: "Pode limpar o peixe, se faz favor?"
+    en: "Could you clean the fish, please?"
+    note: "Fishmongers gut and scale fish for free."
+  - pt: "Duas postas de bacalhau."
+    en: "Two pieces of salt cod."
+  - pt: "Um molho de coentros."
+    en: "A bunch of coriander."
+  - pt: "Uma garrafa de azeite."
+    en: "A bottle of olive oil."
+  - pt: "Pode dar-me um saco?"
+    en: "Could I have a bag?"
+  - pt: "Um bocadinho mais."
+    en: "A little bit more."
+  - pt: "São cento e vinte gramas. Pode ser?"
+    en: "It's 120 grams. Is that OK?"
+  - pt: "Está bem assim."
+    en: "That's fine as it is."
+  - pt: "Um pouco menos, se faz favor."
+    en: "A bit less, please."
+  - pt: "Pode cortar às fatias?"
+    en: "Could you slice it?"
+  - pt: "As laranjas são do Algarve?"
+    en: "Are the oranges from the Algarve?"
+  - pt: "Tem fruta da época?"
+    en: "Do you have fruit in season?"
+  - pt: "A mercearia fecha às sete."
+    en: "The grocer's closes at seven."
+  - pt: "Aceita cartão?"
+    en: "Do you take cards?"
+  - pt: "Tem troco de cinquenta?"
+    en: "Do you have change for a fifty?"
+  - pt: "Um frasco de mel."
+    en: "A jar of honey."
+  - pt: "Quatro peitos de frango."
+    en: "Four chicken breasts."
+  - pt: "Um saco de batatas."
+    en: "A bag of potatoes."
+  - pt: "Vou à peixaria."
+    en: "I'm going to the fishmonger's."
+  - pt: "Estas maçãs estão maduras?"
+    en: "Are these apples ripe?"
+dialogue:
+  title: "At the market stall"
+  lines:
+    - { who: "Vendedora", pt: "Bom dia! O que vai ser?", en: "Good morning! What can I get you?" }
+    - { who: "Lucas", pt: "Bom dia. Queria um quilo de tomates e meio quilo de cebolas.", en: "Good morning. I'd like a kilo of tomatoes and half a kilo of onions." }
+    - { who: "Vendedora", pt: "Aqui tem. Mais alguma coisa?", en: "Here you are. Anything else?" }
+    - { who: "Lucas", pt: "Quanto custam as laranjas?", en: "How much are the oranges?" }
+    - { who: "Vendedora", pt: "Dois euros o quilo. São do Algarve, muito doces.", en: "Two euros a kilo. They're from the Algarve, very sweet." }
+    - { who: "Lucas", pt: "Então dê-me dois quilos, se faz favor.", en: "Then give me two kilos, please." }
+    - { who: "Vendedora", pt: "Com certeza. Mais alguma coisa?", en: "Certainly. Anything else?" }
+    - { who: "Lucas", pt: "Meia dúzia de ovos. É tudo, obrigado. Aceita cartão?", en: "Half a dozen eggs. That's all, thanks. Do you take cards?" }
+    - { who: "Vendedora", pt: "Só dinheiro, desculpe. Há multibanco ali ao lado.", en: "Cash only, sorry. There's a cash machine next door." }
+listening:
+  - pt: "Queria meio quilo de tomates e uma dúzia de ovos."
+    question: "What does the customer buy?"
+    options: ["Half a kilo of tomatoes and a dozen eggs", "A kilo of tomatoes and six eggs", "Half a kilo of onions and a dozen eggs"]
+    answer: 0
+  - pt: "O talho fecha à uma e abre outra vez às três."
+    question: "When is the butcher's closed?"
+    options: ["All afternoon", "From three to seven", "From one to three"]
+    answer: 2
+  - pt: "O queijo fica a três euros e meio. Mais alguma coisa?"
+    question: "How much is the cheese?"
+    options: ["€2.50", "€3.50", "€13.50"]
+    answer: 1
+  - pt: "Não aceitamos cartão, mas há multibanco ao lado da farmácia."
+    question: "Where can the customer get cash?"
+    options: ["Inside the shop", "At the bank across the street", "Next to the pharmacy"]
+    answer: 2
+  - pt: "Duas latas de atum e um pacote de arroz, se faz favor."
+    question: "What does the customer ask for?"
+    options: ["Two tins of tuna and a packet of rice", "Two cartons of milk and some rice", "A tin of tuna and two packets of rice"]
+    answer: 0
+speaking:
+  tutor_role: "a stallholder at a Lisbon food market"
+  task: "Buy fruit, vegetables and eggs in exact amounts, ask a price, and ask how you can pay."
+  checklist:
+    - "Uses at least two quantities (um quilo de, meio quilo, meia dúzia…)"
+    - "Asks a price (Quanto custa…?)"
+    - "Answers Mais alguma coisa? (É tudo / Queria também…)"
+    - "Asks about paying (Aceita cartão?)"
