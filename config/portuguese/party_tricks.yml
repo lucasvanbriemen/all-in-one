@@ -1,0 +1,154 @@
+# Party-trick cards: phrases that make Portuguese people laugh or go "how do you know that?!".
+# Won from chests in the Portuguese course. key never changes once published (rewards refer to it).
+- key: tigres
+  pt: Três pratos de trigo para três tigres tristes.
+  en: Three plates of wheat for three sad tigers.
+  tip: A tongue twister every Portuguese child knows. Say it fast, three times.
+- key: rato
+  pt: O rato roeu a rolha da garrafa do rei da Rússia.
+  en: The mouse gnawed the cork of the King of Russia's bottle.
+  tip: A tongue twister for the rolled and the throat R.
+- key: fixe
+  pt: Fixe!
+  en: Cool!
+  tip: Said all the time in Portugal, and never in Brazil.
+- key: bue
+  pt: Isso é bué fixe.
+  en: That's really cool.
+  tip: Bué means very or lots, Lisbon slang from Angolan Portuguese.
+- key: pois
+  pt: Pois, pois.
+  en: Yeah, yeah. Right.
+  tip: The most Portuguese word. Nod slowly while you say it.
+- key: tasebem
+  pt: Tá-se bem.
+  en: All good, chilling.
+  tip: Very relaxed, said by young people. Short for "está-se bem".
+- key: oraessa
+  pt: Ora essa!
+  en: Don't mention it! / Come on now!
+  tip: A warm answer to "obrigado", a bit old-fashioned and charming.
+- key: tintas
+  pt: Estou-me nas tintas.
+  en: I couldn't care less.
+  tip: Literally "I'm in the paints".
+- key: bilhar
+  pt: Vai dar uma volta ao bilhar grande!
+  en: Get lost!
+  tip: Literally "go take a walk around the big billiard table". Cheeky, say it with a smile.
+- key: potes
+  pt: Está a chover a potes.
+  en: It's pouring down.
+  tip: Literally "it's raining pots".
+- key: lata
+  pt: Que lata!
+  en: What a nerve!
+  tip: Lata is a tin can; "ter lata" is to be cheeky.
+- key: olhos
+  pt: Custa os olhos da cara.
+  en: It costs an arm and a leg.
+  tip: Literally "it costs the eyes of your face".
+- key: rossio
+  pt: É meter o Rossio na Betesga.
+  en: That's trying to fit too much into too little space.
+  tip: Rossio is a big Lisbon square, Betesga a tiny street next to it. Lisboetas love this one.
+- key: queijo
+  pt: Pão, pão, queijo, queijo.
+  en: Plain and simple. No nonsense.
+  tip: Literally "bread, bread, cheese, cheese".
+- key: carametade
+  pt: Esta é a minha cara-metade.
+  en: This is my better half.
+  tip: Literally "my face-half".
+- key: saude
+  pt: Saúde!
+  en: Cheers! / Bless you!
+  tip: For a toast and after a sneeze. Look people in the eye when you clink.
+- key: proveito
+  pt: Bom proveito!
+  en: Enjoy your meal!
+  tip: Said to people who are eating, even strangers at the next table.
+- key: desenrascar
+  pt: Vamos ter de nos desenrascar.
+  en: We'll have to improvise our way out of this.
+  tip: Desenrascar is the famous "untranslatable" Portuguese skill of getting out of a mess somehow.
+- key: saudades
+  pt: Tenho saudades tuas.
+  en: I miss you.
+  tip: Saudade is the Portuguese longing for someone or something. Use it on your friend.
+- key: bica
+  pt: Uma bica, se faz favor.
+  en: An espresso, please.
+  tip: How Lisbon orders an espresso. In Porto it's "um cimbalino".
+- key: fino
+  pt: Um fino, se faz favor.
+  en: A small draught beer, please.
+  tip: That's Porto. In Lisbon the same beer is "uma imperial".
+- key: galao
+  pt: Um galão e um pastel de nata, se faz favor.
+  en: A milky coffee in a glass and a custard tart, please.
+  tip: The perfect Portuguese breakfast order.
+- key: azeites
+  pt: Hoje ele está com os azeites.
+  en: He's in a bad mood today.
+  tip: Literally "he's with the olive oils".
+- key: navios
+  pt: Fiquei a ver navios.
+  en: I was left empty-handed.
+  tip: Literally "I stayed watching ships", like people waiting on the quay for ships that never came.
+- key: cao
+  pt: Quem não tem cão, caça com gato.
+  en: You make do with what you have.
+  tip: Literally "who has no dog, hunts with a cat".
+- key: passaro
+  pt: Mais vale um pássaro na mão do que dois a voar.
+  en: A bird in the hand is worth two in the bush.
+  tip: Literally "better one bird in the hand than two flying".
+- key: devagar
+  pt: Devagar se vai ao longe.
+  en: Slowly you get far.
+  tip: Your motto for this year.
+- key: tres
+  pt: Não há duas sem três.
+  en: Things come in threes.
+  tip: Say it after something happens twice.
+- key: seca
+  pt: Que seca!
+  en: How boring!
+  tip: Seca means dry or drought. A boring meeting is "uma seca".
+- key: giro
+  pt: Que giro!
+  en: How cute! / How nice!
+  tip: For a nice flat, a cute dog or a good idea. Very European Portuguese.
+- key: porreiro
+  pt: Porreiro, pá!
+  en: Great, mate!
+  tip: A former prime minister was caught saying this on camera, so everyone knows it.
+- key: epa
+  pt: Épá, a sério?
+  en: Oh man, seriously?
+  tip: Épá goes at the start of almost any surprised sentence.
+- key: bezerra
+  pt: Estava a pensar na morte da bezerra.
+  en: I was daydreaming.
+  tip: Literally "I was thinking about the death of the calf".
+- key: lingua
+  pt: Ele deu com a língua nos dentes.
+  en: He spilled the beans.
+  tip: Literally "he hit his tongue on his teeth".
+- key: bife
+  pt: Estou feito ao bife.
+  en: I'm in big trouble.
+  tip: Literally "I'm made into a steak".
+- key: macaco
+  pt: Cada macaco no seu galho.
+  en: Everyone should mind their own business.
+  tip: Literally "every monkey on its own branch".
+- key: passarinho
+  pt: Olha o passarinho!
+  en: Say cheese!
+  tip: Literally "look at the little bird", said when taking a photo.
+- key: nempensar
+  pt: Nem pensar!
+  en: No way!
+  tip: Short and strong. Works for anything.

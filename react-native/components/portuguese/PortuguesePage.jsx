@@ -1,8 +1,10 @@
 import React, {useEffect} from 'react';
 import {AppState, StyleSheet, View} from 'react-native';
 
+import {Celebrations} from './Celebrations';
+import {PathView} from './PathView';
 import {PracticeView} from './PracticeView';
-import {TodayView} from './TodayView';
+import {TrophiesView} from './TrophiesView';
 import {TutorView} from './TutorView';
 import {UnitsView} from './UnitsView';
 import {YearView} from './YearView';
@@ -11,18 +13,20 @@ import {speech} from './speech';
 import {useAppContext} from '../../context/AppContext';
 
 const VIEWS = {
-  today: TodayView,
+  today: PathView,
+  rewards: TrophiesView,
   practice: PracticeView,
   units: UnitsView,
   tutor: TutorView,
   year: YearView,
 };
 
-// Learning European Portuguese: a course of 45 lessons that follows your own pace (the server's
-// Portuguese::Progress decides what's due and how much is new), with flashcards, lessons, a Claude tutor and the year.
+// Learning European Portuguese: a course of 45 lessons as one path of small steps, at your own pace (the server's
+// Portuguese::Progress decides what's due and how much is new), made into a game (Portuguese::Game): points,
+// streaks, levels, chests and badges. Plus extra practice, the library of lessons, a Claude tutor and the year.
 export function PortuguesePage() {
   const {get} = useAppContext();
-  const View_ = VIEWS[get('app.activeSidebarItem')] ?? TodayView;
+  const View_ = VIEWS[get('app.activeSidebarItem')] ?? PathView;
 
   usePracticeMinutes();
   useEffect(() => () => speech.stop(), []);
@@ -30,6 +34,7 @@ export function PortuguesePage() {
   return (
     <View style={styles.root}>
       <View_ />
+      <Celebrations />
     </View>
   );
 }

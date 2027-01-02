@@ -12,5 +12,6 @@ RCT_EXTERN_METHOD(speak
                   : (RCTPromiseResolveBlock)resolve rejecter
                   : (RCTPromiseRejectBlock)reject)
 RCT_EXTERN_METHOD(stop)
+RCT_EXTERN_METHOD(effect : (NSString *)name)
 
 @end

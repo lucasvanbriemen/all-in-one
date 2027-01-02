@@ -81,7 +81,8 @@ const ICONS = {
   ...WEATHER_ICONS,
   logo: LogoIcon,
   // The Portuguese course's tabs.
-  today: ClockIcon,
+  today: HomeIcon,
+  rewards: HeartIcon,
   practice: CheckDoubleIcon,
   units: FilesIcon,
   tutor: SendIcon,

@@ -285,11 +285,24 @@ ActiveRecord::Schema[8.0].define(version: 2027_01_01_120000) do
     t.date "date", null: false
     t.text "done", size: :long, collation: "utf8mb4_bin"
     t.integer "minutes", default: 0, null: false
+    t.integer "xp", default: 0, null: false
+    t.datetime "goal_met_at"
+    t.boolean "freeze_used", default: false, null: false
     t.string "note"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["date"], name: "index_portuguese_days_on_date", unique: true
     t.check_constraint "json_valid(`done`)", name: "done"
+  end
+
+  create_table "portuguese_rewards", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.string "kind", null: false
+    t.string "key", null: false
+    t.text "data", size: :long, collation: "utf8mb4_bin"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["kind", "key"], name: "index_portuguese_rewards_on_kind_and_key", unique: true
+    t.check_constraint "json_valid(`data`)", name: "data"
   end
 
   create_table "portuguese_reviews", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
@@ -299,6 +312,17 @@ ActiveRecord::Schema[8.0].define(version: 2027_01_01_120000) do
     t.integer "seconds"
     t.datetime "reviewed_at", null: false
     t.index ["reviewed_at"], name: "index_portuguese_reviews_on_reviewed_at"
+  end
+
+  create_table "portuguese_steps", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.string "key", null: false
+    t.integer "unit", null: false
+    t.datetime "completed_at"
+    t.boolean "skipped", default: false, null: false
+    t.integer "attempts", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["key"], name: "index_portuguese_steps_on_key", unique: true
   end
 
   create_table "portuguese_units", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|

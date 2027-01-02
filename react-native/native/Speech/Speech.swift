@@ -1,6 +1,9 @@
 import AVFoundation
 import Foundation
 import React
+#if canImport(AppKit)
+import AppKit
+#endif
 
 // Reads Portuguese out loud with Apple's own voices (AVSpeechSynthesizer), on the device and offline.
 // The Portuguese course uses the Portugal voices (pt-PT); better ones can be downloaded in
@@ -48,6 +51,21 @@ final class Speech: NSObject {
 
     @objc func stop() {
         DispatchQueue.main.async { self.synthesizer.stopSpeaking(at: .immediate) }
+    }
+
+    // A short game sound on the Mac, one of the system sounds ("Pop", "Glass", "Hero"...), with a tap on
+    // a Force Touch trackpad. The iPhone uses haptics instead (react-native-haptic-feedback).
+    @objc(effect:)
+    func effect(_ name: String) {
+        #if canImport(AppKit)
+        DispatchQueue.main.async {
+            if let sound = NSSound(named: NSSound.Name(name)) {
+                sound.volume = 0.5
+                sound.play()
+            }
+            NSHapticFeedbackManager.defaultPerformer.perform(.generic, performanceTime: .now)
+        }
+        #endif
     }
 
     private static func voices(for language: String) -> [AVSpeechSynthesisVoice] {

@@ -50,6 +50,18 @@ production:
     queue: default
     schedule: every 6 hours
 
+  # Portuguese: a nudge in the morning and the evening while the day's goal isn't reached (PortugueseReminderJob).
+  portuguese_morning_reminder:
+    class: PortugueseReminderJob
+    queue: default
+    args: [ "morning" ]
+    schedule: every day at 9am Europe/Amsterdam
+  portuguese_evening_reminder:
+    class: PortugueseReminderJob
+    queue: default
+    args: [ "evening" ]
+    schedule: every day at 8pm Europe/Amsterdam
+
   # Opens the day's advent calendar door with a push, Dec 1–24.
   advent_push:
     class: AdventPushJob

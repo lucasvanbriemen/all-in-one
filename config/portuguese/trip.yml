@@ -1,0 +1,77 @@
+# Levels in the Portuguese course: a trip from the south-west tip of Portugal up to Porto.
+# Level n is reached at PortugueseConfig::LEVEL_XP * (n - 1)² points. Each stop has one fact to tell at a party.
+- name: Sagres
+  region: Algarve
+  fact: Cabo de São Vicente, next to Sagres, was once thought to be the end of the world.
+- name: Lagos
+  region: Algarve
+  fact: The golden cliffs and sea caves of Ponta da Piedade are best seen from a small boat.
+- name: Portimão
+  region: Algarve
+  fact: Portimão is famous for sardinhas assadas, sardines grilled on charcoal in the street.
+- name: Silves
+  region: Algarve
+  fact: Silves has a red sandstone castle from the time the Moors ruled the Algarve.
+- name: Faro
+  region: Algarve
+  fact: Faro's Igreja do Carmo has a Capela dos Ossos, a small chapel lined with human bones.
+- name: Tavira
+  region: Algarve
+  fact: From Tavira a little ferry takes you to Ilha de Tavira, an island that is one long beach.
+- name: Mértola
+  region: Alentejo
+  fact: Mértola's main church on the hill above the Guadiana river used to be a mosque.
+- name: Beja
+  region: Alentejo
+  fact: The Alentejo around Beja is where cante alentejano comes from, slow songs sung by groups without instruments.
+- name: Évora
+  region: Alentejo
+  fact: Évora has a Roman temple in the middle of town, and its own Capela dos Ossos.
+- name: Monsaraz
+  region: Alentejo
+  fact: Tiny walled Monsaraz looks out over Alqueva, one of the biggest artificial lakes in Europe.
+- name: Setúbal
+  region: Península de Setúbal
+  fact: Dolphins live in the Sado river at Setúbal, and the town's dish is choco frito, fried cuttlefish.
+- name: Sesimbra
+  region: Península de Setúbal
+  fact: Sesimbra is a fishing town under a castle, and a good place for fresh grilled fish.
+- name: Lisboa
+  region: Lisboa
+  fact: Lisbon is called the city of seven hills, and the old yellow tram 28 rattles up most of them.
+- name: Belém
+  region: Lisboa
+  fact: The pastéis de Belém recipe came from the monks of the Jerónimos monastery next door, and it's still a secret.
+- name: Sintra
+  region: Lisboa
+  fact: The colourful Palácio da Pena sits on a hilltop in Sintra, often above the clouds.
+- name: Cascais
+  region: Lisboa
+  fact: At Boca do Inferno near Cascais, the sea crashes into a hole in the cliffs.
+- name: Óbidos
+  region: Centro
+  fact: In walled Óbidos you drink ginjinha, a cherry liqueur, from a small chocolate cup, and then eat the cup.
+- name: Nazaré
+  region: Centro
+  fact: Nazaré has some of the biggest waves ever surfed, thanks to a deep canyon under the sea.
+- name: Tomar
+  region: Centro
+  fact: Tomar's Convento de Cristo was a castle of the Knights Templar.
+- name: Coimbra
+  region: Centro
+  fact: Coimbra has one of the oldest universities in Europe, and its own fado, sung by men in black student capes.
+- name: Aveiro
+  region: Centro
+  fact: Aveiro has canals with colourful moliceiro boats, and sweet ovos moles made from egg yolk and sugar.
+- name: Viseu
+  region: Centro
+  fact: Viseu is the heart of the Dão wine region.
+- name: Guimarães
+  region: Norte
+  fact: 'A wall in Guimarães says "Aqui nasceu Portugal": Portugal was born here.'
+- name: Douro
+  region: Norte
+  fact: Port wine grapes grow on steep terraces along the Douro river.
+- name: Porto
+  region: Norte
+  fact: People from Porto are called tripeiros, tripe eaters, and their famous sandwich is the francesinha. Chegaste!

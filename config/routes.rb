@@ -116,6 +116,11 @@ Rails.application.routes.draw do
   post "/portuguese/tutor/judge", to: "portuguese#tutor_judge", as: :portuguese_tutor_judge
   post "/portuguese/tutor/reset", to: "portuguese#tutor_reset", as: :portuguese_tutor_reset
   post "/portuguese/story", to: "portuguese#story", as: :portuguese_story
+  post "/portuguese/steps/:key/complete", to: "portuguese#complete_step", as: :portuguese_complete_step
+  post "/portuguese/steps/:key/skip", to: "portuguese#skip_step", as: :portuguese_skip_step
+  post "/portuguese/chest", to: "portuguese#open_chest", as: :portuguese_chest
+  get "/portuguese/rewards", to: "portuguese#trophies", as: :portuguese_rewards
+  post "/portuguese/goal", to: "portuguese#goal", as: :portuguese_goal
 
   get "/search", to: "search#index"
   post "/search/picks", to: "search_picks#create"

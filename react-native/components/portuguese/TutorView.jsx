@@ -2,7 +2,8 @@ import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
 
 import {Button, Card, Heading, Muted, SpeakButton} from './ui';
-import {post, useBump, usePortuguese} from './data';
+import {post, useBump, useGo, usePortuguese} from './data';
+import {useRewards} from './rewards';
 import {speech, splitTutorReply} from './speech';
 import {MessageInput} from '../messages/MessageInput';
 import {useAppContext} from '../../context/AppContext';
@@ -16,6 +17,8 @@ export function TutorView() {
   const styles = useStyles();
   const {get, set} = useAppContext();
   const bump = useBump();
+  const go = useGo();
+  const handleRewards = useRewards();
   const bottomInset = useBottomInset();
   const keyboardHeight = useKeyboardHeight();
   const scrollRef = useRef(null);
@@ -35,10 +38,10 @@ export function TutorView() {
     if (portuguese) speech.say(portuguese).catch(() => {});
   }, []);
 
-  const start = useCallback(async (kind, unit) => {
+  const start = useCallback(async (kind, unit, fromPath = false) => {
     if (!unit) return;
     if (get('portuguese.chat')?.conversation) post('/portuguese/tutor/reset', {conversation: get('portuguese.chat').conversation}).catch(() => {});
-    set('portuguese.chat', {kind, unit, messages: [], conversation: null, verdict: null});
+    set('portuguese.chat', {kind, unit, fromPath, messages: [], conversation: null, verdict: null});
     setBusy(true);
     setError(null);
     try {
@@ -56,7 +59,7 @@ export function TutorView() {
   useEffect(() => {
     if (request?.at && request.at !== get('portuguese.tutorHandled')) {
       set('portuguese.tutorHandled', request.at);
-      start(request.kind, request.unit);
+      start(request.kind, request.unit, request.fromPath);
     }
   }, [request, get, set, start]);
 
@@ -83,6 +86,7 @@ export function TutorView() {
     try {
       const verdict = await post('/portuguese/tutor/judge', {conversation: chat.conversation, unit: chat.unit});
       update({verdict});
+      handleRewards(verdict.rewards);
       bump();
     } catch {
       setError('The tutor couldn’t check it just now. Try again.');
@@ -141,9 +145,13 @@ export function TutorView() {
 
         {chat?.verdict ? (
           <Card style={chat.verdict.passed ? styles.passed : null}>
-            <Text style={styles.cardTitle}>{chat.verdict.passed ? 'Passed!' : 'Not quite yet'}</Text>
+            <Text style={styles.cardTitle}>{chat.verdict.passed ? '🎭 Passed!' : 'Not quite yet'}</Text>
             <Muted>{chat.verdict.feedback}</Muted>
             {chat.verdict.missing?.length ? <Muted style={styles.small}>Still to do: {chat.verdict.missing.join(', ')}</Muted> : null}
+            {chat.verdict.passed || chat.fromPath ? (
+              <Button title={chat.verdict.passed ? 'Back to the path' : 'Back to the path (try again later)'} kind={chat.verdict.passed ? 'primary' : 'secondary'}
+                onPress={() => { set('portuguese.chat', null); go('today'); }} />
+            ) : null}
           </Card>
         ) : null}
 

@@ -38,6 +38,8 @@ module Assistant
     # so a burst of messages becomes one summary.
     def self.notification_arrived(notification)
       return unless Speaker.configured?
+      # Portuguese reminders are only pushes, not said out loud at home.
+      return if notification.source == PortugueseConfig::REMINDER_SOURCE
 
       version = Rails.cache.increment("assistant/announce", 1, expires_in: 1.hour)
       AssistantAnnounceJob.set(wait: AiConfig::ANNOUNCE_AFTER).perform_later("notifications", version)
@@ -50,7 +52,7 @@ module Assistant
 
       # Everything since the last read-out, also what came in while that one was being made.
       last = Rails.cache.read("assistant/announced_id").to_i
-      rows = unread_since(10.minutes.ago).select { |notification| notification.id > last }
+      rows = unread_since(10.minutes.ago).select { |notification| notification.id > last && notification.source != PortugueseConfig::REMINDER_SOURCE }
       return if rows.empty?
 
       Rails.cache.write("assistant/announced_id", rows.map(&:id).max, expires_in: 1.day)

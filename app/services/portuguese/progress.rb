@@ -1,23 +1,29 @@
 module Portuguese
   # Where you are in the course, and what today looks like: which cards are due, how many new phrases
-  # you're ready for (from how well the last week went), which lessons are open, and what's left to do.
-  # The numbers it works with are in PortugueseConfig.
+  # you're ready for (from how well the last week went), where you are on the path (Portuguese::Path),
+  # and what you've earned (Portuguese::Game). The numbers it works with are in PortugueseConfig.
   class Progress
     def initialize(now: Time.current)
       @now = now.in_time_zone(self.class.zone)
     end
 
+    attr_reader :now
+
     def self.zone = ActiveSupport::TimeZone[LightsConfig::TIME_ZONE]
+
+    def game = @game ||= Game.new(self)
 
     def today = @now.to_date
     def today_range = @now.beginning_of_day..@now.end_of_day
 
     # ---- Answering a card -------------------------------------------------------------------
 
-    def review!(key, grade, seconds: nil)
+    # combo: right answers in a row so far in this round, for bonus points.
+    def review!(key, grade, seconds: nil, combo: 0)
       phrase = Course.card(key) or raise ActiveRecord::RecordNotFound, "no phrase #{key}"
       grade = grade.to_i
       card = Card.find_by(key: key)
+      first = card.nil?
 
       Card.transaction do
         if card
@@ -31,7 +37,11 @@ module Portuguese
         card.update!(reps: card.reps + 1, last_review_at: @now, due_at: @now.beginning_of_day + Fsrs.interval(card.stability).days)
         Review.create!(card_key: key, grade: grade, first: card.reps == 1, seconds: seconds, reviewed_at: @now)
       end
-      refresh_units!
+      xp = first ? PortugueseConfig::XP[:new_phrase] : PortugueseConfig::XP[:grade].fetch(grade, 1)
+      xp += PortugueseConfig::XP[:combo_bonus] if grade > 1 && combo.to_i >= PortugueseConfig::COMBO_AT
+      game.award!(xp, "card")
+      settle!
+      game.check_badges!(combo: combo)
       card
     end
 
@@ -42,7 +52,9 @@ module Portuguese
       card.update!(unit: phrase["unit"], stability: 30, difficulty: Fsrs.initial_difficulty(4), reps: card.reps + 1,
                    last_review_at: @now, due_at: @now.beginning_of_day + Fsrs.interval(30).days)
       Review.create!(card_key: key, grade: 4, first: true, reviewed_at: @now)
-      refresh_units!
+      game.award!(PortugueseConfig::XP[:known_phrase], "card")
+      settle!
+      game.check_badges!
       card
     end
 
@@ -90,57 +102,109 @@ module Portuguese
 
     # ---- Lessons ----------------------------------------------------------------------------
 
-    # Every lesson with how far along it is: "done", "open" or "locked".
+    # Every lesson with how far along it is: "done", "open" (the one you're on: only ever one) or "locked".
     def units
       @units ||= begin
         progress = UnitProgress.all.index_by(&:number)
-        cards = Card.all.group_by(&:unit)
-        open = 0
-        previous = nil
+        cards = Card.all.to_a
+        by_unit = cards.group_by(&:unit)
+        path = self.path(cards: cards, progress: progress)
+        open = false
 
         Course.units.map do |unit|
           number = unit["number"]
           row = progress[number]
-          introduced = cards.fetch(number, [])
+          introduced = by_unit.fetch(number, [])
           total = unit["phrases"].size
           known = introduced.count(&:known?)
+          steps = path.steps_for(unit)
           status =
             if row&.completed_at then "done"
-            elsif introduced.any? || row&.started_at || previous.nil? || (previous[:introduced_share] >= PortugueseConfig::OPEN_NEXT_AT && open < PortugueseConfig::OPEN_UNITS)
-              open += 1
-              "open"
-            else
-              "locked"
+            elsif !open then (open = true) && "open"
+            else "locked"
             end
-          entry = {
+          known_share = total.zero? ? 1.0 : known.fdiv(total)
+          {
             number: number, title: unit["title"], goal: unit["goal"], status: status,
             total: total, introduced: introduced.size, known: known,
-            introduced_share: total.zero? ? 1.0 : introduced.size.fdiv(total),
-            known_share: total.zero? ? 1.0 : known.fdiv(total),
+            introduced_share: total.zero? ? 1.0 : introduced.size.fdiv(total), known_share: known_share,
+            steps_done: steps.count { |step| step[:done] }, steps_total: steps.size,
             listening_score: row&.listening_score, listening_passed: row&.listening_passed? || false,
             speaking_passed: row&.speaking_passed? || false, speaking_feedback: row&.speaking_feedback,
             completed_at: row&.completed_at,
+            # The lesson's tile on the mural gets glazed once most phrases have really stuck, and a star for the speaking task.
+            mastered: status == "done" && known_share >= PortugueseConfig::MASTERED_WHEN_KNOWN,
+            starred: row&.speaking_passed? || false,
             leeches: introduced.count(&:leech?)
           }
-          entry[:ready_for_speaking] = entry[:introduced_share] >= PortugueseConfig::OPEN_NEXT_AT
-          previous = entry
-          entry
         end
       end
     end
 
-    def current_unit = units.find { |unit| unit[:status] == "open" } || units.reverse.find { |unit| unit[:status] == "done" } || units.first
+    def path(cards: Card.all.to_a, progress: UnitProgress.all.index_by(&:number))
+      Path.new(introduced: cards.map(&:key).to_set, steps: Step.all.index_by(&:key), progress: progress)
+    end
 
-    # Marks lessons done once their phrases have stuck and both checks are passed.
-    def refresh_units!
+    def current_unit = units.find { |unit| unit[:status] == "open" } || units.last
+
+    # The open lesson's steps, each "done", "current" (the first one not done) or "locked".
+    def current_steps
+      unit = Course.unit(current_unit[:number])
+      current = nil
+      path.steps_for(unit).map do |step|
+        status = step[:done] ? "done" : current ? "locked" : (current = step) && "current"
+        step.merge(status: status)
+      end
+    end
+
+    def current_step = current_steps.find { |step| step[:status] == "current" }
+
+    # Gives points for steps that just got done, and finishes the lesson when all of them are.
+    def settle!
       @units = nil
-      units.each do |unit|
-        next if unit[:status] == "done"
-        next unless unit[:known_share] >= PortugueseConfig::DONE_WHEN_KNOWN && unit[:listening_passed] && unit[:speaking_passed]
+      loop do
+        unit = current_unit
+        break if unit[:status] == "done"
+
+        steps = current_steps
+        steps.select { |step| step[:done] }.each do |step|
+          next unless Reward.once("step", step[:key])
+          game.award!(step[:skipped] ? 0 : step[:xp], "step")
+          game.events[:steps] << step[:key]
+        end
+        break unless steps.all? { |step| step[:done] }
 
         UnitProgress.find_or_create_by!(number: unit[:number]).update!(completed_at: @now)
+        game.award!(PortugueseConfig::XP[:lesson], "lesson")
+        game.events[:lesson_done] = unit[:number]
+        @units = nil
       end
       @units = nil
+    end
+
+    # A step that's ticked off by hand: meeting the lesson, the grammar, the dialogue, the story.
+    def complete_step!(key)
+      parsed = Path.parse(key)
+      raise ActiveRecord::RecordNotFound, "no step #{key}" unless parsed && Path::MANUAL.include?(parsed[:kind]) && Course.unit(parsed[:unit])
+
+      Step.find_or_create_by!(key: key) { |step| step.unit = parsed[:unit] }.tap { |step| step.update!(completed_at: step.completed_at || @now) }
+      mark_done!("shadowing") if parsed[:kind] == "dialogue"
+      mark_done!("listening") if parsed[:kind] == "story"
+      settle!
+      game.check_badges!
+    end
+
+    # Skips a speaking task for now after a few tries, so the path goes on. The lesson then has no star.
+    def skip_step!(key)
+      parsed = Path.parse(key)
+      raise ActiveRecord::RecordNotFound, "no step #{key}" unless parsed && parsed[:kind] == "speaking" && Course.unit(parsed[:unit])
+
+      step = Step.find_or_create_by!(key: key) { |row| row.unit = parsed[:unit] }
+      return false if step.attempts < PortugueseConfig::SPEAKING_SKIP_AFTER
+
+      step.update!(skipped: true, completed_at: @now)
+      settle!
+      true
     end
 
     def listening!(number, correct:, total:)
@@ -148,40 +212,32 @@ module Portuguese
       row = UnitProgress.find_or_create_by!(number: number)
       row.update!(listening_score: [ row.listening_score.to_i, score ].max, started_at: row.started_at || @now)
       mark_done!("listening")
-      refresh_units!
+      game.award!(PortugueseConfig::XP[:listening_try], "listening")
+      game.award!(PortugueseConfig::XP[:listening_perfect], "listening") if score == 100
+      settle!
+      game.check_badges!(perfect: score == 100)
       score
     end
 
     def speaking!(number, passed:, feedback:)
       row = UnitProgress.find_or_create_by!(number: number)
       row.update!(speaking_feedback: feedback, started_at: row.started_at || @now, speaking_passed_at: passed ? (row.speaking_passed_at || @now) : row.speaking_passed_at)
-      refresh_units!
+      step = Step.find_or_create_by!(key: Path.key(number, "speaking")) { |record| record.unit = number }
+      step.increment!(:attempts)
+      game.award!(PortugueseConfig::XP[:speaking_try], "speaking")
+      settle!
+      game.check_badges!(roleplay: passed)
     end
 
-    # New phrases to learn next, from the open lessons, in order.
+    # New phrases to learn next: the rest of the current phrase step, when that's where you are on the path.
     def next_new(count)
       return [] if count <= 0
 
-      introduced = Card.pluck(:key).to_set
-      open = units.select { |unit| unit[:status] == "open" }.map { |unit| unit[:number] }
-      Course.units.select { |unit| open.include?(unit["number"]) }
-        .flat_map { |unit| unit["phrases"] }
-        .reject { |phrase| introduced.include?(phrase["key"]) }
-        .first(count)
-    end
+      step = current_step
+      return [] unless step && step[:kind] == "phrases"
 
-    # Why there are no new phrases even though the pace allows some: every open lesson is fully introduced,
-    # and the oldest one is waiting for its listening check or speaking task.
-    def blocked_by
-      open = units.select { |unit| unit[:status] == "open" }
-      return nil if open.empty? || open.any? { |unit| unit[:introduced_share] < 1 }
-
-      waiting = open.first
-      needs = []
-      needs << "listening" unless waiting[:listening_passed]
-      needs << "speaking" unless waiting[:speaking_passed]
-      needs << "reviews" if needs.empty? && waiting[:known_share] < PortugueseConfig::DONE_WHEN_KNOWN
-      { unit: waiting[:number], title: waiting[:title], needs: needs }
+      introduced = Card.where(key: step[:phrases]).pluck(:key).to_set
+      step[:phrases].reject { |key| introduced.include?(key) }.first(count).map { |key| Course.card(key) }
     end
 
     # ---- Today ------------------------------------------------------------------------------
@@ -190,7 +246,13 @@ module Portuguese
 
     def mark_done!(activity)
       record = day
-      record.update!(done: (record.done_list | [ activity ]))
+      return if record.done_list.include?(activity)
+
+      record.update!(done: record.done_list + [ activity ])
+      if (xp = PortugueseConfig::XP[:activity][activity])
+        game.award!(xp, "activity")
+        game.check_badges!(friend: activity == "friend")
+      end
     end
 
     def add_minutes!(minutes)
@@ -198,33 +260,42 @@ module Portuguese
     end
 
     def plan
+      game.apply_freezes!
       pace = self.pace
       due = due_cards.limit(pace[:review_cap]).to_a
       new_phrases = next_new(pace[:new_today])
       unit = current_unit
-      done = Day.find_by(date: today)&.done_list || []
+      steps = current_steps
+      step = steps.find { |entry| entry[:status] == "current" }
+      today_day = Day.find_by(date: today)
       friend_recently = Day.where(date: (today - 6)..today).any? { |day| day.done_list.include?("friend") }
 
       {
         date: today,
         pace: pace,
-        blocked_by: pace[:new_today].positive? && new_phrases.empty? ? blocked_by : nil,
         reviews: due.map { |card| card_payload(Course.card(card.key), card) }.compact,
         new: new_phrases.map { |phrase| card_payload(phrase, nil) },
         reviewed_today: Review.where(reviewed_at: today_range).count,
         unit: unit,
-        done: done,
+        steps: steps.map { |entry| entry.except(:phrases) },
+        step: step&.except(:phrases),
+        # Why the current phrase step can't go on today: "repair" (reviews first) or "tomorrow" (today's new phrases are in).
+        waiting: step && step[:kind] == "phrases" && new_phrases.empty? ? (pace[:reason].in?(%w[struggling catch_up]) ? "repair" : "tomorrow") : nil,
+        lessons: units.map { |entry| entry.slice(:number, :title, :status, :mastered, :starred, :steps_done, :steps_total) },
+        done: today_day&.done_list || [],
         friend_due: !friend_recently,
-        minutes: Day.find_by(date: today)&.minutes || 0,
+        minutes: today_day&.minutes || 0,
         daily_minutes: PortugueseConfig::DAILY_MINUTES,
         streak: streak,
+        saved_by_freeze: Day.where(date: (today - 3)...today, freeze_used: true).order(:date).pluck(:date),
+        game: game.summary,
         stats: stats
       }
     end
 
-    # Days in a row with any practice, counting today only once something's been done.
+    # Days in a row the goal was reached (or saved by a freeze), counting today only once it's reached.
     def streak
-      days = practice_days
+      days = Day.where(date: (today - 800)..today).where("goal_met_at IS NOT NULL OR freeze_used = ?", true).pluck(:date).to_set
       day = days.include?(today) ? today : today - 1
       count = 0
       while days.include?(day)

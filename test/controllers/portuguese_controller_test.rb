@@ -10,7 +10,7 @@ class PortugueseControllerTest < ActionDispatch::IntegrationTest
     @reset = Ai::Connector.method(:reset)
     Ai::Connector.define_singleton_method(:reset) { |**| nil }
     Portuguese::Course.path = Rails.root.join("test/fixtures/files/portuguese")
-    [ Portuguese::Card, Portuguese::Review, Portuguese::UnitProgress, Portuguese::Day ].each(&:delete_all)
+    [ Portuguese::Card, Portuguese::Review, Portuguese::UnitProgress, Portuguese::Day, Portuguese::Step, Portuguese::Reward ].each(&:delete_all)
   end
 
   teardown do
@@ -26,21 +26,51 @@ class PortugueseControllerTest < ActionDispatch::IntegrationTest
     Ai::Connector.define_singleton_method(:chat) { |**args| (@asked ||= []) << args; { "reply" => text } }
   end
 
-  test "today's plan, answering a card, and the year" do
+  test "the path: meet the lesson, learn its phrases, earn points, open the chest" do
     get "/portuguese", headers: headers
     assert_response :ok
+    assert_equal "u1-intro", response.parsed_body["step"]["key"]
+    assert_equal 50, response.parsed_body["game"]["goal"]
+
+    post "/portuguese/steps/u1-intro/complete", headers: headers, as: :json
+    assert_equal 15, response.parsed_body["rewards"]["xp"]
+
+    get "/portuguese", headers: headers
     first = response.parsed_body["new"].first
     assert_equal "Frase 1 um", first["pt"]
 
-    post "/portuguese/cards/#{first['key']}/review", params: { grade: 3, seconds: 8 }, headers: headers, as: :json
+    post "/portuguese/cards/#{first['key']}/review", params: { grade: 3, seconds: 8, combo: 0 }, headers: headers, as: :json
     assert_response :ok
+    assert_equal 4, response.parsed_body["rewards"]["xp"]
+
+    post "/portuguese/goal", params: { goal: "casual" }, headers: headers, as: :json
+    assert_equal 30, response.parsed_body["game"]["goal"]
+    post "/portuguese/steps/u1-grammar/complete", headers: headers, as: :json
+    assert response.parsed_body["rewards"]["goal_reached"]
 
     get "/portuguese", headers: headers
     assert_equal 1, response.parsed_body["reviewed_today"]
     assert_equal 1, response.parsed_body["streak"]
+    assert_equal({ "kind" => "day" }, response.parsed_body["game"]["chest"])
+
+    post "/portuguese/chest", headers: headers, as: :json
+    assert_response :ok
+    post "/portuguese/chest", headers: headers, as: :json
+    assert_response :not_found
+
+    get "/portuguese/rewards", headers: headers
+    assert_equal "Sagres", response.parsed_body["trip"].first["name"]
+    assert_includes response.parsed_body["badges"].select { |badge| badge["earned_at"] }.map { |badge| badge["key"] }, "first_step"
 
     get "/portuguese/year", headers: headers
     assert_equal 1, response.parsed_body["days"].first["cards"]
+  end
+
+  test "steps that aren't ticked off by hand are refused" do
+    post "/portuguese/steps/u1-listening/complete", headers: headers, as: :json
+    assert_response :not_found
+    post "/portuguese/steps/u1-speaking/skip", headers: headers, as: :json
+    assert_response :unprocessable_entity
   end
 
   test "ticking off an activity and the listening check" do
