@@ -62,10 +62,20 @@ module LightsConfig
   THERMOSTAT = "thermostat".freeze
 
   # The temperatures automations and the Climate page switch between.
+  # Each degree lower is roughly 6% less gas. Night matches away: under a duvet you don't feel it.
   HEATING = {
-    home: 19.0,
+    home: 18.5,
     away: 15.0,
-    night: 16.0
+    night: 15.0
+  }.freeze
+
+  # A window open in winter drops the living room a degree within minutes; cooling down normally
+  # (evening, office) takes well over an hour for that. On a drop this fast the heating pauses
+  # at the away temperature, like tado's open window detection (Lights::OpenWindow).
+  OPEN_WINDOW = {
+    drop: 0.8,
+    within: 10.minutes,
+    pause: 15.minutes
   }.freeze
 
   # brightness is the lamp's own scale: 1-254. mireds sets a white light: 153 cool to 454 warm.
@@ -233,19 +243,23 @@ module LightsConfig
   # when:    the event that sets it off. Phone events come from iOS Shortcuts (POST /phone/events),
   #          device events from the bridge: { device: "wc-door", attribute: "open", value: true }
   #          (device may be a list: any of them sets it off),
-  #          a time of day: { at: "sunset" } or { at: "21:30" } (checked every minute, LightsClockJob).
+  #          a time of day: { at: "sunset" } or { at: "21:30" } (checked every minute, LightsClockJob),
+  #          or staying in rooms: { stay: %w[office], for: 20.minutes } once the motion sensors have seen
+  #          you there and nowhere else for that long (LightsStayJob; never in guest mode).
   # only_if: everything else that has to be true at that moment.
   #          at_home: the last home_wifi event; between: local time (see MOODS), may run past midnight;
   #          lights_on: a room where at least one light is on, so timed scenes leave empty rooms dark;
   #          lights_off: a room that's completely dark, so motion never overrides a scene you picked;
   #          here: the room a motion sensor saw you in last, so a timed scene only changes the room
-  #          you're in (always true in guest mode, or before any sensor has seen you).
+  #          you're in (always true in guest mode, or before any sensor has seen you);
+  #          heating_above / heating_below: the thermostat is set above or below a HEATING preset.
   # then:    scene: a SCENES name (except: slugs it leaves alone);
   #          lights: :all, a room ({ room: "bedroom" }) or a list of slugs, plus on/brightness/hex/mireds,
   #          or mood: true for the time of day's brightness and warmth (MOODS);
   #          guests: false switches guest mode off (true would switch it on);
   #          heating: a HEATING preset; greet: true has Jarvis welcome you home with a summary (AiConfig);
-  #          music: :pause pauses the music on the Bluetooth speakers (Music::Speakers).
+  #          music: :pause pauses the music on the Bluetooth speakers (Music::Speakers);
+  #          notify: { title:, body: } sends a push (and Jarvis reads it out at home).
   # off_after: turns those lights off again after this long, counted from the last time the rule ran.
   # off_when_left: for a room with one door. Each close is someone going in or coming out; a close
   #          at least shortest_visit after the one that started the visit means they left, and the
@@ -269,7 +283,20 @@ module LightsConfig
     {
       name: "Coming home",
       when: { phone: "home_wifi", value: true },
-      then: { heating: :home, greet: true }
+      then: { greet: true }
+    },
+    {
+      # Only before the evening cool-down; coming home later goes straight to the night temperature.
+      name: "Coming home to a warm house",
+      when: { phone: "home_wifi", value: true },
+      only_if: { between: [ "04:00", "21:15" ] },
+      then: { heating: :home }
+    },
+    {
+      name: "Coming home late",
+      when: { phone: "home_wifi", value: true },
+      only_if: { between: [ "21:15", "04:00" ] },
+      then: { heating: :night }
     },
     {
       # Walking into a dark house: the hallway on, in the time of day's mood.
@@ -307,11 +334,50 @@ module LightsConfig
       then: { scene: "Cozy" }
     },
     {
+      # Windows lose the most heat once it's dark; closed curtains keep more of it in.
+      name: "Close the curtains",
+      when: { at: "sunset+15" },
+      only_if: { at_home: true },
+      then: { notify: { title: "Close the curtains", body: "It's getting dark: curtains shut keeps the heat in." } }
+    },
+    {
       # Still on something bright from the day: down to the evening light.
       name: "Office after dark",
       when: { at: "sunset" },
       only_if: { at_home: true, lights_on: "office", here: "office" },
       then: { scene: "Wind down" }
+    },
+    {
+      # The house holds its warmth for an hour or two, so the boiler stops well before bed
+      # and the rooms cool slowly through the rest of the evening. Bump it on the Climate page
+      # on a late night; the backstop below lowers it again.
+      name: "Evening cool-down",
+      when: { at: "21:15" },
+      only_if: { at_home: true },
+      then: { heating: :night }
+    },
+    {
+      # Catches a manual bump and nights the phone never went on the charger.
+      name: "Night backstop",
+      when: { at: "00:30" },
+      only_if: { at_home: true },
+      then: { heating: :night }
+    },
+    {
+      # The Tado is in the living room, and the office and bedroom aren't heated: working, reading
+      # or napping there, there's no one to keep warm. Down once you've been there a while, so
+      # fetching something doesn't count; up again once you've settled in the living room (the kitchen counts too).
+      name: "Out of the living room",
+      when: { stay: %w[office bedroom], for: 20.minutes },
+      only_if: { at_home: true, heating_above: :away },
+      then: { heating: :away }
+    },
+    {
+      # Also warms the house on mornings without an alarm. Not after the evening cool-down.
+      name: "Back in the living room",
+      when: { stay: %w[living-room kitchen], for: 10.minutes },
+      only_if: { at_home: true, between: [ "07:00", "21:15" ], heating_below: :home },
+      then: { heating: :home }
     },
     {
       name: "Bedtime",

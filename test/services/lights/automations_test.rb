@@ -44,18 +44,19 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
   end
 
   test "coming home in daylight turns the heating back up and leaves the lights alone" do
-    assert_equal [ "Coming home" ], phone_event("home_wifi", true, at: local("15:00"))
+    assert_equal [ "Coming home", "Coming home to a warm house" ], phone_event("home_wifi", true, at: local("15:00"))
     assert_equal [ [ :change, THERMOSTAT_ID, { setpoint: LightsConfig::HEATING[:home], mode: "heat" } ] ], @calls
   end
 
   test "coming home after sunset lights the hallway and sets the living room to golden hour" do
-    assert_equal [ "Coming home", "Coming home after dark", "Coming home in the evening" ],
+    assert_equal [ "Coming home", "Coming home to a warm house", "Coming home after dark", "Coming home in the evening" ],
       phone_event("home_wifi", true, at: local("18:00"))
     assert_includes @calls, [ :change, "22-1", { on: true, hex: "#FFA235", brightness: 160 } ]
   end
 
-  test "coming home in the middle of the night lights only the hallway" do
-    assert_equal [ "Coming home", "Coming home after dark" ], phone_event("home_wifi", true, at: local("02:00"))
+  test "coming home in the middle of the night lights only the hallway and keeps the heating low" do
+    assert_equal [ "Coming home", "Coming home late", "Coming home after dark" ], phone_event("home_wifi", true, at: local("02:00"))
+    assert_includes @calls, [ :change, THERMOSTAT_ID, { setpoint: LightsConfig::HEATING[:night], mode: "heat" } ]
   end
 
   test "the wc door follows the time of day: bright by day, dim and warm at night" do
@@ -292,6 +293,125 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
     end
   end
 
+  test "motion in the office starts the twenty-minute timer for turning the heating down" do
+    motion(true, at: local("10:00"))
+
+    job = enqueued_jobs.find { |j| j["job_class"] == "LightsStayJob" && j["arguments"][0] == "Out of the living room" }
+    assert job
+    assert_in_delta 20.minutes.from_now, Time.zone.parse(job["scheduled_at"]), 5
+  end
+
+  test "you've stayed in the office only if no sensor elsewhere saw you since" do
+    since = 20.minutes.ago
+    sighting "25-2", at: 10.minutes.ago
+    assert Lights::Automations.stayed?(%w[office], since)
+
+    sighting "26-2", at: 5.minutes.ago
+    assert_not Lights::Automations.stayed?(%w[office], since)
+  end
+
+  test "guests in the house never count as you staying somewhere" do
+    report "house", "house", "guests", true
+
+    assert_not Lights::Automations.stayed?(%w[office], 20.minutes.ago)
+  end
+
+  test "staying in the office turns the heating down, once" do
+    phone "home_wifi", true, at: local("08:00")
+
+    assert_equal [ "Out of the living room" ], stay("Out of the living room", at: local("10:20"))
+    assert_equal [ [ :change, THERMOSTAT_ID, { setpoint: LightsConfig::HEATING[:away], mode: "heat" } ] ], @calls
+
+    report THERMOSTAT_ID, "thermostat", "setpoint", LightsConfig::HEATING[:away]
+    assert_empty stay("Out of the living room", at: local("10:40"))
+  end
+
+  test "settling in the living room turns the heating back up, but not after the evening cool-down" do
+    phone "home_wifi", true, at: local("08:00")
+    report THERMOSTAT_ID, "thermostat", "setpoint", LightsConfig::HEATING[:away]
+
+    assert_empty stay("Back in the living room", at: local("22:30"))
+    assert_equal [ "Back in the living room" ], stay("Back in the living room", at: local("17:10"))
+    assert_equal [ [ :change, THERMOSTAT_ID, { setpoint: LightsConfig::HEATING[:home], mode: "heat" } ] ], @calls
+  end
+
+  test "at dusk a push reminds you to close the curtains, only while you're home" do
+    sunset = Lights::Sun.sunset(Date.new(2026, 12, 12))
+    phone "home_wifi", false, at: sunset - 1.hour
+    assert_no_difference -> { Notification.count } do
+      assert_empty Lights::Automations.tick(sunset + 15.minutes)
+    end
+
+    phone "home_wifi", true, at: sunset - 1.minute
+    assert_difference -> { Notification.where(source: "home.automations").count }, 1 do
+      assert_equal [ "Close the curtains" ], Lights::Automations.tick(sunset + 15.minutes)
+    end
+  end
+
+  test "the evening cool-down lowers the heating while you're home" do
+    phone "home_wifi", true, at: local("18:00")
+
+    assert_includes Lights::Automations.tick(local("21:15")), "Evening cool-down"
+    assert_includes @calls, [ :change, THERMOSTAT_ID, { setpoint: LightsConfig::HEATING[:night], mode: "heat" } ]
+  end
+
+  test "a sudden drop in the living room temperature pauses the heating, then puts it back" do
+    with_memory_cache do
+      temperature 19.0, at: 6.minutes.ago
+      temperature 18.1, at: Time.current
+      thermostat_temperature_event
+
+      assert_equal [ [ :change, THERMOSTAT_ID, { setpoint: LightsConfig::HEATING[:away], mode: "heat" } ] ], @calls
+      assert enqueued_jobs.any? { |j| j["job_class"] == "LightsOpenWindowJob" }
+
+      report THERMOSTAT_ID, "thermostat", "setpoint", LightsConfig::HEATING[:away]
+      @calls.clear
+      Lights::OpenWindow.resume
+      assert_equal [ [ :change, THERMOSTAT_ID, { setpoint: 20.5, mode: "heat" } ] ], @calls
+    end
+  end
+
+  test "cooling down slowly is not an open window" do
+    with_memory_cache do
+      temperature 19.0, at: 40.minutes.ago
+      temperature 18.6, at: 5.minutes.ago
+      temperature 18.4, at: Time.current
+      thermostat_temperature_event
+
+      assert_empty @calls
+    end
+  end
+
+  test "a rule that sets the heating during an open-window pause sets where it goes back to" do
+    with_memory_cache do
+      temperature 19.0, at: 6.minutes.ago
+      temperature 18.0, at: Time.current
+      thermostat_temperature_event
+      report THERMOSTAT_ID, "thermostat", "setpoint", LightsConfig::HEATING[:away]
+      phone "home_wifi", true, at: local("18:00")
+      @calls.clear
+
+      Lights::Automations.tick(local("21:15")) # evening cool-down
+      assert_empty @calls
+
+      Lights::OpenWindow.resume
+      assert_equal [ [ :change, THERMOSTAT_ID, { setpoint: LightsConfig::HEATING[:night], mode: "heat" } ] ], @calls
+    end
+  end
+
+  test "heating set by hand during an open-window pause is left alone" do
+    with_memory_cache do
+      temperature 19.0, at: 6.minutes.ago
+      temperature 18.0, at: Time.current
+      thermostat_temperature_event
+      report THERMOSTAT_ID, "thermostat", "setpoint", 21.0
+      @calls.clear
+
+      Lights::OpenWindow.resume
+      assert_empty @calls
+    end
+  end
+
   test "only events a rule listens for queue a job" do
     assert Lights::Automations.listens_for?(:phone, "charger")
     assert_not Lights::Automations.listens_for?(:phone, "carplay")
@@ -357,6 +477,22 @@ class Lights::AutomationsTest < ActiveSupport::TestCase
 
   def motion(occupied, at:)
     Lights::Automations.handle(source: :bridge, device_id: "25-2", attribute: "occupied", value: occupied, at: at)
+  end
+
+  def temperature(value, at:)
+    DeviceEvent.create!(device_id: THERMOSTAT_ID, device_type: "thermostat", attribute_name: "temperature", value: value, occurred_at: at, created_at: at)
+  end
+
+  def thermostat_temperature_event
+    Lights::Automations.handle(source: :bridge, device_id: THERMOSTAT_ID, attribute: "temperature", value: nil, at: Time.current)
+  end
+
+  def sighting(id, at:)
+    DeviceEvent.create!(device_id: id, device_type: "motion_sensor", attribute_name: "occupied", value: true, occurred_at: at, created_at: at)
+  end
+
+  def stay(rule_name, at:)
+    Lights::Automations.handle(source: :stay, device_id: nil, attribute: rule_name, value: nil, at: at)
   end
 
   def phone_event(attribute, value, at:)

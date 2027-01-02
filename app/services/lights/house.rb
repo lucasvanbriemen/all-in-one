@@ -76,6 +76,11 @@ module Lights
       id if type_of(id) == "thermostat"
     end
 
+    # What the thermostat was last set to, nil until it reports one.
+    def setpoint(id)
+      @states.dig(id, "setpoint")
+    end
+
     # Guest mode (the switch on the Lights page). Stored as an event of the "house" itself,
     # so it lives next to everything else House reads. Off unless switched on.
     def guests?

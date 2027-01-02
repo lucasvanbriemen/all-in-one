@@ -20,9 +20,27 @@ module Lights
     end
 
     # Whether any rule listens for this event, so most events never queue a job.
+    # Rules with `stay` listen to motion ("occupied") to start their timer; the thermostat's
+    # temperature is watched for open windows (OpenWindow).
     def self.listens_for?(source, attribute)
       key = source.to_sym == :phone ? :phone : :attribute
-      LightsConfig::AUTOMATIONS.any? { |rule| rule[:when][key].to_s == attribute.to_s }
+      return true if key == :attribute && attribute.to_s == "temperature"
+
+      LightsConfig::AUTOMATIONS.any? do |rule|
+        rule[:when][key].to_s == attribute.to_s || (key == :attribute && rule[:when][:stay] && attribute.to_s == "occupied")
+      end
+    end
+
+    # Whether every motion sensor that saw anyone since `since` is in one of these rooms:
+    # nobody was seen anywhere else, so you've been there all along. One person at home,
+    # so never in guest mode.
+    def self.stayed?(rooms, since)
+      return false if House.new.guests?
+
+      # Newest first by id (device_events has no other index); 200 is far more motion than fits in `since`.
+      DeviceEvent.where(attribute_name: "occupied").order(id: :desc).limit(200)
+        .select { |event| event.occurred_at > since && BOOLEAN.cast(event.value) }
+        .all? { |event| rooms.include?(LightsConfig::DEVICES.dig(event.device_id, :room)) }
     end
 
     def self.enqueue(source:, device_id:, attribute:, value:, at: Time.current)
@@ -42,16 +60,23 @@ module Lights
 
     # The names of the rules that ran.
     def run
+      begin
+        OpenWindow.check(@house, @at) if @source == :bridge && @attribute == "temperature" && @device_id == @house.thermostat_id
+      rescue Bridge::Error => error
+        Rails.logger.warn("[open window] failed: #{error.message}")
+      end
+
       LightsConfig::AUTOMATIONS.each do |rule|
         track_visit(rule) if rule[:off_when_left]
         track_motion(rule) if rule[:off_when_empty] || rule[:off_when_elsewhere]
         track_elsewhere(rule) if rule[:off_when_elsewhere]
+        track_stay(rule) if rule[:when][:stay]
       rescue Bridge::Error => error
         Rails.logger.warn("[automations] #{rule[:name]} failed: #{error.message}")
       end
 
       LightsConfig::AUTOMATIONS.filter_map do |rule|
-        next unless triggered?(rule[:when]) && conditions_met?(rule[:only_if] || {})
+        next unless triggered?(rule) && conditions_met?(rule[:only_if] || {})
 
         perform(rule)
         Rails.logger.info("[automations] #{rule[:name]} ran (#{@attribute}=#{@value.inspect})")
@@ -62,11 +87,14 @@ module Lights
       end
     end
 
-    def triggered?(trigger)
+    def triggered?(rule)
+      trigger = rule[:when]
       if trigger[:phone]
         @source == :phone && @attribute == trigger[:phone].to_s && same_value?(trigger[:value], @value)
       elsif trigger[:at]
         @source == :clock && Clock.minute_of_day(@at) == Clock.minutes(trigger[:at], @at)
+      elsif trigger[:stay]
+        @source == :stay && @attribute == rule[:name]
       elsif trigger[:device]
         @source == :bridge && self.class.ids_for(trigger[:device]).include?(@device_id) &&
           @attribute == trigger[:attribute].to_s && same_value?(trigger[:value], @value)
@@ -81,11 +109,29 @@ module Lights
       return false if conditions[:lights_on] && !@house.lit?(conditions[:lights_on])
       return false if conditions[:lights_off] && @house.lit?(conditions[:lights_off])
       return false if conditions[:here] && !@house.here?(conditions[:here])
+      return false if conditions[:heating_above] && !heating_compared(conditions[:heating_above], :>)
+      return false if conditions[:heating_below] && !heating_compared(conditions[:heating_below], :<)
 
       true
     end
 
     private
+
+    # The thermostat's setpoint compared with a HEATING preset; false without a thermostat or setpoint.
+    def heating_compared(preset, operator)
+      setpoint = (id = @house.thermostat_id) && @house.setpoint(id)
+      setpoint.present? && setpoint.to_f.public_send(operator, LightsConfig::HEATING.fetch(preset))
+    end
+
+    # Motion in one of a stay rule's rooms starts its timer; LightsStayJob runs the rule `for` later
+    # if nobody was seen anywhere else in between. Every sighting starts one, so coming back after
+    # popping out starts over; once the rule has done its thing, its only_if keeps the rest from repeating it.
+    def track_stay(rule)
+      return unless @source == :bridge && @attribute == "occupied" && same_value?(true, @value)
+      return unless Array(rule[:when][:stay]).include?(LightsConfig::DEVICES.dig(@device_id, :room))
+
+      LightsStayJob.set(wait: rule[:when][:for]).perform_later(rule[:name], @at.iso8601(3))
+    end
 
     # Shortcuts sends "true"/"false" as text as often as as booleans.
     def same_value?(expected, actual)
@@ -101,6 +147,7 @@ module Lights
       Scenes.apply(action[:scene], except: action[:except]) if action[:scene]
       House.set_guests(action[:guests]) if action.key?(:guests) && @house.guests? != action[:guests]
       Music::Speakers.pause if action[:music] == :pause
+      Notification.create!(title: action[:notify][:title], body: action[:notify][:body], source: "home.automations") if action[:notify]
 
       if action[:lights]
         ids = @house.light_ids(action[:lights])
@@ -109,13 +156,14 @@ module Lights
       end
 
       if action[:heating] && (thermostat = @house.thermostat_id)
-        Bridge.change(thermostat, setpoint: LightsConfig::HEATING.fetch(action[:heating]), mode: "heat")
+        setpoint = LightsConfig::HEATING.fetch(action[:heating])
+        OpenWindow.paused? ? OpenWindow.resume_to(setpoint) : Bridge.change(thermostat, setpoint:, mode: "heat")
       end
     end
 
     # mood: true takes brightness and colour from the time of day (LightsConfig::MOODS).
     def light_change(action)
-      change = action.except(:lights, :heating, :greet, :scene, :except, :mood, :guests, :music)
+      change = action.except(:lights, :heating, :greet, :scene, :except, :mood, :guests, :music, :notify)
       change = Clock.mood(@at).slice(:brightness, :mireds).merge(change) if action[:mood]
       change
     end

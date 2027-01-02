@@ -1,6 +1,7 @@
 # Runs every minute (config/recurring.yml). When an alarm goes off the bedroom goes to the "Wake" scene
-# and flashes for a minute (AlarmFlashJob), the heating goes to "home", and Jarvis says good morning.
-# Only while you're home.
+# and flashes for a minute (AlarmFlashJob), and Jarvis says good morning. Only while you're home.
+# The heating stays down: it comes up once you've settled in the living room (LightsConfig,
+# "Back in the living room"), so a morning spent in the office never warms an empty room.
 class AlarmClockJob < ApplicationJob
   queue_as :default
 
@@ -13,7 +14,7 @@ class AlarmClockJob < ApplicationJob
 
     Alarm.upcoming.where(wake_at: ..now).order(:wake_at).each do |alarm|
       alarm.update!(fired_at: now)
-      ring(alarm, house) if house.at_home? && alarm.wake_at > now - TOO_LATE
+      ring(alarm) if house.at_home? && alarm.wake_at > now - TOO_LATE
     end
 
     prepare_morning(now) if house.at_home?
@@ -33,17 +34,14 @@ class AlarmClockJob < ApplicationJob
 
   def wake_scene = LightsConfig::SCENES.find { |scene| scene[:name] == "Wake" }
 
-  def ring(alarm, house)
+  def ring(alarm)
     begin
       wake_scene&.dig(:devices)&.each do |slug, change|
         id = Lights::House.id_for(slug)
         Lights::Bridge.change(id, { on: true }.merge(change)) if id
       end
-      if (thermostat = house.thermostat_id)
-        Lights::Bridge.change(thermostat, setpoint: LightsConfig::HEATING.fetch(:home), mode: "heat")
-      end
     rescue Lights::Bridge::Error => error
-      Rails.logger.warn("[alarm] lights/heating failed: #{error.message}")
+      Rails.logger.warn("[alarm] lights failed: #{error.message}")
     end
 
     AlarmFlashJob.perform_later
